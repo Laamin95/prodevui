@@ -34,7 +34,7 @@ export const colorMap = {
     contained: 'bg-primary text-white transition-colors hover:bg-primary/60',
     outlined: 'border border-primary text-primary bg-transparent transition-colors hover:bg-primary/10',
     text: 'text-primary bg-transparent transition-colors hover:text-primary/80',
-    tonal: 'bg-surface text-primary transition-colors hover:bg-primary/10'
+    tonal: 'bg-primary/10 text-primary transition-colors hover:bg-primary/20'
   },
   success: {
     contained: 'bg-green-500 text-white transition-colors hover:bg-green-600',
