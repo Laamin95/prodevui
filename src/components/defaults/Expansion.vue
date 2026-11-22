@@ -70,7 +70,8 @@
           name="chevron-down"
           type="outline"
           size="16"
-          :class="['transition-transform duration-200', activeIndex === index ? 'rotate-180' : '', 'text-input-border']"
+          color="text-input-border"
+          :class="['transition-transform duration-200', activeIndex === index ? 'rotate-180' : '']"
         />
       </button>
 

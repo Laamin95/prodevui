@@ -40,15 +40,15 @@
             <button v-if="!permanent && !temporary" :class="['pa-2']" aria-label="Toggle drawer">
               <!-- FIX: for better code -->
                <!-- d -->
-              <Icon v-if="location === 'left' && !globalRtl && collapsed && !rail " name="chevron-right" class="fill-color-4" size="20" />
-              <Icon v-if="location === 'left' && !globalRtl && !rail && !collapsed" name="chevron-left" class="fill-color-4" size="20" />
+              <Icon v-if="location === 'left' && !globalRtl && collapsed && !rail " name="chevron-right" color="fill-color-4" size="20" />
+              <Icon v-if="location === 'left' && !globalRtl && !rail && !collapsed" name="chevron-left" color="fill-color-4" size="20" />
 
-              <Icon v-if="location === 'right' && globalRtl && !rail && collapsed" name="chevron-left" class="fill-color-4" size="20" />
-              <Icon v-if="location === 'right' && globalRtl && !rail && !collapsed" name="chevron-right" class="fill-color-4" size="20" />
+              <Icon v-if="location === 'right' && globalRtl && !rail && collapsed" name="chevron-left" color="fill-color-4" size="20" />
+              <Icon v-if="location === 'right' && globalRtl && !rail && !collapsed" name="chevron-right" color="fill-color-4" size="20" />
               <!-- <Icon :name="locationIcon" size="20" /> -->
             </button>
             <button v-if="temporary" @click="close" :class="['ml-2 rounded p-2']" aria-label="Close drawer">
-                <Icon name="x-mark" class="fill-color-4 hover:fill-color-3" size="20" />
+                <Icon name="x-mark" color="fill-color-4" class="hover:fill-color-3" size="20" />
             </button>
           </div>
         </div>

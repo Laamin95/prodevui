@@ -143,13 +143,10 @@
         range: { type: Boolean, default: false },
         autoApply: { type: Boolean, default: true },
         multiCalendars: { type: Number },
-        // What this field collects. 'date' is a day with no time: it switches
-        // the time panel off and keeps the time out of the displayed text.
-        // Anything else, including the default, keeps both.
-        //
-        // This exists because `type="date"` is the obvious thing to write, and
-        // until now it was silently ignored — it was not a declared prop, so it
-        // fell through to the wrapper div and the field still showed a time.
+        // What this field collects. A day with no time is the default, so
+        // `type="date"` is only ever a statement of intent. Pass
+        // 'datetime' (or 'datetime-local') to add the time panel, keep the time
+        // in the model and show it in the field.
         type: { type: String, default: '' },
         // `default: undefined`, not `true`, on purpose. An absent Boolean prop
         // is otherwise indistinguishable from one passed as false, and telling
@@ -159,6 +156,8 @@
         //
         // Read it through showTimePicker, never directly — the default moved
         // there. Passing it explicitly still wins over `type`.
+        //
+        // Turning this on also changes what the field emits: see toModel.
         enableTimePicker: { type: Boolean, default: undefined },
         // With autoApply on, the picker commits on every change — the date
         // click, and then each hour and minute. The panel closes on each
@@ -187,11 +186,54 @@
     const computedLang = computed(() => props.lang || cardLang)
 
     // The one source of truth for whether this field carries a time.
-    // Precedence: an explicit enableTimePicker, then type="date", then on.
+    // Precedence: an explicit enableTimePicker, then type, then OFF.
+    //
+    // Off is the default because a date field almost always backs a DATE
+    // column, and a time nobody asked for is not a harmless extra: it is the
+    // current clock time, smuggled into a value the user believes is a day.
     const showTimePicker = computed(() => {
         if (props.enableTimePicker !== undefined) return props.enableTimePicker
-        return props.type !== 'date'
+        return props.type === 'datetime' || props.type === 'datetime-local'
     })
+
+    const YMD = /^\d{4}-\d{2}-\d{2}$/
+
+    /**
+     * Coerce whatever the model holds into a Date for the calendar.
+     *
+     * A bare 'YYYY-MM-DD' is a calendar day, not an instant, but `new Date(s)`
+     * reads it as UTC midnight — which is the day before for anyone west of
+     * Greenwich. Build it from its parts so it stays the day it says.
+     */
+    const toDate = (v) => {
+        if (v instanceof Date) return isNaN(v.getTime()) ? null : v
+        if (v === null || v === undefined || v === '') return null
+        if (typeof v === 'string' && YMD.test(v)) {
+            const [y, m, d] = v.split('-').map(Number)
+            return new Date(y, m - 1, d)
+        }
+        const d = new Date(v)
+        return isNaN(d.getTime()) ? null : d
+    }
+
+    /** Local Y-m-d. Never toISOString(), which reports the UTC day. */
+    const toYmd = (v) => {
+        const d = toDate(v)
+        if (!d) return null
+        const pad = (n) => String(n).padStart(2, '0')
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+    }
+
+    /**
+     * What leaves the component.
+     *
+     * A date-only field emits 'YYYY-MM-DD', not a Date, because a Date goes
+     * over the wire as a UTC instant: JSON.stringify turns local midnight in
+     * UTC+5 into "…T19:00:00.000Z", which a MySQL DATE column rejects
+     * (SQLSTATE 22007) and which, if it were accepted, would be the wrong day.
+     * A field that does carry a time still emits the Date, unchanged.
+     */
+    const toModel = (v) => (showTimePicker.value ? v : toYmd(v))
 
     // Filter props to only pass Base-compatible props to Base component
     const baseProps = computed(() => {
@@ -239,9 +281,9 @@
     // Date formatter function
     const formatDate = (date, format) => {
         if (!date) return ''
-        
-        const d = new Date(date)
-        if (isNaN(d.getTime())) return ''
+
+        const d = toDate(date)
+        if (!d) return ''
         
         const year = d.getFullYear()
         const month = String(d.getMonth() + 1).padStart(2, '0')
@@ -322,14 +364,17 @@
     return formatDate(props.modelValue, props.format)
     })
 
-    // Watch for external modelValue changes
+    // Watch for external modelValue changes.
+    // Normalised to Date(s) on the way in: the model may now hold a Y-m-d
+    // string, and handing that straight to VueDatePicker would re-open the
+    // UTC-midnight day shift that toDate exists to close.
     watch(() => props.modelValue, (val) => {
-        internalDate.value = val
+        internalDate.value = Array.isArray(val) ? val.map(toDate) : toDate(val)
         displayValue.value = formattedDate.value
     }, { immediate: true })
 
     watch(internalDate, (newVal) => {
-        if (newVal && !isNaN(new Date(newVal).getTime()) && !isTyping.value) {  // Only update if not typing
+        if (newVal && toDate(newVal) && !isTyping.value) {  // Only update if not typing
             nextTick(() => {
                 displayValue.value = formatDate(newVal, props.format)
             })
@@ -404,8 +449,8 @@
             // JavaScript Date auto-corrects invalid dates (e.g., month 13 becomes month 1 of next year)
             // Update displayValue to show the corrected date
             displayValue.value = formatDate(parsedDate, props.format)
-            emit('update:modelValue', parsedDate)
-            emit('change', parsedDate)
+            emit('update:modelValue', toModel(parsedDate))
+            emit('change', toModel(parsedDate))
             internalDate.value = parsedDate
         } else {
             // Invalid date, reset to previous value
@@ -415,8 +460,11 @@
 
 const handleDateSelect = (date) => {
   internalDate.value = date
-  emit('update:modelValue', date)
-  emit('change', date)
+
+  // Mapped per element for a range, so both ends get the same treatment.
+  const out = props.range && Array.isArray(date) ? date.map(toModel) : toModel(date)
+  emit('update:modelValue', out)
+  emit('change', out)
 
   if (props.range) {
     if (Array.isArray(date) && date[0] && date[1]) {

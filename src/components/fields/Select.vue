@@ -94,9 +94,10 @@
           name="chevron-down"
           type="outline"
           size="16"
-          :class="['transition-transform duration-200', isOpen ? 'rotate-180' : '', 'text-input-border']"
+          color="text-input-border"
+          :class="['transition-transform duration-200', isOpen ? 'rotate-180' : '']"
         />
-        <Icon v-else :name="append" type="outline" size="16" class="text-input-border" />
+        <Icon v-else :name="append" type="outline" size="16" color="text-input-border" />
       </template>
     </Base>
     <Teleport to="body">
