@@ -1,12 +1,9 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Snackbar Component</h1>
+  <div class="doc-examples">
 
     <!-- Function API Examples -->
-    <Card title="Function API (Vuetify Style)" class="space-y-4">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use the snackbar API to show notifications programmatically.
-      </p>
+    <DocExample title="Function API (Vuetify Style)" description="Use the snackbar API to show notifications programmatically.">
+
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         <button
           @click="showSuccess"
@@ -57,13 +54,11 @@
           With Progress
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Positioning Examples -->
-    <Card title="Positioning">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control where snackbars appear on the screen.
-      </p>
+    <DocExample title="Positioning" description="Control where snackbars appear on the screen.">
+
       <div class="grid grid-cols-2 gap-3">
         <button
           @click="showTop"
@@ -78,13 +73,11 @@
           Show at Bottom
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Timeout Examples -->
-    <Card title="Auto-dismiss Timeout">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Set custom timeouts for automatic dismissal.
-      </p>
+    <DocExample title="Auto-dismiss Timeout" description="Set custom timeouts for automatic dismissal.">
+
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <button
           @click="showQuick"
@@ -111,13 +104,11 @@
           No Timeout
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Multi-line Example -->
-    <Card title="Multi-line Messages">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Display longer messages with multiple lines.
-      </p>
+    <DocExample title="Multi-line Messages" description="Display longer messages with multiple lines.">
+
       <div class="space-y-3">
         <button
           @click="showMultiline"
@@ -132,13 +123,11 @@
           Multi-line with Action
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Advanced Examples -->
-    <Card title="Advanced Examples">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Complex snackbar configurations.
-      </p>
+    <DocExample title="Advanced Examples" description="Complex snackbar configurations.">
+
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <button
           @click="showCustomIcon"
@@ -159,23 +148,21 @@
           Complex
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Multiple Snackbars -->
-    <Card title="Multiple Snackbars">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Show multiple snackbars at once - they will stack automatically.
-      </p>
+    <DocExample title="Multiple Snackbars" description="Show multiple snackbars at once - they will stack automatically.">
+
       <button
         @click="showMultiple"
         class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all"
       >
         Show 3 Snackbars
       </button>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="space-y-6">
         <!-- Methods -->
         <div>
@@ -329,7 +316,7 @@ success('Operation completed!')</code></pre>
           </div>
         </div>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 
@@ -486,7 +473,7 @@ const showMultilineWithAction = () => {
 const showCustomIcon = () => {
   show({
     message: 'Custom icon snackbar',
-    icon: 'fas fa-rocket',
+    icon: 'rocket-launch',
     variant: 'success',
     timeout: 5000
   })
@@ -506,7 +493,7 @@ const showComplex = () => {
     title: 'Complex Snackbar!',
     message: 'This combines multiple features: title, icon, action, and progress bar',
     variant: 'secondary',
-    icon: 'fas fa-star',
+    icon: 'star',
     action: 'Learn More',
     timeout: 10000,
     showProgress: true,

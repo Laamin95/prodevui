@@ -1,6 +1,9 @@
 <template>
   <!-- <SnackbarContainer /> -->
+  <!-- Docs pages bring their own header/sidebar -->
+  <router-view v-if="isDocs" />
   <Layout
+    v-else
     :app-bar-height="64"
     :nav-width="navWidth"
     nav-location="left"
@@ -160,11 +163,15 @@
 
 <script setup>
 import { ref, computed, provide, watch   } from 'vue'
+import { useRoute } from 'vue-router'
 import { Layout, AppBar, NavBar, ThemeToggle, Snackbar, ConfirmDialog } from '../src/index'
 import Icon from '@/components/icons/Icon.vue'
 import { globalRtl } from '@/lib/rtl/rtl'
 import { useSnackbar } from '@/lib/useSnackbar'
 
+
+const route = useRoute()
+const isDocs = computed(() => route.matched.some(r => r.meta.layout === 'docs'))
 
 const snackbarAPI = useSnackbar()
 

@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">InputText Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="max-w-md space-y-4">
         <InputText v-model="basicValue" placeholder="Enter text..." />
         <InputText v-model="basicWithLabel" label="Username" placeholder="Enter username" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Values: "{{ basicValue }}", "{{ basicWithLabel }}", "{{ basicWithValue }}"
       </div>
-    </section>
+    </DocExample>
 
     <!-- Input Types -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Input Types</h2>
+    <DocExample title="Input Types">
+
       <div class="max-w-md space-y-4">
         <InputText v-model="typeText" type="text" label="Text" placeholder="Regular text" />
         <InputText v-model="typeEmail" type="email" label="Email" placeholder="email@example.com" />
@@ -27,11 +26,11 @@
         <InputText v-model="typeUrl" type="url" label="URL" placeholder="https://example.com" />
         <InputText v-model="typeSearch" type="search" label="Search" placeholder="Search..." />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="max-w-md space-y-4">
         <InputText v-model="sizeXs" size="xs" label="Extra Small" placeholder="XS size input" />
         <InputText v-model="sizeSm" size="sm" label="Small" placeholder="SM size input" />
@@ -39,11 +38,11 @@
         <InputText v-model="sizeLg" size="lg" label="Large" placeholder="LG size input" />
         <InputText v-model="sizeXl" size="xl" label="Extra Large" placeholder="XL size input" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Icons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Icons</h2>
+    <DocExample title="With Icons">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="iconLeft" 
@@ -78,11 +77,11 @@
           prepend-icon="lock-closed"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Prefix/Suffix -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Prefix/Suffix</h2>
+    <DocExample title="With Prefix/Suffix">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="prefixValue" 
@@ -110,11 +109,11 @@
           suffix=".example.com"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Description & Hint -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description & Hint</h2>
+    <DocExample title="With Description &amp; Hint">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="descValue" 
@@ -138,11 +137,11 @@
           hint="You can change this later in settings"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation States</h2>
+    <DocExample title="Validation States">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="errorValue" 
@@ -173,11 +172,11 @@
           @blur="requiredTouched = true"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Character Counter -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Character Counter</h2>
+    <DocExample title="Character Counter">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="counterValue" 
@@ -202,11 +201,11 @@
           show-count
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Clearable -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Clearable</h2>
+    <DocExample title="Clearable">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="clearableValue" 
@@ -226,11 +225,11 @@
       <div class="text-sm ui-text-secondary">
         Values: "{{ clearableValue }}", "{{ clearableEmail }}"
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="max-w-md space-y-4">
         <InputText 
           v-model="disabledValue" 
@@ -250,11 +249,11 @@
           :loading="true"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="max-w-md space-y-4">
         <InputText v-model="roundedNone" label="None" placeholder="No rounding" rounded="none" />
         <InputText v-model="roundedSm" label="Small" placeholder="Small rounding" rounded="sm" />
@@ -262,11 +261,11 @@
         <InputText v-model="roundedLg" label="Large" placeholder="Large rounding" rounded="lg" />
         <InputText v-model="roundedFull" label="Full" placeholder="Full rounding" rounded="full" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Slots -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Slots</h2>
+    <DocExample title="With Slots">
+
       <div class="max-w-md space-y-4">
         <InputText v-model="slotPrepend" label="With Prepend Slot" placeholder="Enter amount">
           <template #prepend>
@@ -289,11 +288,11 @@
           </template>
         </InputText>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Login Form Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Login Form Example</h2>
+    <DocExample title="Login Form Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Sign In</h3>
         <div class="space-y-4">
@@ -328,11 +327,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Registration Form Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Registration Form Example</h2>
+    <DocExample title="Registration Form Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Create Account</h3>
         <div class="space-y-4">
@@ -386,11 +385,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Search Box Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Search Box Example</h2>
+    <DocExample title="Search Box Example">
+
       <div class="max-w-lg">
         <InputText 
           v-model="searchQuery" 
@@ -414,11 +413,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Payment Form Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Payment Form Example</h2>
+    <DocExample title="Payment Form Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Payment Details</h3>
         <div class="space-y-4">
@@ -458,11 +457,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Address Form Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Address Form Example</h2>
+    <DocExample title="Address Form Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Shipping Address</h3>
         <div class="space-y-4">
@@ -511,11 +510,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Profile Settings Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Profile Settings Example</h2>
+    <DocExample title="Profile Settings Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Profile Information</h3>
@@ -562,11 +561,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Inline Edit Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Inline Edit Example</h2>
+    <DocExample title="Inline Edit Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-4">
         <div class="space-y-3">
           <div class="flex items-center gap-3">
@@ -615,11 +614,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -640,11 +639,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Events Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Events Reference</h2>
+    <DocSection title="Events Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -663,11 +662,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Slots Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Slots Reference</h2>
+    <DocSection title="Slots Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -684,7 +683,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>
@@ -778,13 +777,13 @@ const loginPasswordError = ref('')
 const validateLogin = () => {
   loginEmailError.value = ''
   loginPasswordError.value = ''
-  
+
   if (!loginEmail.value) {
     loginEmailError.value = 'Email is required'
   } else if (!isValidEmail(loginEmail.value)) {
     loginEmailError.value = 'Please enter a valid email'
   }
-  
+
   if (!loginPassword.value) {
     loginPasswordError.value = 'Password is required'
   }

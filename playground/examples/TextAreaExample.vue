@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">TextArea Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="max-w-2xl space-y-4">
         <Textarea v-model="basicValue" placeholder="Enter text..." />
         <Textarea v-model="basicWithLabel" rounded="lg" label="Message" placeholder="Enter your message" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Basic Value: "{{ basicValue }}"
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="max-w-2xl space-y-4">
         <Textarea v-model="sizeXs" size="xs" label="Extra Small" placeholder="XS size textarea" />
         <Textarea v-model="sizeSm" size="sm" label="Small" placeholder="SM size textarea" />
@@ -25,11 +24,11 @@
         <Textarea v-model="sizeLg" size="lg" label="Large" placeholder="LG size textarea" />
         <Textarea v-model="sizeXl" size="xl" label="Extra Large" placeholder="XL size textarea" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rows and Heights -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rows and Heights</h2>
+    <DocExample title="Rows and Heights">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="rowsSmall" 
@@ -57,11 +56,11 @@
           :max-height="`600px`"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="disabledValue" 
@@ -89,11 +88,11 @@
           required
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Clearable Button -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Clearable</h2>
+    <DocExample title="Clearable">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="clearableValue" 
@@ -105,11 +104,11 @@
           Current value: "{{ clearableValue }}"
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Auto Expand -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Auto Expand</h2>
+    <DocExample title="Auto Expand">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="autoExpandValue" 
@@ -122,11 +121,11 @@
           Try typing multiple lines - the textarea will expand automatically!
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Max Length -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Max Length</h2>
+    <DocExample title="Max Length">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="maxLengthValue" 
@@ -138,11 +137,11 @@
           Characters: {{ maxLengthValue.length }} / 100
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Resizable Option -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Resizable Option</h2>
+    <DocExample title="Resizable Option">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="resizableValue" 
@@ -159,11 +158,11 @@
           :resizable="false"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Styling Options -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Styling Options</h2>
+    <DocExample title="Styling Options">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="styleRounded" 
@@ -184,11 +183,11 @@
           bg="bg-blue-50"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Hints and Help Text -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Hints and Help Text</h2>
+    <DocExample title="Hints and Help Text">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="hintValue" 
@@ -205,11 +204,11 @@
           hint="Hint text still shows with errors"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Real-world Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Real-world Example</h2>
+    <DocExample title="Real-world Example">
+
       <div class="max-w-2xl space-y-4">
         <Textarea 
           v-model="feedbackValue" 
@@ -231,7 +230,7 @@
           Submit Feedback
         </button>
       </div>
-    </section>
+    </DocExample>
   </div>
 </template>
 

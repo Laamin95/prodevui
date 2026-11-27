@@ -1,9 +1,13 @@
 <template>
-
-<SearchInput
-    v-model="data.name"
-    label="Name"
-/>
+  <div class="doc-examples">
+    <DocExample title="Usage">
+    
+    <SearchInput
+        v-model="data.name"
+        label="Name"
+    />
+    </DocExample>
+  </div>
 </template>
 <script setup>
 

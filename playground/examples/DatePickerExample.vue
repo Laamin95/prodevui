@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">DatePicker Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="max-w-md space-y-4">
         <DatePicker v-model="basicDate" placeholder="Select a date" />
         <DatePicker v-model="basicWithLabel" label="Date of Birth" placeholder="Choose your birthday" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Values: {{ basicDate }}, {{ basicWithLabel }}, {{ basicPreset }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Date Formats -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Date Formats</h2>
+    <DocExample title="Date Formats">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="formatDefault" 
@@ -45,11 +44,11 @@
           format="MMM D, YY"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="max-w-md space-y-4">
         <DatePicker v-model="sizeXs" size="xs" label="Extra Small" placeholder="XS size" />
         <DatePicker v-model="sizeSm" size="sm" label="Small" placeholder="SM size" />
@@ -57,11 +56,11 @@
         <DatePicker v-model="sizeLg" size="lg" label="Large" placeholder="LG size" />
         <DatePicker v-model="sizeXl" size="xl" label="Extra Large" placeholder="XL size" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Icons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Icons</h2>
+    <DocExample title="With Icons">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="iconLeft" 
@@ -82,11 +81,11 @@
           prepend-icon="clock"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Date Range Selection -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Date Range Selection</h2>
+    <DocExample title="Date Range Selection">
+
       <div class="max-w-lg space-y-4">
         <div class="grid grid-cols-2 gap-4">
           <DatePicker 
@@ -112,11 +111,11 @@
       <div class="text-sm ui-text-secondary">
         Range: {{ rangeStart }} - {{ rangeEnd }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Min/Max Date Constraints -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Min/Max Date Constraints</h2>
+    <DocExample title="Min/Max Date Constraints">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="minDate" 
@@ -141,11 +140,11 @@
           hint="Only dates within 30 days of today"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Disabled Dates -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Disabled Dates</h2>
+    <DocExample title="Disabled Dates">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="noWeekends" 
@@ -168,11 +167,11 @@
           :disabled-dates="disabledSpecificDates"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Multiple Dates -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Multiple Dates Selection</h2>
+    <DocExample title="Multiple Dates Selection">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="multipleDates" 
@@ -196,11 +195,11 @@
           </span>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Description & Hint -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description & Hint</h2>
+    <DocExample title="With Description &amp; Hint">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="descDate" 
@@ -222,11 +221,11 @@
           hint="Must be at least 2 weeks in advance"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation States</h2>
+    <DocExample title="Validation States">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="errorDate" 
@@ -248,11 +247,11 @@
           :warning="warningDate ? 'This date may have limited availability' : ''"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="disabledDate" 
@@ -278,11 +277,11 @@
           clearable
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="max-w-md space-y-4">
         <DatePicker v-model="roundedNone" label="None" placeholder="No rounding" rounded="none" />
         <DatePicker v-model="roundedSm" label="Small" placeholder="Small rounding" rounded="sm" />
@@ -290,11 +289,11 @@
         <DatePicker v-model="roundedLg" label="Large" placeholder="Large rounding" rounded="lg" />
         <DatePicker v-model="roundedFull" label="Full" placeholder="Full rounding" rounded="full" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Month/Year Picker -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Month/Year Picker</h2>
+    <DocExample title="Month/Year Picker">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="monthOnly" 
@@ -318,11 +317,11 @@
           format="[Q]Q YYYY"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Time Selection -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Date & Time Selection</h2>
+    <DocExample title="Date &amp; Time Selection">
+
       <div class="max-w-md space-y-4">
         <DatePicker 
           v-model="dateTime" 
@@ -347,11 +346,11 @@
           format="HH:mm"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Inline Calendar -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Inline Calendar</h2>
+    <DocExample title="Inline Calendar">
+
       <div class="max-w-md">
         <DatePicker 
           v-model="inlineDate" 
@@ -362,11 +361,11 @@
           Selected: {{ inlineDate || 'None' }}
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Booking Form Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Booking Form Example</h2>
+    <DocExample title="Booking Form Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Book Your Stay</h3>
         <div class="space-y-4">
@@ -417,11 +416,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Event Scheduler Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Event Scheduler Example</h2>
+    <DocExample title="Event Scheduler Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Schedule New Event</h3>
         <div class="space-y-4">
@@ -477,11 +476,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Flight Search Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Flight Search Example</h2>
+    <DocExample title="Flight Search Example">
+
       <div class="max-w-2xl bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="flex items-center gap-4 mb-4">
           <label class="flex items-center gap-2 cursor-pointer">
@@ -530,11 +529,11 @@
           Search Flights
         </button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Birthday Picker Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Birthday Picker Example</h2>
+    <DocExample title="Birthday Picker Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Personal Information</h3>
         <div class="space-y-4">
@@ -562,11 +561,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Appointment Scheduler Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Appointment Scheduler Example</h2>
+    <DocExample title="Appointment Scheduler Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Schedule Appointment</h3>
@@ -607,11 +606,11 @@
           </p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Report Date Range Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Report Date Range Example</h2>
+    <DocExample title="Report Date Range Example">
+
       <div class="max-w-2xl bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="flex flex-wrap items-end gap-4">
           <div class="flex-1 min-w-[200px]">
@@ -652,11 +651,11 @@
           </p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -677,11 +676,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Events Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Events Reference</h2>
+    <DocSection title="Events Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -700,11 +699,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Slots Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Slots Reference</h2>
+    <DocSection title="Slots Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -721,7 +720,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>

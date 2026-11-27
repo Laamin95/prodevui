@@ -1,24 +1,28 @@
 <template>
-  <Card :title="'File Upload'" class="mb-4">
-    <div class="space-y-3">
-      <File
-        v-model="files"
-        label="Upload files"
-        hint="Images allowed, max 2MB each"
-        :accept="'image/*,.pdf'"
-        :max-size-mb="2"
-        :multiple="true"
-        
-      />
-
-      <div v-if="files.length" class="mt-2">
-        <div class="text-sm text-input-text mb-1">Selected:</div>
-        <ul class="space-y-1">
-          <li v-for="(f, i) in files" :key="i" class="text-xs text-input-text">{{ f.file.name }} — {{ formatSize(f.file.size) }}</li>
-        </ul>
-      </div>
-    </div>
-  </Card>
+  <div class="doc-examples">
+    <DocExample title="Usage">
+      <Card :title="'File Upload'" class="mb-4">
+        <div class="space-y-3">
+          <File
+            v-model="files"
+            label="Upload files"
+            hint="Images allowed, max 2MB each"
+            :accept="'image/*,.pdf'"
+            :max-size-mb="2"
+            :multiple="true"
+            
+          />
+    
+          <div v-if="files.length" class="mt-2">
+            <div class="text-sm text-input-text mb-1">Selected:</div>
+            <ul class="space-y-1">
+              <li v-for="(f, i) in files" :key="i" class="text-xs text-input-text">{{ f.file.name }} — {{ formatSize(f.file.size) }}</li>
+            </ul>
+          </div>
+        </div>
+      </Card>
+    </DocExample>
+  </div>
 </template>
 
 <script setup>

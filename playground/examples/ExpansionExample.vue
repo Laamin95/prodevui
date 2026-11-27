@@ -1,22 +1,21 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-8">
-    <h2 class="text-3xl font-bold ui-text-color mb-6">Expansion Panel Component</h2>
+  <div class="doc-examples">
 
     <!-- Example 1: Basic Expansion Panel -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">Basic Expansion Panel</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Simple accordion with titles and content.</p>
+    <DocExample title="Basic Expansion Panel" description="Simple accordion with titles and content.">
+
+      
       <Expansion
         v-model="basicModel"
         :items="basicItems"
         @change="handleChange"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 2: With Left Icons -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">With Left Icons</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Expansion panels with custom left icons.</p>
+    <DocExample title="With Left Icons" description="Expansion panels with custom left icons.">
+
+      
       <Expansion
         v-model="iconModel"
         :items="iconItems"
@@ -29,44 +28,44 @@
           </div>
         </template>
       </Expansion>
-    </div>
+    </DocExample>
 
     <!-- Example 3: With Badges -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">With Badges</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Panels with status badges.</p>
+    <DocExample title="With Badges" description="Panels with status badges.">
+
+      
       <Expansion
         v-model="badgeModel"
         :items="badgeItems"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 4: With Actions -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">With Action Buttons</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Panels with action buttons in content.</p>
+    <DocExample title="With Action Buttons" description="Panels with action buttons in content.">
+
+      
       <Expansion
         v-model="actionModel"
         :items="actionItems"
         @action-click="handleActionClick"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 5: Multiple Open Panels -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">Multiple Open Panels</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Allow multiple panels to be open at once.</p>
+    <DocExample title="Multiple Open Panels" description="Allow multiple panels to be open at once.">
+
+      
       <Expansion
         v-model="multipleModel"
         :items="basicItems"
         :exclusive="false"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 6: Custom Content -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">Custom Content</h3>
-      <p class="text-sm text-ui-text-secondary mb-4">Using custom slot content.</p>
+    <DocExample title="Custom Content" description="Using custom slot content.">
+
+      
       <Expansion
         v-model="customModel"
         :items="customItems"
@@ -76,18 +75,18 @@
             <p>{{ item.content }}</p>
             <div v-if="item.features" class="grid grid-cols-2 gap-2">
               <div v-for="feature in item.features" :key="feature" class="text-sm flex items-center gap-2">
-                <i class="fas fa-check text-success" />
+                <Icon name="check-circle" :size="16" color="#10b981" />
                 <span>{{ feature }}</span>
               </div>
             </div>
           </div>
         </template>
       </Expansion>
-    </div>
+    </DocExample>
 
     <!-- Event Log -->
-    <div class="border border-color rounded-lg p-6 space-y-4">
-      <h3 class="text-xl font-semibold ui-text-color">Event Log</h3>
+    <DocExample title="Event Log">
+
       <div class="bg-color-1 rounded-md p-4 h-48 overflow-y-auto border border-color scrollbar-thin">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           No events yet...
@@ -102,7 +101,7 @@
       >
         Clear Log
       </button>
-    </div>
+    </DocExample>
   </div>
 </template>
 
@@ -148,19 +147,19 @@
     {
       id: 1,
       title: 'Installation',
-      icon: 'fas fa-download',
+      icon: 'arrow-down-tray',
       content: 'Install the package using npm: npm install @ui/components'
     },
     {
       id: 2,
       title: 'Configuration',
-      icon: 'fas fa-cog',
+      icon: 'cog-6-tooth',
       content: 'Configure your theme settings in the config file to match your brand.'
     },
     {
       id: 3,
       title: 'Usage',
-      icon: 'fas fa-code',
+      icon: 'code-bracket',
       content: 'Import and use components in your Vue applications with ease.'
     }
   ]

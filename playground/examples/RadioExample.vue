@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">Radio Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="flex flex-wrap items-center gap-6">
         <Radio v-model="basic" value="option1" label="Option 1" name="basic" />
         <Radio v-model="basic" value="option2" label="Option 2" name="basic" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Selected: {{ basic }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Description -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description</h2>
+    <DocExample title="With Description">
+
       <div class="space-y-4 max-w-md">
         <Radio 
           v-model="plan" 
@@ -44,11 +43,11 @@
       <div class="text-sm ui-text-secondary">
         Selected plan: {{ plan }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="flex flex-wrap items-end gap-8">
         <div class="text-center">
           <Radio v-model="sizeDemo" value="xs" name="size" size="xs" />
@@ -71,11 +70,11 @@
           <p class="text-xs ui-text-secondary mt-2">XL</p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Colors -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Colors</h2>
+    <DocExample title="Colors">
+
       <div class="flex flex-wrap items-center gap-6">
         <Radio v-model="colorDemo" value="primary" name="color" label="Primary" color="primary" />
         <Radio v-model="colorDemo" value="success" name="color" label="Success" color="success" />
@@ -83,20 +82,20 @@
         <Radio v-model="colorDemo" value="danger" name="color" label="Danger" color="danger" />
         <Radio v-model="colorDemo" value="info" name="color" label="Info" color="info" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Label Positions -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Label Positions</h2>
+    <DocExample title="Label Positions">
+
       <div class="space-y-4 max-w-md">
         <Radio v-model="posDemo" value="right" name="position" label="Label on right (default)" />
         <Radio v-model="posDemo" value="left" name="position" label="Label on left" label-position="left" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="space-y-4">
         <div class="flex flex-wrap items-center gap-6">
           <Radio v-model="stateDisabled" value="off" name="disabled" label="Disabled (off)" :disabled="true" />
@@ -106,11 +105,11 @@
           <Radio v-model="stateReadonly" value="readonly" name="readonly" label="Readonly" :readonly="true" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation</h2>
+    <DocExample title="Validation">
+
       <div class="space-y-4 max-w-md">
         <div class="space-y-2">
           <Radio 
@@ -144,11 +143,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Slot Content -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Slot Content</h2>
+    <DocExample title="With Slot Content">
+
       <div class="space-y-4 max-w-md">
         <Radio v-model="slotDemo" value="terms" name="slot">
           I agree to the <a href="#" class="text-primary underline hover:text-primary/80">terms of service</a>
@@ -163,11 +162,11 @@
           </span>
         </Radio>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Pricing Plans Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Pricing Plans Example</h2>
+    <DocExample title="Pricing Plans Example">
+
       <div class="max-w-2xl">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div 
@@ -215,11 +214,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Shipping Options Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Shipping Options Example</h2>
+    <DocExample title="Shipping Options Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Select Shipping Method</h3>
@@ -251,11 +250,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Payment Method Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Payment Method Example</h2>
+    <DocExample title="Payment Method Example">
+
       <div class="max-w-md space-y-3">
         <div 
           v-for="payment in paymentMethods" 
@@ -282,11 +281,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Survey Question Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Survey Question Example</h2>
+    <DocExample title="Survey Question Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-2">How satisfied are you with our service?</h3>
         <p class="text-sm ui-text-secondary mb-4">Please select one option</p>
@@ -307,11 +306,11 @@
           </p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Inline Radio Group -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Inline Radio Group</h2>
+    <DocExample title="Inline Radio Group">
+
       <div class="max-w-lg space-y-6">
         <div>
           <label class="text-sm font-medium ui-text-primary block mb-2">Select priority:</label>
@@ -332,11 +331,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -357,7 +356,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>

@@ -5,8 +5,17 @@
       direction === 'vertical' ? 'py-2' : 'py-6 px-2'
     ]"
   >
-    <!-- Rail line -->
+    <!--
+      Rail line — one element spanning the whole timeline.
+
+      Skipped when `segmented`, which draws a separate run of line beneath
+      each dot instead. That costs a few more nodes but buys two things a
+      single rail cannot do: a per-item colour (so the line itself can show
+      progress) and a line that stops at the last dot rather than running on
+      to the foot of the container.
+    -->
     <div
+      v-if="!segmented"
       :class="[
         'absolute top-0 bottom-0 w-0.5 bg-color-4',
         direction === 'vertical' && side === 'both' ? 'left-1/2 -translate-x-1/2' : '',
@@ -31,8 +40,34 @@
           condensed ? 'mb-3' : 'mb-6'
         ]"
       >
-        <!-- Dot -->
+        <!-- This item's run of line, when the rail is drawn per item. -->
         <div
+          v-if="segmented && i < items.length - 1"
+          :class="['absolute w-0.5', item.lineClass || 'bg-color-3']"
+          :style="{
+            top: `calc(0.5rem + ${dotSizePx}px)`,
+            bottom: `-${condensed ? 12 : 24}px`,
+            ...(side === 'one'
+              ? (isRtl ? { right: `${dotSizePx / 2 - 1}px` } : { left: `${dotSizePx / 2 - 1}px` })
+              : { left: '50%', transform: 'translateX(-50%)' })
+          }"
+        ></div>
+
+        <!-- Dot. The slot replaces it outright, so the caller can put a tick,
+             an icon or a number inside one — set `dot-size` to its pixel size
+             and the rail and card stay lined up with it. -->
+        <div
+          v-if="hasDotSlot"
+          :class="[
+            'absolute z-10 flex items-center justify-center',
+            side === 'one' ? (isRtl ? 'right-0' : 'left-0') : 'left-1/2 -translate-x-1/2'
+          ]"
+          :style="{ top: '0.5rem' }"
+        >
+          <slot name="dot" :item="item" :index="i" />
+        </div>
+        <div
+          v-else
           :class="[
             'absolute rounded-full border border-solid shadow-sm',
             statusColor(item),
@@ -49,14 +84,16 @@
         <!-- Content card -->
         <div
           :class="[
-            'border border-color-2 rounded-md py-3 px-4 transition-all',
+            'border border-color-2 shadow-sm rounded-md py-3 px-4 transition-all',
             'align-' + align,
             clickable ? 'cursor-pointer hover:shadow-md' : '',
-            elevation === 0 ? 'shadow-none' : elevation === 1 ? 'shadow-sm' : elevation === 2 ? 'shadow-md' : 'shadow-lg'
+            elevation === 0 ? 'shadow-none' : elevation === 1 ? 'shadow-sm' : elevation === 2 ? 'shadow-md' : 'shadow-lg',
+            item.cardClass
           ]"
           :style="{
-            background: 'var(--color-2)',
-            ...cardStyle(i)
+            background: 'var(--color-1)',
+            ...cardOffset(i),
+            ...(item.cardStyle || {})
           }"
           role="group"
           tabindex="0"
@@ -90,6 +127,13 @@
       >
         <!-- Dot -->
         <div
+          v-if="hasDotSlot"
+          class="absolute z-10 flex items-center justify-center left-1/2 -translate-x-1/2 top-0"
+        >
+          <slot name="dot" :item="item" :index="i" />
+        </div>
+        <div
+          v-else
           :class="[
             'absolute rounded-full border border-solid shadow-sm left-1/2 -translate-x-1/2 top-0',
             statusColor(item)
@@ -107,9 +151,10 @@
             'border border-solid border-color rounded-md py-3 px-4 mt-4 transition-all',
             'align-' + align,
             elevation === 0 ? 'shadow-none' : elevation === 1 ? 'shadow-sm' : elevation === 2 ? 'shadow-md' : 'shadow-lg',
-            equalizeCards ? 'flex-1' : ''
+            equalizeCards ? 'flex-1' : '',
+            item.cardClass
           ]"
-          :style="{ background: 'var(--color-2)' }"
+          :style="{ background: 'var(--color-2)', ...(item.cardStyle || {}) }"
           role="group"
           tabindex="0"
           @click="emit('item-click', { item, index: i })"
@@ -172,9 +217,23 @@
       type: String,
       default: 'circle'
     },
+    /**
+     * 'sm' | 'md' | 'lg', or a number of pixels. Pass the pixel size when
+     * using the #dot slot so the rail and the card offset line up with
+     * whatever the slot renders.
+     */
     dotSize: {
-      type: String,
+      type: [String, Number],
       default: 'lg'
+    },
+    /**
+     * Draw the rail as a separate run of line beneath each dot rather than
+     * one element behind the whole timeline. Lets an item colour its own
+     * segment through `item.lineClass`, and stops the line at the last dot.
+     */
+    segmented: {
+      type: Boolean,
+      default: false
     },
     clickable: {
       type: Boolean,
@@ -204,9 +263,16 @@
   const slots = useSlots()
   const hasItemSlot = computed(() => !!slots.item)
   const hasDefaultSlot = computed(() => !!slots.default)
+  const hasDotSlot = computed(() => !!slots.dot)
 
-  // Vertical line position and dot offsets
-  const dotSizePx = computed(() => (props.dotSize === 'sm' ? 10 : props.dotSize === 'lg' ? 16 : 12))
+  // Vertical line position and dot offsets. A number (or a numeric string) is
+  // taken as a pixel size, which is what a #dot slot needs so the rail and the
+  // card offset follow whatever it renders.
+  const dotSizePx = computed(() => {
+    const n = Number(props.dotSize)
+    if (props.dotSize !== '' && props.dotSize !== null && !Number.isNaN(n)) return n
+    return props.dotSize === 'sm' ? 10 : props.dotSize === 'lg' ? 16 : 12
+  })
   const gapPx = computed(() => props.gap ?? 16)
 
   function itemSide(index) {
@@ -219,7 +285,9 @@
     return isRtl.value ? (logical === 'left' ? 'right' : 'left') : logical
   }
 
-  function cardStyle(index) {
+  /** Where the card sits relative to the rail. Not to be confused with an
+   *  item's own `cardStyle`, which is merged in after this. */
+  function cardOffset(index) {
     if (props.direction === 'horizontal') return {}
     if (props.side === 'one') {
       return {

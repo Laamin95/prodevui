@@ -1,49 +1,49 @@
 <template>
-  <div class="space-y-12">
+  <div class="doc-examples">
     <!-- Example 1: Basic Footer -->
-    <div class="border border-color rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4 ui-text-color">Basic Footer</h2>
+    <DocExample title="Basic Footer">
+
       <Footer
         :sections="basicSections"
         :bottom-links="bottomLinks"
         copyright="© 2026 Your Company. All rights reserved."
       />
-    </div>
+    </DocExample>
 
     <!-- Example 2: Footer with Newsletter -->
-    <div class="border border-color rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4 ui-text-color">Footer with Newsletter</h2>
+    <DocExample title="Footer with Newsletter">
+
       <Footer
         :sections="companySections"
         :newsletter="newsletterConfig"
         :bottom-links="bottomLinks"
         @newsletter-submit="handleNewsletterSubmit"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 3: Minimal Footer -->
-    <div class="border border-color rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4 ui-text-color">Minimal Footer</h2>
+    <DocExample title="Minimal Footer">
+
       <Footer
         :sections="minimalSections"
         :bottom-links="minimalBottomLinks"
       />
-    </div>
+    </DocExample>
 
     <!-- Example 4: Footer with Theme Switcher -->
-    <div class="border border-color rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4 ui-text-color">Footer with Theme Switcher</h2>
+    <DocExample title="Footer with Theme Switcher">
+
       <Footer
         :sections="basicSections"
         :bottom-links="bottomLinks"
         :show-theme-switcher="true"
         @theme-toggle="handleThemeToggle"
       />
-    </div>
+    </DocExample>
 
     <!-- Event Log -->
-    <div class="border border-color rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4 ui-text-color">Event Log</h2>
+    <DocExample title="Event Log">
+
       <div class="bg-color-1 rounded-md p-4 h-48 overflow-y-auto border border-color">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           No events yet...
@@ -58,7 +58,7 @@
       >
         Clear Log
       </button>
-    </div>
+    </DocExample>
   </div>
 </template>
 
@@ -124,9 +124,9 @@
     {
       title: 'Follow Us',
       social: [
-        { icon: 'fab fa-twitter', href: 'https://twitter.com', label: 'Twitter', target: '_blank' },
-        { icon: 'fab fa-github', href: 'https://github.com', label: 'GitHub', target: '_blank' },
-        { icon: 'fab fa-linkedin', href: 'https://linkedin.com', label: 'LinkedIn', target: '_blank' }
+        { icon: 'chat-bubble-left-right', href: 'https://twitter.com', label: 'Twitter', target: '_blank' },
+        { icon: 'code-bracket', href: 'https://github.com', label: 'GitHub', target: '_blank' },
+        { icon: 'briefcase', href: 'https://linkedin.com', label: 'LinkedIn', target: '_blank' }
       ]
     }
   ]

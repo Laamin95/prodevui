@@ -1,8 +1,8 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-8">
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">Dropdown Components</h2>
+  <div class="doc-examples">
+
     
-    <Card title="Dropdown Examples" class="space-y-6">
+    <DocExample title="Dropdown Examples">
       <div class="flex items-center gap-4 flex-wrap">
         <!-- Basic Dropdown with items prop -->
         <Dropdown label="Select Option" :items="items" @select="handleSelect" />
@@ -52,7 +52,7 @@
       <div class="mt-4 p-4 bg-gray-100 rounded">
         <p class="text-sm font-medium">Selected: {{ selectedItem || 'None' }}</p>
       </div>
-    </Card>
+    </DocExample>
   </div>
 </template>
 

@@ -16,6 +16,7 @@ import Breadcrumbs from './defaults/Breadcrumbs.vue'
 import Card from './defaults/Card.vue'
 import ConfirmDialog from './defaults/ConfirmDialog.vue'
 import Divider from './defaults/Divider.vue'
+import Drawer from './defaults/Drawer.vue'
 import Dropdown from './defaults/Dropdown.vue'
 import DropdownItem from './defaults/DropdownItem.vue'
 import Expansion from './defaults/Expansion.vue'
@@ -27,9 +28,13 @@ import SplitLayout from './defaults/SplitLayout.vue'
 import NavBar from './defaults/NavBar.vue'
 import Overlay from './defaults/Overlay.vue'
 import Pagination from './defaults/Pagination.vue'
+import Progress from './defaults/Progress.vue'
+import ProgressCircular from './defaults/ProgressCircular.vue'
 import SideBar from './defaults/Sidebar.vue'
 import SideBarItem from './defaults/SidebarItem.vue'
+import Skeleton from './defaults/Skeleton.vue'
 import Snackbar from './defaults/Snackbar.vue'
+import Spinner from './defaults/Spinner.vue'
 import Timeline from './defaults/Timeline.vue'
 import TimelineItem from './defaults/TimelineItem.vue'
 import Tab from './defaults/Tab.vue'
@@ -78,6 +83,7 @@ export {
   Card,
   ConfirmDialog,
   Divider,
+  Drawer,
   Dropdown,
   DropdownItem,
   Expansion,
@@ -89,9 +95,13 @@ export {
   NavBar,
   Overlay,
   Pagination,
+  Progress,
+  ProgressCircular,
   SideBar,
   SideBarItem,
+  Skeleton,
   Snackbar,
+  Spinner,
   ThemeToggle,
   Timeline,
   TimelineItem,
@@ -139,6 +149,7 @@ const components: Record<string, any> = {
   UiCard: Card,
   UiConfirmDialog: ConfirmDialog,
   UiDivider: Divider,
+  UiDrawer: Drawer,
   UiDropdown: Dropdown,
   UiDropdownItem: DropdownItem,
   UiExpansion: Expansion,
@@ -150,9 +161,13 @@ const components: Record<string, any> = {
   UiNavBar: NavBar,
   UiOverlay: Overlay,
   UiPagination: Pagination,
+  UiProgress: Progress,
+  UiProgressCircular: ProgressCircular,
   UiSideBar: SideBar,
   UiSideBarItem: SideBarItem,
+  UiSkeleton: Skeleton,
   UiSnackbar: Snackbar,
+  UiSpinner: Spinner,
   UiThemeToggle: ThemeToggle,
   UiTimeline: Timeline,
   UiTimelineItem: TimelineItem,

@@ -1,9 +1,8 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-8">
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">Banner Components</h2>
+  <div class="doc-examples">
 
     <!-- Controls -->
-    <Card title="Banner Controls">
+    <DocExample title="Banner Controls">
       <div class="space-y-4">
         <div class="flex gap-2 flex-wrap">
           <Button @click="showDefault = true" color="gray" size="sm">Show Default</Button>
@@ -13,10 +12,11 @@
           <Button @click="showError = true" color="danger" size="sm">Show Error</Button>
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Banner Examples -->
-    <div class="space-y-4">
+    <DocExample title="Live Banners" description="The banners the controls above show and hide.">
+      <div class="space-y-4">
       <!-- Default Banner -->
       <Banner
         v-model="showDefault"
@@ -68,9 +68,10 @@
         sticky
       />
     </div>
+    </DocExample>
 
     <!-- More Examples -->
-    <Card title="Banner Variants">
+    <DocExample title="Banner Variants">
       <div class="space-y-6">
         <!-- With Actions -->
         <Banner
@@ -167,10 +168,10 @@
         <Button @click="showAllBanners" size="sm">Show All Banners</Button>
         <Button @click="hideAllBanners" variant="outlined" size="sm">Hide All Banners</Button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="border-b">
@@ -227,7 +228,7 @@
           </tbody>
         </table>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

@@ -1,27 +1,22 @@
 <template>
-  <div class="p-6 max-w-6xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Avatar Component</h1>
+  <div class="doc-examples">
 
     <!-- Basic Avatars -->
-    <Card title="Basic Avatars">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Simple avatars with images, icons, and initials.
-      </p>
+    <DocExample title="Basic Avatars" description="Simple avatars with images, icons, and initials.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar src="https://i.pravatar.cc/150?img=1" alt="User 1" />
         <Avatar src="https://i.pravatar.cc/150?img=2" alt="User 2" />
         <Avatar name="John Doe" />
         <Avatar name="Jane Smith" />
-        <Avatar icon="fas fa-user" />
-        <Avatar icon="fas fa-robot" variant="primary" />
+        <Avatar icon="user" />
+        <Avatar icon="cpu-chip" variant="primary" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Sizes -->
-    <Card title="Sizes">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Available in 6 different sizes from xs to 2xl.
-      </p>
+    <DocExample title="Sizes" description="Available in 6 different sizes from xs to 2xl.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar src="https://i.pravatar.cc/150?img=3" size="xs" />
         <Avatar src="https://i.pravatar.cc/150?img=3" size="sm" />
@@ -30,13 +25,11 @@
         <Avatar src="https://i.pravatar.cc/150?img=3" size="xl" />
         <Avatar src="https://i.pravatar.cc/150?img=3" size="2xl" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Variants -->
-    <Card title="Color Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different color variants for avatars without images.
-      </p>
+    <DocExample title="Color Variants" description="Different color variants for avatars without images.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar name="Default" variant="default" />
         <Avatar name="Primary" variant="primary" />
@@ -47,13 +40,11 @@
         <Avatar name="Info" variant="info" />
         <Avatar name="Gradient" variant="gradient" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Rounded Styles -->
-    <Card title="Rounded Styles">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different border radius options.
-      </p>
+    <DocExample title="Rounded Styles" description="Different border radius options.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar src="https://i.pravatar.cc/150?img=4" rounded="square" size="lg" />
         <Avatar src="https://i.pravatar.cc/150?img=4" rounded="sm" size="lg" />
@@ -61,52 +52,44 @@
         <Avatar src="https://i.pravatar.cc/150?img=4" rounded="lg" size="lg" />
         <Avatar src="https://i.pravatar.cc/150?img=4" rounded="full" size="lg" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Borders -->
-    <Card title="With Borders">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Avatars with colored borders.
-      </p>
+    <DocExample title="With Borders" description="Avatars with colored borders.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar src="https://i.pravatar.cc/150?img=5" size="lg" :bordered="true" border-color="primary" />
         <Avatar name="JS" size="lg" :bordered="true" border-color="success" variant="success" />
         <Avatar name="AB" size="lg" :bordered="true" border-color="error" variant="error" />
-        <Avatar icon="fas fa-star" size="lg" :bordered="true" border-color="warning" variant="warning" />
+        <Avatar icon="star" size="lg" :bordered="true" border-color="warning" variant="warning" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Status Dots -->
-    <Card title="Status Indicators">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Avatars with status dots in different positions.
-      </p>
+    <DocExample title="Status Indicators" description="Avatars with status dots in different positions.">
+
       <div class="flex flex-wrap items-center gap-6">
         <Avatar src="https://i.pravatar.cc/150?img=6" size="lg" :dot="true" dot-color="success" />
         <Avatar src="https://i.pravatar.cc/150?img=7" size="lg" :dot="true" dot-color="error" dot-position="top-right" />
         <Avatar name="JD" size="lg" :dot="true" dot-color="warning" dot-position="bottom-left" />
         <Avatar name="AS" size="lg" :dot="true" dot-color="info" dot-position="top-left" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Badges -->
-    <Card title="With Badges">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Avatars with notification badges.
-      </p>
+    <DocExample title="With Badges" description="Avatars with notification badges.">
+
       <div class="flex flex-wrap items-center gap-6">
         <Avatar src="https://i.pravatar.cc/150?img=8" size="lg" badge="3" dot-color="error" />
         <Avatar name="JD" size="lg" badge="9+" dot-color="primary" />
-        <Avatar icon="fas fa-bell" size="lg" badge="99" dot-color="warning" variant="info" />
+        <Avatar icon="bell" size="lg" badge="99" dot-color="warning" variant="info" />
         <Avatar src="https://i.pravatar.cc/150?img=9" size="xl" badge="5" dot-color="success" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Clickable Avatars -->
-    <Card title="Clickable Avatars">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Avatars with click handlers (hover to see effect).
-      </p>
+    <DocExample title="Clickable Avatars" description="Avatars with click handlers (hover to see effect).">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar
           src="https://i.pravatar.cc/150?img=10"
@@ -122,41 +105,37 @@
           @click="handleAvatarClick('John Doe')"
         />
         <Avatar
-          icon="fas fa-cog"
+          icon="cog-6-tooth"
           size="lg"
           variant="secondary"
           :clickable="true"
           @click="handleAvatarClick('Settings')"
         />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Avatar Groups -->
-    <Card title="Avatar Groups">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Stack avatars to show multiple users.
-      </p>
+    <DocExample title="Avatar Groups" description="Stack avatars to show multiple users.">
+
       <div class="flex -space-x-4">
         <Avatar src="https://i.pravatar.cc/150?img=11" size="lg" :bordered="true" />
         <Avatar src="https://i.pravatar.cc/150?img=12" size="lg" :bordered="true" />
         <Avatar src="https://i.pravatar.cc/150?img=13" size="lg" :bordered="true" />
         <Avatar name="+5" size="lg" variant="primary" :bordered="true" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Error Handling -->
-    <Card title="Image Error Handling">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Fallback to initials when image fails to load.
-      </p>
+    <DocExample title="Image Error Handling" description="Fallback to initials when image fails to load.">
+
       <div class="flex flex-wrap items-center gap-4">
         <Avatar src="https://invalid-url.com/image.jpg" name="Fallback User" size="lg" />
         <Avatar src="" name="No Image" size="lg" variant="primary" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Event Log -->
-    <Card title="Event Log">
+    <DocExample title="Event Log">
       <div class="bg-color-1 rounded-md p-4 h-32 overflow-y-auto border border-color scrollbar-thin">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           No events yet...
@@ -171,10 +150,10 @@
       >
         Clear Log
       </button>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="overflow-x-auto">
         <table class="min-w-full text-xs border border-color rounded-lg overflow-hidden">
           <thead class="bg-color-1">
@@ -255,7 +234,7 @@
           </tbody>
         </table>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

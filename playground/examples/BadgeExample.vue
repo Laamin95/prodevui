@@ -1,12 +1,9 @@
 <template>
-  <div class="p-6 max-w-6xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Badge Component</h1>
+  <div class="doc-examples">
 
     <!-- Basic Badges -->
-    <Card title="Basic Badges">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Simple badges with different content.
-      </p>
+    <DocExample title="Basic Badges" description="Simple badges with different content.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="New" />
         <Badge content="Pro" />
@@ -14,13 +11,11 @@
         <Badge content="99+" />
         <Badge content="Sale" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Variants -->
-    <Card title="Color Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different color variants for badges.
-      </p>
+    <DocExample title="Color Variants" description="Different color variants for badges.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Default" variant="default" />
         <Badge content="Primary" variant="primary" />
@@ -31,13 +26,11 @@
         <Badge content="Info" variant="info" />
         <Badge content="Outline" variant="outline" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Sizes -->
-    <Card title="Sizes">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Available in five different sizes.
-      </p>
+    <DocExample title="Sizes" description="Available in five different sizes.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Extra Small" size="xs" variant="primary" />
         <Badge content="Small" size="sm" variant="primary" />
@@ -45,13 +38,11 @@
         <Badge content="Large" size="lg" variant="primary" />
         <Badge content="Extra Large" size="xl" variant="primary" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Rounded Styles -->
-    <Card title="Rounded Styles">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different border radius options.
-      </p>
+    <DocExample title="Rounded Styles" description="Different border radius options.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="None" rounded="none" variant="primary" />
         <Badge content="Small" rounded="sm" variant="primary" />
@@ -60,13 +51,11 @@
         <Badge content="Full" rounded="full" variant="primary" />
         <Badge content="Pill" rounded="pill" variant="primary" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Icons -->
-    <Card title="With Icons">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add icons to badges for better context.
-      </p>
+    <DocExample title="With Icons" description="Add icons to badges for better context.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Star" icon="star" variant="warning" />
         <Badge content="Check" icon="check" variant="success" />
@@ -75,24 +64,20 @@
         <Badge content="Fire" icon="fire" variant="error" />
         <Badge content="Heart" icon="heart" variant="error" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Icon Positions -->
-    <Card title="Icon Positions">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control icon placement (left or right).
-      </p>
+    <DocExample title="Icon Positions" description="Control icon placement (left or right).">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Left Icon" icon="star" icon-position="left" variant="primary" />
         <Badge content="Right Icon" icon="arrow-right" icon-position="right" variant="primary" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Icon Only -->
-    <Card title="Icon Only Badges">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Badges with only icons (no text).
-      </p>
+    <DocExample title="Icon Only Badges" description="Badges with only icons (no text).">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge icon="check" variant="success" rounded="full" />
         <Badge icon="x-mark" variant="error" rounded="full" />
@@ -100,13 +85,11 @@
         <Badge icon="information-circle" variant="info" rounded="full" />
         <Badge icon="heart" variant="error" rounded="full" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Dot -->
-    <Card title="With Status Dot">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add status indicators with colored dots.
-      </p>
+    <DocExample title="With Status Dot" description="Add status indicators with colored dots.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Online" :dot="true" variant="default" />
         <Badge content="Active" :dot="true" dot-color="success" variant="default" />
@@ -114,13 +97,11 @@
         <Badge content="Away" :dot="true" dot-color="warning" variant="default" />
         <Badge content="Offline" :dot="true" dot-color="secondary" variant="default" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Border -->
-    <Card title="With Borders">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add borders to badges for emphasis.
-      </p>
+    <DocExample title="With Borders" description="Add borders to badges for emphasis.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="Default" :bordered="true" variant="default" />
         <Badge content="Primary" :bordered="true" variant="primary" />
@@ -128,13 +109,11 @@
         <Badge content="Error" :bordered="true" variant="error" />
         <Badge content="Outline" :bordered="true" variant="outline" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Closeable Badges -->
-    <Card title="Closeable Badges">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Badges with close buttons (click the X to remove).
-      </p>
+    <DocExample title="Closeable Badges" description="Badges with close buttons (click the X to remove).">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge
           v-for="(badge, index) in closeableBadges"
@@ -152,13 +131,11 @@
       >
         Reset Badges
       </button>
-    </Card>
+    </DocExample>
 
     <!-- Clickable Badges -->
-    <Card title="Clickable Badges">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Badges that respond to clicks.
-      </p>
+    <DocExample title="Clickable Badges" description="Badges that respond to clicks.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge
           content="Click Me"
@@ -180,24 +157,20 @@
           @click="handleBadgeClick('Badge 3')"
         />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Uppercase -->
-    <Card title="Uppercase Text">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Force uppercase text in badges.
-      </p>
+    <DocExample title="Uppercase Text" description="Force uppercase text in badges.">
+
       <div class="flex flex-wrap items-center gap-3">
         <Badge content="normal text" variant="primary" />
         <Badge content="uppercase text" variant="primary" :uppercase="true" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Use Cases -->
-    <Card title="Common Use Cases">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Real-world examples of badge usage.
-      </p>
+    <DocExample title="Common Use Cases" description="Real-world examples of badge usage.">
+
       
       <div class="space-y-6">
         <!-- Notification badges -->
@@ -286,10 +259,10 @@
           </div>
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Event Log -->
-    <Card title="Event Log">
+    <DocExample title="Event Log">
       <div class="bg-color-1 rounded-md p-4 h-32 overflow-y-auto border border-color scrollbar-thin">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           Click badges to see events...
@@ -304,10 +277,10 @@
       >
         Clear Log
       </button>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="overflow-x-auto">
         <table class="min-w-full text-xs border border-color rounded-lg overflow-hidden">
           <thead class="bg-color-1">
@@ -426,7 +399,7 @@
           </div>
         </div>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

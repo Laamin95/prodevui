@@ -1,45 +1,38 @@
 <template>
-  <div class="p-6 max-w-6xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Breadcrumbs Component</h1>
+  <div class="doc-examples">
 
     <!-- Basic Breadcrumbs -->
-    <Card title="Basic Breadcrumbs">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Simple navigation breadcrumbs with default separator.
-      </p>
+    <DocExample title="Basic Breadcrumbs" description="Simple navigation breadcrumbs with default separator.">
+
       <Breadcrumbs :items="basicItems" @item-click="handleItemClick" />
-    </Card>
+    </DocExample>
 
     <!-- With Home Icon -->
-    <Card title="With Home Icon">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Include a home icon as the first item.
-      </p>
+    <DocExample title="With Home Icon" description="Include a home icon as the first item.">
+
       <Breadcrumbs
         :items="basicItems"
         :show-home="true"
         @item-click="handleItemClick"
       />
-    </Card>
+    </DocExample>
 
     <!-- Custom Separators -->
-    <Card title="Custom Separators">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use different separators between breadcrumb items.
-      </p>
+    <DocExample title="Custom Separators" description="Use different separators between breadcrumb items.">
+
       <div class="space-y-4">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Chevron separator:</p>
           <Breadcrumbs
             :items="basicItems"
-            separator-icon="fas fa-chevron-right"
+            separator-icon="chevron-right"
           />
         </div>
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Arrow separator:</p>
           <Breadcrumbs
             :items="basicItems"
-            separator-icon="fas fa-arrow-right"
+            separator-icon="arrow-right"
           />
         </div>
         <div>
@@ -57,26 +50,22 @@
           />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Icons -->
-    <Card title="With Icons">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add icons to breadcrumb items for better visual context.
-      </p>
+    <DocExample title="With Icons" description="Add icons to breadcrumb items for better visual context.">
+
       <Breadcrumbs
         :items="iconItems"
         :show-home="true"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
         @item-click="handleItemClick"
       />
-    </Card>
+    </DocExample>
 
     <!-- Sizes -->
-    <Card title="Sizes">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Available in three different sizes.
-      </p>
+    <DocExample title="Sizes" description="Available in three different sizes.">
+
       <div class="space-y-4">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Small:</p>
@@ -91,13 +80,11 @@
           <Breadcrumbs :items="basicItems" size="lg" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Variants -->
-    <Card title="Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different visual styles for breadcrumbs.
-      </p>
+    <DocExample title="Variants" description="Different visual styles for breadcrumbs.">
+
       <div class="space-y-4">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Default:</p>
@@ -112,64 +99,54 @@
           <Breadcrumbs :items="basicItems" variant="bold" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Long Paths -->
-    <Card title="Long Paths">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Handle long navigation paths with many items.
-      </p>
+    <DocExample title="Long Paths" description="Handle long navigation paths with many items.">
+
       <Breadcrumbs
         :items="longPathItems"
         :show-home="true"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
         @item-click="handleItemClick"
       />
-    </Card>
+    </DocExample>
 
     <!-- With Truncation -->
-    <Card title="With Truncation">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Truncate long breadcrumb labels to prevent overflow.
-      </p>
+    <DocExample title="With Truncation" description="Truncate long breadcrumb labels to prevent overflow.">
+
       <Breadcrumbs
         :items="truncateItems"
         :show-home="true"
         :truncate="true"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
       />
-    </Card>
+    </DocExample>
 
     <!-- Disabled Items -->
-    <Card title="Disabled Items">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Some breadcrumb items can be disabled and non-clickable.
-      </p>
+    <DocExample title="Disabled Items" description="Some breadcrumb items can be disabled and non-clickable.">
+
       <Breadcrumbs
         :items="disabledItems"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
         @item-click="handleItemClick"
       />
-    </Card>
+    </DocExample>
 
     <!-- Custom Styling -->
-    <Card title="Custom Styling">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add custom classes to individual breadcrumb items.
-      </p>
+    <DocExample title="Custom Styling" description="Add custom classes to individual breadcrumb items.">
+
       <Breadcrumbs
         :items="customStyleItems"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
         @item-click="handleItemClick"
       />
-    </Card>
+    </DocExample>
 
     <!-- Custom Slot -->
-    <Card title="Custom Item Template">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use slots to customize how breadcrumb items are rendered.
-      </p>
-      <Breadcrumbs :items="basicItems" separator-icon="fas fa-chevron-right">
+    <DocExample title="Custom Item Template" description="Use slots to customize how breadcrumb items are rendered.">
+
+      <Breadcrumbs :items="basicItems" separator-icon="chevron-right">
         <template #item="{ item, index, isLast }">
           <span
             :class="[
@@ -183,23 +160,21 @@
           </span>
         </template>
       </Breadcrumbs>
-    </Card>
+    </DocExample>
 
     <!-- Responsive Example -->
-    <Card title="Responsive Breadcrumbs">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Breadcrumbs automatically wrap on smaller screens.
-      </p>
+    <DocExample title="Responsive Breadcrumbs" description="Breadcrumbs automatically wrap on smaller screens.">
+
       <Breadcrumbs
         :items="responsiveItems"
         :show-home="true"
-        separator-icon="fas fa-chevron-right"
+        separator-icon="chevron-right"
         class="bg-color-1 p-4 rounded-lg border border-color"
       />
-    </Card>
+    </DocExample>
 
     <!-- Event Log -->
-    <Card title="Event Log">
+    <DocExample title="Event Log">
       <div class="bg-color-1 rounded-md p-4 h-32 overflow-y-auto border border-color scrollbar-thin">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           Click on breadcrumb items to see events...
@@ -214,10 +189,10 @@
       >
         Clear Log
       </button>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="space-y-6">
         <!-- Props Table -->
         <div>
@@ -260,7 +235,7 @@
                 <tr>
                   <td class="p-3 font-mono text-primary">homeIcon</td>
                   <td class="p-3 text-ui-text-secondary">String</td>
-                  <td class="p-3 text-ui-text-secondary">'fas fa-home'</td>
+                  <td class="p-3 text-ui-text-secondary">'home'</td>
                   <td class="p-3 text-ui-text-secondary">Home icon class</td>
                 </tr>
                 <tr>
@@ -293,7 +268,7 @@
             <pre class="text-xs overflow-x-auto"><code>{
   label: 'Item Label',      // Required
   href: '/path',            // Optional URL
-  icon: 'fas fa-icon',      // Optional icon class
+  icon: 'home',      // Optional icon class
   disabled: false,          // Optional disabled state
   class: 'custom-class'     // Optional custom CSS class
 }</code></pre>
@@ -326,7 +301,7 @@
           </div>
         </div>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 
@@ -346,10 +321,10 @@ const basicItems = [
 
 // Items with icons
 const iconItems = [
-  { label: 'Dashboard', href: '/dashboard', icon: 'fas fa-tachometer-alt' },
-  { label: 'Settings', href: '/settings', icon: 'fas fa-cog' },
-  { label: 'Profile', href: '/settings/profile', icon: 'fas fa-user' },
-  { label: 'Security', icon: 'fas fa-shield-alt' }
+  { label: 'Dashboard', href: '/dashboard', icon: 'chart-bar' },
+  { label: 'Settings', href: '/settings', icon: 'cog-6-tooth' },
+  { label: 'Profile', href: '/settings/profile', icon: 'user' },
+  { label: 'Security', icon: 'shield-check' }
 ]
 
 // Long path

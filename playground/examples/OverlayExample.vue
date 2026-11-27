@@ -1,6 +1,7 @@
 <template>
-  <div class="flex gap-2">
-    <Button color="primary" @click="basic = true">Open Basic Modal</Button>
+  <div class="doc-examples">
+    <DocExample title="Modal Variants" description="Basic, persistent, bottom-sheet and fullscreen overlays.">
+      <Button color="primary" @click="basic = true">Open Basic Modal</Button>
     <Button color="primary" @click="persistent = true">Open Persistent Modal</Button>
     <Button color="primary" @click="bottom = true">Open Bottom Sheet</Button>
     <Button color="primary" @click="fullscreen = true">Open Fullscreen Modal</Button>
@@ -77,6 +78,7 @@
         <Button color="primary" @click="fullscreen = false">Close</Button>
       </template>
     </Overlay>
+    </DocExample>
   </div>
 </template>
 

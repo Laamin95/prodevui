@@ -1,38 +1,31 @@
 <template>
-  <div class="p-6 max-w-6xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Pagination Component</h1>
+  <div class="doc-examples">
 
     <!-- Basic Pagination -->
-    <Card title="Basic Pagination">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Simple pagination with page numbers.
-      </p>
+    <DocExample title="Basic Pagination" description="Simple pagination with page numbers.">
+
       <Pagination
         v-model="basicPage"
         :total-pages="10"
         @change="handlePageChange"
       />
       <p class="text-xs text-ui-text-secondary mt-4">Current page: {{ basicPage }}</p>
-    </Card>
+    </DocExample>
 
     <!-- With First/Last Buttons -->
-    <Card title="With First/Last Buttons">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Include buttons to jump to first and last pages.
-      </p>
+    <DocExample title="With First/Last Buttons" description="Include buttons to jump to first and last pages.">
+
       <Pagination
         v-model="firstLastPage"
         :total-pages="20"
         :show-first-last="true"
         @change="handlePageChange"
       />
-    </Card>
+    </DocExample>
 
     <!-- Sizes -->
-    <Card title="Sizes">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Available in three different sizes.
-      </p>
+    <DocExample title="Sizes" description="Available in three different sizes.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Small:</p>
@@ -47,13 +40,11 @@
           <Pagination v-model="sizePage" :total-pages="10" size="lg" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Variants -->
-    <Card title="Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different visual styles.
-      </p>
+    <DocExample title="Variants" description="Different visual styles.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Default:</p>
@@ -68,26 +59,22 @@
           <Pagination v-model="variantPage" :total-pages="10" variant="outline" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Page Info -->
-    <Card title="With Page Information">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Display current page and total pages.
-      </p>
+    <DocExample title="With Page Information" description="Display current page and total pages.">
+
       <Pagination
         v-model="infoPage"
         :total-pages="15"
         :show-page-info="true"
         :show-first-last="true"
       />
-    </Card>
+    </DocExample>
 
     <!-- With Total Items -->
-    <Card title="With Total Items Information">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Display item range and total items.
-      </p>
+    <DocExample title="With Total Items Information" description="Display item range and total items.">
+
       <Pagination
         v-model="itemsPage"
         :total-pages="20"
@@ -96,13 +83,11 @@
         :show-total-info="true"
         :show-first-last="true"
       />
-    </Card>
+    </DocExample>
 
     <!-- Text Buttons -->
-    <Card title="Text Navigation Buttons">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use text instead of icons for navigation.
-      </p>
+    <DocExample title="Text Navigation Buttons" description="Use text instead of icons for navigation.">
+
       <Pagination
         v-model="textPage"
         :total-pages="10"
@@ -112,13 +97,11 @@
         first-text="First"
         last-text="Last"
       />
-    </Card>
+    </DocExample>
 
     <!-- Long Pagination -->
-    <Card title="Many Pages">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Pagination with many pages uses ellipsis.
-      </p>
+    <DocExample title="Many Pages" description="Pagination with many pages uses ellipsis.">
+
       <Pagination
         v-model="longPage"
         :total-pages="100"
@@ -126,38 +109,32 @@
         :show-page-info="true"
         :max-visible-pages="7"
       />
-    </Card>
+    </DocExample>
 
     <!-- Without Rounded -->
-    <Card title="Without Rounded Corners">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Square buttons without rounded corners.
-      </p>
+    <DocExample title="Without Rounded Corners" description="Square buttons without rounded corners.">
+
       <Pagination
         v-model="squarePage"
         :total-pages="10"
         :rounded="false"
       />
-    </Card>
+    </DocExample>
 
     <!-- Disabled State -->
-    <Card title="Disabled State">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Pagination in disabled state.
-      </p>
+    <DocExample title="Disabled State" description="Pagination in disabled state.">
+
       <Pagination
         v-model="disabledPage"
         :total-pages="10"
         :disabled="true"
         :show-first-last="true"
       />
-    </Card>
+    </DocExample>
 
     <!-- Controlled Pagination -->
-    <Card title="Controlled Pagination">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control pagination programmatically with buttons.
-      </p>
+    <DocExample title="Controlled Pagination" description="Control pagination programmatically with buttons.">
+
       <Pagination
         ref="controlledPagination"
         v-model="controlledPage"
@@ -197,13 +174,11 @@
           Last
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Complete Example -->
-    <Card title="Complete Example with Table">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Pagination with a data table.
-      </p>
+    <DocExample title="Complete Example with Table" description="Pagination with a data table.">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm border border-color rounded-lg overflow-hidden">
           <thead class="bg-color-1">
@@ -240,10 +215,10 @@
           :show-first-last="true"
         />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Event Log -->
-    <Card title="Event Log">
+    <DocExample title="Event Log">
       <div class="bg-color-1 rounded-md p-4 h-32 overflow-y-auto border border-color scrollbar-thin">
         <div v-if="eventLog.length === 0" class="text-ui-text-secondary text-sm">
           Click pagination buttons to see events...
@@ -258,10 +233,10 @@
       >
         Clear Log
       </button>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="space-y-6">
         <!-- Props Table -->
         <div>
@@ -390,7 +365,7 @@
           </div>
         </div>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

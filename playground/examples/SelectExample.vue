@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">Select Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="basicValue" 
@@ -27,11 +26,11 @@
       <div class="text-sm ui-text-secondary">
         Values: "{{ basicValue }}", "{{ basicWithLabel }}", "{{ basicPreselected }}"
       </div>
-    </section>
+    </DocExample>
 
     <!-- Object Options -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Object Options</h2>
+    <DocExample title="Object Options">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="objectValue" 
@@ -60,11 +59,11 @@
       <div class="text-sm ui-text-secondary">
         Selected country: {{ objectValue }}, Status: {{ objectWithIcon }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="max-w-md space-y-4">
         <Select v-model="sizeXs" :items="basicOptions" size="xs" label="Extra Small" placeholder="XS size" />
         <Select v-model="sizeSm" :items="basicOptions" size="sm" label="Small" placeholder="SM size" />
@@ -72,11 +71,11 @@
         <Select v-model="sizeLg" :items="basicOptions" size="lg" label="Large" placeholder="LG size" />
         <Select v-model="sizeXl" :items="basicOptions" size="xl" label="Extra Large" placeholder="XL size" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Icons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Icons</h2>
+    <DocExample title="With Icons">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="iconLeft" 
@@ -104,11 +103,11 @@
           prepend="user"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Searchable / Filterable -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Searchable / Filterable</h2>
+    <DocExample title="Searchable / Filterable">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="searchableValue" 
@@ -130,11 +129,11 @@
           multiple
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Multiple Selection -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Multiple Selection</h2>
+    <DocExample title="Multiple Selection">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="multipleValue" 
@@ -164,11 +163,11 @@
       <div class="text-sm ui-text-secondary">
         Multiple: {{ multipleValue }}, Tags: {{ multipleChips }}, Limited: {{ multipleLimited }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Cascading Selects -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description & Hint</h2>
+    <DocExample title="With Description &amp; Hint">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="descValue" 
@@ -197,11 +196,11 @@
           hint="You can change this later in settings"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation States</h2>
+    <DocExample title="Validation States">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="errorValue" 
@@ -230,11 +229,11 @@
           :warning="warningValue === 'low' ? 'Low priority items may be delayed' : ''"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="disabledValue" 
@@ -264,11 +263,11 @@
           clearable
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="max-w-md space-y-4">
         <Select v-model="roundedNone" :items="basicOptions" label="None" placeholder="No rounding" rounded="none" />
         <Select v-model="roundedSm" :items="basicOptions" label="Small" placeholder="Small rounding" rounded="sm" />
@@ -276,11 +275,11 @@
         <Select v-model="roundedLg" :items="basicOptions" label="Large" placeholder="Large rounding" rounded="lg" />
         <Select v-model="roundedFull" :items="basicOptions" label="Full" placeholder="Full rounding" rounded="full" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Custom Option Templates -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Custom Option Templates</h2>
+    <DocExample title="Custom Option Templates">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="customTemplateUser" 
@@ -336,11 +335,11 @@
           </template>
         </Select>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Async Options Loading -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Async Options Loading</h2>
+    <DocExample title="Async Options Loading">
+
       <div class="max-w-md space-y-4">
         <Select 
           v-model="asyncValue" 
@@ -364,11 +363,11 @@
           @search="handleAsyncSearch"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Form Examples -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Registration Form Example</h2>
+    <DocExample title="Registration Form Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Create Account</h3>
         <div class="space-y-4">
@@ -424,11 +423,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Filter Panel Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Filter Panel Example</h2>
+    <DocExample title="Filter Panel Example">
+
       <div class="max-w-2xl bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="flex items-center justify-between mb-4">
           <h3 class="font-semibold ui-text-primary">Filters</h3>
@@ -511,11 +510,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- E-commerce Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">E-commerce Product Options</h2>
+    <DocExample title="E-commerce Product Options">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="flex gap-4 mb-4">
           <div class="w-24 h-24 bg-color-3 rounded-lg flex items-center justify-center text-4xl">
@@ -576,11 +575,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Cascading Selects Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Cascading / Dependent Selects</h2>
+    <DocExample title="Cascading / Dependent Selects">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="text-lg font-semibold ui-text-primary mb-4">Location Selector</h3>
         <div class="space-y-4">
@@ -619,11 +618,11 @@
           </p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Settings Panel Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Settings Panel Example</h2>
+    <DocExample title="Settings Panel Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Notification Preferences</h3>
@@ -674,11 +673,11 @@
           </button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Comparison Table Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Comparison Selector</h2>
+    <DocExample title="Comparison Selector">
+
       <div class="max-w-2xl">
         <p class="text-sm ui-text-secondary mb-4">Compare up to 3 products side by side</p>
         <div class="grid grid-cols-3 gap-4">
@@ -713,11 +712,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -738,11 +737,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Events Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Events Reference</h2>
+    <DocSection title="Events Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -761,11 +760,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Slots Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Slots Reference</h2>
+    <DocSection title="Slots Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -784,7 +783,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>
@@ -976,7 +975,7 @@ const handleAsyncSearch = async (query) => {
     asyncSearchOptions.value = []
     return
   }
-  
+
   asyncSearchLoading.value = true
   // Simulate API call
   await new Promise(resolve => setTimeout(resolve, 500))

@@ -1,16 +1,16 @@
 <template>
-  <div class="p-6 space-y-8">
-    <h2 class="text-2xl font-bold mb-6">Toolbar Examples</h2>
+  <div class="doc-examples">
+    
 
     <!-- Basic Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Basic Toolbar</h3>
+    <DocExample title="Basic Toolbar">
+      
       <Toolbar title="Dashboard" />
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Actions -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Actions</h3>
+    <DocExample title="Toolbar with Actions">
+      
       <Toolbar title="Products">
         <div class="flex gap-2">
           <Button variant="outline" size="sm" icon-left="funnel">
@@ -21,11 +21,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Search -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Search</h3>
+    <DocExample title="Toolbar with Search">
+      
       <Toolbar title="Users">
         <div class="flex gap-2 flex-1 max-w-md">
           <SearchInput 
@@ -38,11 +38,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Tabs -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Tabs</h3>
+    <DocExample title="Toolbar with Tabs">
+      
       <Toolbar>
         <template #title>
           <div class="flex gap-4">
@@ -61,11 +61,11 @@
           New Item
         </Button>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Elevated Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Elevated Toolbar</h3>
+    <DocExample title="Elevated Toolbar">
+      
       <Toolbar 
         title="Settings" 
         elevation="shadow-md"
@@ -80,11 +80,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Colored Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Colored Toolbar</h3>
+    <DocExample title="Colored Toolbar">
+      
       <Toolbar 
         title="Reports" 
         bg="bg-primary text-white"
@@ -99,11 +99,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Multiple Actions -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Multiple Actions</h3>
+    <DocExample title="Toolbar with Multiple Actions">
+      
       <Toolbar title="Orders">
         <div class="flex flex-wrap gap-2">
           <Select 
@@ -127,11 +127,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Breadcrumbs -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Breadcrumbs</h3>
+    <DocExample title="Toolbar with Breadcrumbs">
+      
       <Toolbar border="border-b-2 border-primary">
         <template #title>
           <Breadcrumbs 
@@ -148,11 +148,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Toolbar with Icon Buttons -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Toolbar with Icon Buttons</h3>
+    <DocExample title="Toolbar with Icon Buttons">
+      
       <Toolbar title="Gallery">
         <div class="flex gap-1">
           <Button variant="text" size="sm" icon>
@@ -170,11 +170,11 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Compact Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Compact Toolbar</h3>
+    <DocExample title="Compact Toolbar">
+      
       <Toolbar 
         title="Notifications" 
         padding="p-2"
@@ -183,11 +183,11 @@
       >
         <Badge content="12" variant="error" />
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- No Border Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">No Border Toolbar</h3>
+    <DocExample title="No Border Toolbar">
+      
       <Toolbar 
         title="Analytics" 
         border="border-none"
@@ -200,11 +200,11 @@
           </ChipGroup>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
 
     <!-- Full Width Toolbar -->
-    <section>
-      <h3 class="text-lg font-semibold mb-3">Full Width Toolbar</h3>
+    <DocExample title="Full Width Toolbar">
+      
       <Toolbar 
         title="Projects" 
         width="w-full"
@@ -223,7 +223,7 @@
           </Button>
         </div>
       </Toolbar>
-    </section>
+    </DocExample>
   </div>
 </template>
 

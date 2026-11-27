@@ -1,12 +1,9 @@
 <template>
-  <div class="p-6 max-w-6xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-6">Divider Component</h1>
+  <div class="doc-examples">
 
     <!-- Basic Dividers -->
-    <Card title="Basic Dividers">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Simple horizontal dividers to separate content.
-      </p>
+    <DocExample title="Basic Dividers" description="Simple horizontal dividers to separate content.">
+
       <div class="space-y-4">
         <p class="text-sm ui-text-color">Section 1</p>
         <Divider />
@@ -14,25 +11,21 @@
         <Divider />
         <p class="text-sm ui-text-color">Section 3</p>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Text -->
-    <Card title="Dividers with Text">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add text or content to dividers.
-      </p>
+    <DocExample title="Dividers with Text" description="Add text or content to dividers.">
+
       <div class="space-y-4">
         <p class="text-sm ui-text-color">Content above</p>
         <Divider text="OR" />
         <p class="text-sm ui-text-color">Content below</p>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Text Positions -->
-    <Card title="Text Positions">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control where text appears on the divider.
-      </p>
+    <DocExample title="Text Positions" description="Control where text appears on the divider.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Left aligned:</p>
@@ -47,13 +40,11 @@
           <Divider text="Right Text" position="right" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Variants -->
-    <Card title="Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Different visual styles for dividers.
-      </p>
+    <DocExample title="Variants" description="Different visual styles for dividers.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Default:</p>
@@ -76,13 +67,11 @@
           <Divider variant="gradient" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Thickness -->
-    <Card title="Thickness Options">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control the thickness of dividers.
-      </p>
+    <DocExample title="Thickness Options" description="Control the thickness of dividers.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Thin:</p>
@@ -97,13 +86,11 @@
           <Divider thickness="thick" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Spacing -->
-    <Card title="Spacing Options">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control vertical spacing around dividers.
-      </p>
+    <DocExample title="Spacing Options" description="Control vertical spacing around dividers.">
+
       <div class="space-y-4">
         <div class="bg-color-1 p-4 rounded">
           <p class="text-sm ui-text-color">Content</p>
@@ -136,13 +123,11 @@
           <p class="text-sm ui-text-color">Extra large spacing</p>
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Custom Colors -->
-    <Card title="Custom Colors">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use custom colors for dividers.
-      </p>
+    <DocExample title="Custom Colors" description="Use custom colors for dividers.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">Primary color:</p>
@@ -161,13 +146,11 @@
           <Divider color="var(--color-warning)" variant="dotted" />
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Vertical Dividers -->
-    <Card title="Vertical Dividers">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use vertical dividers to separate horizontal content.
-      </p>
+    <DocExample title="Vertical Dividers" description="Use vertical dividers to separate horizontal content.">
+
       <div class="flex items-center gap-4 h-20">
         <div class="text-sm ui-text-color">Item 1</div>
         <Divider orientation="vertical" />
@@ -177,13 +160,11 @@
         <Divider orientation="vertical" thickness="medium" />
         <div class="text-sm ui-text-color">Item 4</div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Vertical with Spacing -->
-    <Card title="Vertical Dividers with Spacing">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Control horizontal spacing for vertical dividers.
-      </p>
+    <DocExample title="Vertical Dividers with Spacing" description="Control horizontal spacing for vertical dividers.">
+
       <div class="flex items-center h-20">
         <div class="text-sm ui-text-color">Left</div>
         <Divider orientation="vertical" spacing="xs" />
@@ -191,25 +172,21 @@
         <Divider orientation="vertical" spacing="xl" />
         <div class="text-sm ui-text-color">Right</div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Inset -->
-    <Card title="Inset Dividers">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Add inset spacing to dividers.
-      </p>
+    <DocExample title="Inset Dividers" description="Add inset spacing to dividers.">
+
       <div class="space-y-4">
         <p class="text-sm ui-text-color">Content above</p>
         <Divider :inset="true" />
         <p class="text-sm ui-text-color">Content below</p>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Custom Slot Content -->
-    <Card title="Custom Slot Content">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Use slots to add custom content to dividers.
-      </p>
+    <DocExample title="Custom Slot Content" description="Use slots to add custom content to dividers.">
+
       <div class="space-y-6">
         <div>
           <p class="text-xs text-ui-text-secondary mb-2">With icon:</p>
@@ -230,13 +207,11 @@
           </Divider>
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Use Cases -->
-    <Card title="Common Use Cases">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Real-world examples of divider usage.
-      </p>
+    <DocExample title="Common Use Cases" description="Real-world examples of divider usage.">
+
       
       <!-- Login Form Example -->
       <div class="max-w-md mx-auto space-y-4 bg-color-1 p-6 rounded-lg border border-color">
@@ -252,13 +227,11 @@
           Continue with GitHub
         </button>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- In Lists -->
-    <Card title="In Lists">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Separate list items with dividers.
-      </p>
+    <DocExample title="In Lists" description="Separate list items with dividers.">
+
       <div class="bg-color-1 rounded-lg border border-color">
         <div class="p-4">
           <h4 class="font-semibold ui-text-color">Item 1</h4>
@@ -275,10 +248,10 @@
           <p class="text-xs text-ui-text-secondary">Description for item 3</p>
         </div>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="overflow-x-auto">
         <table class="min-w-full text-xs border border-color rounded-lg overflow-hidden">
           <thead class="bg-color-1">
@@ -358,7 +331,7 @@
           </div>
         </div>
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

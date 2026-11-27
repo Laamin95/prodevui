@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">Button Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button>Default Button</Button>
         <Button variant="contained">Contained</Button>
@@ -12,11 +11,11 @@
         <Button variant="text">Text</Button>
         <Button variant="tonal">Tonal</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Colors -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Colors</h2>
+    <DocExample title="Colors">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button v-tooltip.top="{en: 'Bottom', dv: 'ދެން'}" color="primary">Primary</Button>
         <Button color="secondary">Secondary</Button>
@@ -33,11 +32,11 @@
         <Button variant="outline" color="danger">Danger</Button>
         <Button variant="outline" color="info">Info</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="flex flex-wrap items-end gap-4">
         <div class="text-center">
           <Button size="xs">Extra Small</Button>
@@ -60,11 +59,11 @@
           <p class="text-xs ui-text-secondary mt-2">XL</p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Icons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Icons</h2>
+    <DocExample title="With Icons">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button prepend-icon="plus">Add New</Button>
         <Button append-icon="arrow-right">Continue</Button>
@@ -73,11 +72,11 @@
         <Button icon="cog" variant="outline" />
         <Button icon="trash" color="danger" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Loading State -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Loading State</h2>
+    <DocExample title="Loading State">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button :loading="true">Loading...</Button>
         <Button :loading="true" variant="secondary">Processing</Button>
@@ -86,11 +85,11 @@
           {{ isLoading ? 'Saving...' : 'Click to Load' }}
         </Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Disabled State -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Disabled State</h2>
+    <DocExample title="Disabled State">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button :disabled="true">Disabled</Button>
         <Button :disabled="true" variant="secondary">Disabled</Button>
@@ -98,11 +97,11 @@
         <Button :disabled="true" variant="ghost">Disabled</Button>
         <Button :disabled="true" color="success">Disabled</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button rounded="none">None</Button>
         <Button rounded="sm">Small</Button>
@@ -110,21 +109,21 @@
         <Button rounded="lg">Large</Button>
         <Button rounded="full">Full</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Full Width -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Full Width</h2>
+    <DocExample title="Full Width">
+
       <div class="max-w-md space-y-3">
         <Button full-width>Full Width Button</Button>
         <Button full-width variant="outline">Full Width Outline</Button>
         <Button full-width color="success" prepend-icon="check">Submit Form</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Button Groups -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Button Groups</h2>
+    <DocExample title="Button Groups">
+
       <div class="space-y-4">
         <div class="inline-flex rounded-lg overflow-hidden border border-color-3">
           <Button variant="ghost" rounded="none" class="border-r border-color-3">Left</Button>
@@ -137,11 +136,11 @@
           <Button rounded="none" variant="outline">Underline</Button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Icon Buttons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Icon Buttons</h2>
+    <DocExample title="Icon Buttons">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button icon="plus" size="xs" rounded="full" />
         <Button icon="plus" size="sm" rounded="full" />
@@ -162,11 +161,11 @@
         <Button icon="heart" rounded="full" color="danger" />
         <Button icon="star" rounded="full" color="warning" variant="outline" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Social Buttons Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Social Buttons Example</h2>
+    <DocExample title="Social Buttons Example">
+
       <div class="flex flex-wrap items-center gap-4">
         <Button class="bg-[#1877F2] hover:bg-[#166FE5] text-white">
           <template #prepend>
@@ -193,11 +192,11 @@
           Instagram
         </Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Action Bar Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Action Bar Example</h2>
+    <DocExample title="Action Bar Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 p-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -212,11 +211,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Card Actions Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Card Actions Example</h2>
+    <DocExample title="Card Actions Example">
+
       <div class="max-w-sm bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="aspect-video bg-color-3 flex items-center justify-center">
           <span class="text-4xl">🖼️</span>
@@ -231,11 +230,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Modal Footer Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Modal Footer Example</h2>
+    <DocExample title="Modal Footer Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Confirm Action</h3>
@@ -248,11 +247,11 @@
           <Button color="danger">Delete</Button>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Form Submit Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Form Submit Example</h2>
+    <DocExample title="Form Submit Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="space-y-4">
           <div>
@@ -279,11 +278,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Pagination Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Pagination Example</h2>
+    <DocExample title="Pagination Example">
+
       <div class="flex items-center gap-1">
         <Button size="sm" variant="ghost" icon="chevron-left" :disabled="currentPage === 1" @click="currentPage = Math.max(1, currentPage - 1)" />
         <Button 
@@ -298,11 +297,11 @@
         </Button>
         <Button size="sm" variant="ghost" icon="chevron-right" :disabled="currentPage === 5" @click="currentPage = Math.min(5, currentPage + 1)" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Toolbar Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Toolbar Example</h2>
+    <DocExample title="Toolbar Example">
+
       <div class="max-w-2xl bg-color-2 rounded-xl border border-color-3 p-2 flex items-center gap-2 flex-wrap">
         <div class="flex items-center gap-1 border-r border-color-3 pr-2">
           <Button size="sm" variant="ghost" icon="bold" />
@@ -325,11 +324,11 @@
         <div class="flex-1" />
         <Button size="sm" color="primary">Publish</Button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Floating Action Button Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Floating Action Button Example</h2>
+    <DocExample title="Floating Action Button Example">
+
       <div class="relative h-48 bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4">
           <p class="ui-text-secondary text-sm">FAB buttons are typically positioned at the bottom-right corner.</p>
@@ -340,11 +339,11 @@
           <Button size="lg" rounded="full" icon="plus" color="primary" class="shadow-lg" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Split Button Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Split Button Example</h2>
+    <DocExample title="Split Button Example">
+
       <div class="flex items-center gap-4">
         <div class="inline-flex rounded-lg overflow-hidden">
           <Button rounded="none" color="primary">Save</Button>
@@ -355,11 +354,11 @@
           <Button rounded="none" variant="outline" icon="chevron-down" class="border-l border-color-3" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -380,11 +379,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Events Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Events Reference</h2>
+    <DocSection title="Events Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -403,11 +402,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Slots Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Slots Reference</h2>
+    <DocSection title="Slots Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -424,7 +423,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>

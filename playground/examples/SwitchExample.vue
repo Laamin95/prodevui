@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">Switch Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="flex flex-wrap items-center gap-6">
         <Switch v-model="basic1" label="Default switch" />
         <Switch v-model="basic2" label="Initially on" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Values: {{ basic1 }}, {{ basic2 }}, {{ basic3 }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Description -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description</h2>
+    <DocExample title="With Description">
+
       <div class="space-y-4 max-w-md">
         <Switch 
           v-model="desc1" 
@@ -35,11 +34,11 @@
           description="Get notified about security events on your account"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="flex flex-wrap items-end gap-8">
         <div class="text-center">
           <Switch v-model="sizeXs" size="xs" />
@@ -62,11 +61,11 @@
           <p class="text-xs ui-text-secondary mt-2">XL</p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Colors -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Colors</h2>
+    <DocExample title="Colors">
+
       <div class="flex flex-wrap items-center gap-6">
         <Switch v-model="colorPrimary" label="Primary" color="primary" />
         <Switch v-model="colorSuccess" label="Success" color="success" />
@@ -74,33 +73,33 @@
         <Switch v-model="colorDanger" label="Danger" color="danger" />
         <Switch v-model="colorInfo" label="Info" color="info" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Icons -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Icons in Thumb</h2>
+    <DocExample title="With Icons in Thumb">
+
       <div class="flex flex-wrap items-center gap-6">
         <Switch v-model="icons1" label="Small" size="sm" :show-icons="true" />
         <Switch v-model="icons2" label="Medium" size="md" :show-icons="true" />
         <Switch v-model="icons3" label="Large" size="lg" :show-icons="true" />
         <Switch v-model="icons4" label="Extra Large" size="xl" :show-icons="true" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Inset Mode -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Inset Mode (Icons in Track)</h2>
+    <DocExample title="Inset Mode (Icons in Track)">
+
       <div class="flex flex-wrap items-center gap-6">
         <Switch v-model="inset1" label="Small" size="sm" :inset="true" />
         <Switch v-model="inset2" label="Medium" size="md" :inset="true" />
         <Switch v-model="inset3" label="Large" size="lg" :inset="true" />
         <Switch v-model="inset4" label="Extra Large" size="xl" :inset="true" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Label Positions -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Label Positions</h2>
+    <DocExample title="Label Positions">
+
       <div class="space-y-4 max-w-md">
         <Switch v-model="pos1" label="Label on right (default)" />
         <Switch v-model="pos2" label="Label on left" label-position="left" />
@@ -108,11 +107,11 @@
           <Switch v-model="pos3" label="Reversed layout" description="Label takes full width" :reverse="true" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="space-y-4">
         <div class="flex flex-wrap items-center gap-6">
           <Switch v-model="stateDisabled1" label="Disabled (off)" :disabled="true" />
@@ -126,11 +125,11 @@
           <Switch v-model="stateReadonly" label="Readonly" :readonly="true" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation</h2>
+    <DocExample title="Validation">
+
       <div class="space-y-4 max-w-md">
         <Switch 
           v-model="validationError" 
@@ -150,11 +149,11 @@
           :error="!validationBoth ? 'Recommended for account security' : false"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Custom Values -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Custom True/False Values</h2>
+    <DocExample title="Custom True/False Values">
+
       <div class="space-y-4 max-w-md">
         <Switch 
           v-model="customString" 
@@ -163,7 +162,7 @@
           false-value="inactive"
         />
         <p class="text-sm ui-text-secondary">Value: "{{ customString }}"</p>
-        
+
         <Switch 
           v-model="customNumber" 
           label="Priority" 
@@ -171,7 +170,7 @@
           :false-value="0"
         />
         <p class="text-sm ui-text-secondary">Value: {{ customNumber }}</p>
-        
+
         <Switch 
           v-model="customYesNo" 
           label="Confirmed" 
@@ -180,11 +179,11 @@
         />
         <p class="text-sm ui-text-secondary">Value: "{{ customYesNo }}"</p>
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Slot Content -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Slot Content</h2>
+    <DocExample title="With Slot Content">
+
       <div class="space-y-4 max-w-md">
         <Switch v-model="slot1">
           I agree to the <a href="#" class="text-primary underline hover:text-primary/80">terms of service</a>
@@ -199,11 +198,11 @@
           </span>
         </Switch>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Settings Panel Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Settings Panel Example</h2>
+    <DocExample title="Settings Panel Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Notification Settings</h3>
@@ -248,11 +247,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Privacy Settings Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Privacy Settings Example</h2>
+    <DocExample title="Privacy Settings Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">Privacy & Security</h3>
@@ -300,11 +299,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Async Toggle Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Async Toggle Example</h2>
+    <DocExample title="Async Toggle Example">
+
       <div class="max-w-md space-y-4">
         <Switch 
           v-model="asyncValue" 
@@ -317,11 +316,11 @@
           {{ asyncMessage }}
         </p>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Feature Flags Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Feature Flags Example</h2>
+    <DocExample title="Feature Flags Example">
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl">
         <div 
           v-for="feature in features" 
@@ -337,11 +336,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Compact List Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Compact List Example</h2>
+    <DocExample title="Compact List Example">
+
       <div class="max-w-sm bg-color-2 rounded-lg border border-color-3 p-2">
         <div class="flex items-center justify-between p-2 hover:bg-color-3 rounded transition-colors">
           <span class="text-sm ui-text-primary">WiFi</span>
@@ -364,11 +363,11 @@
           <Switch v-model="compact.dnd" size="sm" color="danger" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -389,7 +388,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>
@@ -486,7 +485,7 @@ const asyncSuccess = ref(false)
 const handleAsyncToggle = async (value) => {
   isLoading.value = true
   asyncMessage.value = ''
-  
+
   try {
     // Simulate API call
     await new Promise((resolve, reject) => {
@@ -499,7 +498,7 @@ const handleAsyncToggle = async (value) => {
         }
       }, 1500)
     })
-    
+
     asyncSuccess.value = true
     asyncMessage.value = value ? 'Successfully enabled cloud sync!' : 'Cloud sync disabled'
   } catch (error) {

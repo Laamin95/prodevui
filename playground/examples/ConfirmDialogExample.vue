@@ -1,17 +1,11 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-8">
-    <h1 class="text-3xl font-bold ui-text-color mb-2">ConfirmDialog Component</h1>
-    <p class="text-sm text-ui-text-secondary mb-6">
-      A Promise-based confirmation dialog. <code class="font-mono text-primary">await confirm()</code>
-      resolves <code class="font-mono text-success">true</code> on confirm and
-      <code class="font-mono text-error">false</code> on cancel or backdrop click.
-    </p>
+  <div class="doc-examples">
+
+    
 
     <!-- Variants -->
-    <Card title="Variants">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Three built-in variants — each changes the icon, icon background colour, and confirm button colour.
-      </p>
+    <DocExample title="Variants" description="Three built-in variants — each changes the icon, icon background colour, and confirm button colour.">
+
       <div class="flex flex-wrap gap-3">
         <Button color="danger"  label="Danger (delete)"  prepend-icon="trash"                @click="tryDanger" />
         <Button color="warning" label="Warning"          prepend-icon="exclamation-triangle"  @click="tryWarning" />
@@ -28,36 +22,26 @@
           size="small"
         />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- With Title -->
-    <Card title="With & Without Title">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        The <code class="font-mono text-primary">title</code> field is optional.
-        When omitted only the message is shown.
-      </p>
+    <DocExample title="With &amp; Without Title" description="The title field is optional. When omitted only the message is shown.">
+
       <div class="flex flex-wrap gap-3">
         <Button color="danger" variant="outlined" label="With title"    @click="tryWithTitle" />
         <Button color="danger" variant="outlined" label="Without title" @click="tryWithoutTitle" />
       </div>
-    </Card>
+    </DocExample>
 
     <!-- Custom Labels -->
-    <Card title="Custom Button Labels">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Override the default <em>Cancel</em> / <em>Confirm</em> labels with
-        <code class="font-mono text-primary">cancelLabel</code> and
-        <code class="font-mono text-primary">confirmLabel</code>.
-      </p>
+    <DocExample title="Custom Button Labels" description="Override the default Cancel / Confirm labels with cancelLabel and confirmLabel.">
+
       <Button color="warning" label="Archive item" prepend-icon="archive-box" @click="tryCustomLabels" />
-    </Card>
+    </DocExample>
 
     <!-- Async workflow demo -->
-    <Card title="Async Workflow">
-      <p class="text-sm text-ui-text-secondary mb-4">
-        Shows the typical usage inside an async function — the confirm dialog awaits user input
-        before proceeding with an API call (simulated here with a loading state).
-      </p>
+    <DocExample title="Async Workflow" description="Shows the typical usage inside an async function — the confirm dialog awaits user input before proceeding with an API call (simulated here with a loading state).">
+
       <div class="flex items-center gap-4 flex-wrap">
         <Button
           color="danger"
@@ -70,10 +54,10 @@
           {{ deleteStatus.msg }}
         </span>
       </div>
-    </Card>
+    </DocExample>
 
     <!-- API Reference -->
-    <Card title="API Reference">
+    <DocSection title="API Reference">
       <div class="space-y-6">
 
         <!-- Setup -->
@@ -161,7 +145,7 @@ const ok = await confirm('Are you sure you want to continue?')</code></pre>
         </div>
 
       </div>
-    </Card>
+    </DocSection>
   </div>
 </template>
 

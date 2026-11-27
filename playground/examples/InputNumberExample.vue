@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">InputNumber Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="max-w-md space-y-4">
         <InputNumber v-model="basicValue" placeholder="Enter a number" />
         <InputNumber v-model="basicWithLabel" label="Quantity" placeholder="Enter quantity" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Values: {{ basicValue }}, {{ basicWithLabel }}, {{ basicPreset }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Min / Max / Step -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Min / Max / Step</h2>
+    <DocExample title="Min / Max / Step">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="minMaxValue" 
@@ -51,11 +50,11 @@
       <div class="text-sm ui-text-secondary">
         Min/Max: {{ minMaxValue }}, Step: {{ stepValue }}, Decimal: {{ decimalStep }}, Negative: {{ negativeValue }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Precision -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Precision (Decimal Places)</h2>
+    <DocExample title="Precision (Decimal Places)">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="precision0" 
@@ -75,11 +74,11 @@
           :step="0.0001"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="max-w-md space-y-4">
         <InputNumber v-model="sizeXs" size="xs" label="Extra Small" placeholder="XS" />
         <InputNumber v-model="sizeSm" size="sm" label="Small" placeholder="SM" />
@@ -87,11 +86,11 @@
         <InputNumber v-model="sizeLg" size="lg" label="Large" placeholder="LG" />
         <InputNumber v-model="sizeXl" size="xl" label="Extra Large" placeholder="XL" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Controls Position -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Controls Position</h2>
+    <DocExample title="Controls Position">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="controlsSides" 
@@ -114,11 +113,11 @@
           :show-controls="false"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Prefix & Suffix -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Prefix & Suffix</h2>
+    <DocExample title="Prefix &amp; Suffix">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="currencyValue" 
@@ -149,11 +148,11 @@
           :precision="2"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Thousand Separator -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Thousand Separator</h2>
+    <DocExample title="Thousand Separator">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="thousandComma" 
@@ -179,21 +178,21 @@
       <div class="text-sm ui-text-secondary">
         Values: {{ thousandComma }}, {{ thousandSpace }}, {{ europeanFormat }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- Text Alignment -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Text Alignment</h2>
+    <DocExample title="Text Alignment">
+
       <div class="max-w-md space-y-4">
         <InputNumber v-model="alignLeft" label="Left Aligned" align="left" />
         <InputNumber v-model="alignCenter" label="Center Aligned" align="center" />
         <InputNumber v-model="alignRight" label="Right Aligned" align="right" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Hints & Description -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Hints & Description</h2>
+    <DocExample title="With Hints &amp; Description">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="hintValue" 
@@ -210,11 +209,11 @@
           description="How many items would you like?"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation States</h2>
+    <DocExample title="Validation States">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="errorValue" 
@@ -235,11 +234,11 @@
           hint="This value seems unusual"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="disabledValue" 
@@ -257,11 +256,11 @@
           :clearable="true"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="max-w-md space-y-4">
         <InputNumber v-model="roundedNone" label="None" rounded="none" />
         <InputNumber v-model="roundedSm" label="Small" rounded="sm" />
@@ -269,11 +268,11 @@
         <InputNumber v-model="roundedLg" label="Large" rounded="lg" />
         <InputNumber v-model="roundedFull" label="Full" rounded="full" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Mouse Wheel Support -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Mouse Wheel Support</h2>
+    <DocExample title="Mouse Wheel Support">
+
       <div class="max-w-md space-y-4">
         <InputNumber 
           v-model="mouseWheelValue" 
@@ -284,11 +283,11 @@
           hint="Focus the input and use mouse wheel to increment/decrement"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Quantity Selector Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Quantity Selector Example</h2>
+    <DocExample title="Quantity Selector Example">
+
       <div class="max-w-sm bg-color-2 rounded-xl border border-color-3 p-6">
         <div class="flex gap-4 mb-4">
           <div class="w-20 h-20 bg-color-3 rounded-lg flex items-center justify-center text-3xl">
@@ -319,11 +318,11 @@
           Add to Cart
         </button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Price Input Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Price Input Example</h2>
+    <DocExample title="Price Input Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Set Product Price</h3>
         <div class="space-y-4">
@@ -349,11 +348,11 @@
           />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rating Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rating Input Example</h2>
+    <DocExample title="Rating Input Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Rate this Product</h3>
         <div class="flex items-center gap-4">
@@ -374,11 +373,11 @@
           <span class="text-sm ui-text-secondary">({{ ratingValue || 0 }} / 5)</span>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- BMI Calculator Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">BMI Calculator Example</h2>
+    <DocExample title="BMI Calculator Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Calculate BMI</h3>
         <div class="grid grid-cols-2 gap-4">
@@ -407,11 +406,11 @@
           <p class="text-sm">{{ bmiCategory }}</p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Tip Calculator Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Tip Calculator Example</h2>
+    <DocExample title="Tip Calculator Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Calculate Tip</h3>
         <div class="space-y-4">
@@ -454,11 +453,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Countdown Timer Setup -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Timer Setup Example</h2>
+    <DocExample title="Timer Setup Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Set Timer</h3>
         <div class="grid grid-cols-3 gap-4">
@@ -497,11 +496,11 @@
           Start Timer
         </button>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Dimensions Input Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Dimensions Input Example</h2>
+    <DocExample title="Dimensions Input Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 p-6">
         <h3 class="font-semibold ui-text-primary mb-4">Package Dimensions</h3>
         <div class="grid grid-cols-3 gap-4">
@@ -544,11 +543,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -569,11 +568,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Events Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Events Reference</h2>
+    <DocSection title="Events Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -592,11 +591,11 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
     <!-- Keyboard Shortcuts -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Keyboard Shortcuts</h2>
+    <DocSection title="Keyboard Shortcuts">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -625,7 +624,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>

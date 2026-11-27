@@ -1,10 +1,10 @@
 <template>
     <!-- Chips Examples -->
-    <div class="p-6 max-w-4xl mx-auto space-y-8">
-        <h2 class="text-3xl font-bold text-gray-800 mb-6">Chip Components</h2>
+    <div class="doc-examples">
+
         
         <!-- Basic Chips -->
-        <Card title="Basic Chips" class="space-y-4">
+        <DocExample title="Basic Chips">
         <div class="space-y-4">
             <div>
             <h4 class="text-lg font-semibold mb-2">Default Variants</h4>
@@ -18,7 +18,7 @@
                 <Chip label="Info" color="info" />
             </div>
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Outlined Variants</h4>
             <div class="flex flex-wrap gap-2">
@@ -31,7 +31,7 @@
                 <Chip label="Info" variant="outlined" color="info" />
             </div>
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Filled Variants</h4>
             <div class="flex flex-wrap gap-2">
@@ -45,19 +45,19 @@
             </div>
             </div>
         </div>
-        </Card>
+        </DocExample>
 
         <!-- Chip Sizes -->
-        <Card title="Chip Sizes" class="space-y-4">
+        <DocExample title="Chip Sizes">
         <div class="flex flex-wrap items-center gap-4">
             <Chip label="Small Chip" size="small" />
             <Chip label="Default Chip" size="default" />
             <Chip label="Large Chip" size="large" />
         </div>
-        </Card>
+        </DocExample>
 
         <!-- Interactive Chips -->
-        <Card title="Interactive Chips" class="space-y-4">
+        <DocExample title="Interactive Chips">
         <div class="space-y-4">
             <div>
             <h4 class="text-lg font-semibold mb-2">Clickable Chips</h4>
@@ -67,7 +67,7 @@
                 <Chip label="Success Click" color="success" clickable @click="handleChipClick" />
             </div>
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Closable Chips</h4>
             <div class="flex flex-wrap gap-2">
@@ -76,7 +76,7 @@
                 <Chip label="Error Close" color="error" variant="filled" closable @close="handleChipClose" />
             </div>
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Disabled Chips</h4>
             <div class="flex flex-wrap gap-2">
@@ -86,10 +86,10 @@
             </div>
             </div>
         </div>
-        </Card>
+        </DocExample>
 
         <!-- Custom Styled Chips -->
-        <Card title="Custom Styled Chips" class="space-y-4">
+        <DocExample title="Custom Styled Chips">
         <div class="flex flex-wrap gap-2">
             <Chip 
             label="Custom Purple" 
@@ -115,10 +115,10 @@
             @close="handleChipClose"
             />
         </div>
-        </Card>
+        </DocExample>
 
         <!-- Chip Groups -->
-        <Card title="Chip Groups" class="space-y-6">
+        <DocExample title="Chip Groups">
         <div class="space-y-4">
             <div>
             <h4 class="text-lg font-semibold mb-2">Simple Chip Group</h4>
@@ -129,7 +129,7 @@
                 @chip-click="handleGroupChipClick"
             />
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Closable Chip Group</h4>
             <ChipGroup 
@@ -139,7 +139,7 @@
                 @chip-close="handleGroupChipClose"
             />
             </div>
-            
+
             <div>
             <h4 class="text-lg font-semibold mb-2">Mixed Styled Chips</h4>
             <ChipGroup 
@@ -150,7 +150,7 @@
             />
             </div>
         </div>
-        </Card>
+        </DocExample>
     </div>
 </template>
 <script setup>

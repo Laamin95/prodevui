@@ -1,10 +1,9 @@
 <template>
-  <div class="p-6 space-y-10 text-left">
-    <h1 class="text-2xl font-bold ui-text-primary">Checkbox Component Examples</h1>
+  <div class="doc-examples">
 
     <!-- Basic Usage -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Basic Usage</h2>
+    <DocExample title="Basic Usage">
+
       <div class="flex flex-wrap items-center gap-6">
         <Checkbox v-model="basic1" label="Default checkbox" />
         <Checkbox v-model="basic2" label="Initially checked" />
@@ -13,11 +12,11 @@
       <div class="text-sm ui-text-secondary">
         Values: {{ basic1 }}, {{ basic2 }}, {{ basic3 }}
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Description -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Description</h2>
+    <DocExample title="With Description">
+
       <div class="space-y-4 max-w-md">
         <Checkbox 
           v-model="desc1" 
@@ -35,11 +34,11 @@
           description="Get notified about security events on your account"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Sizes -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Sizes</h2>
+    <DocExample title="Sizes">
+
       <div class="flex flex-wrap items-end gap-8">
         <div class="text-center">
           <Checkbox v-model="sizeXs" size="xs" />
@@ -62,11 +61,11 @@
           <p class="text-xs ui-text-secondary mt-2">XL</p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Colors -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Colors</h2>
+    <DocExample title="Colors">
+
       <div class="flex flex-wrap items-center gap-6">
         <Checkbox v-model="colorPrimary" label="Primary" color="primary" />
         <Checkbox v-model="colorSuccess" label="Success" color="success" />
@@ -74,11 +73,11 @@
         <Checkbox v-model="colorDanger" label="Danger" color="danger" />
         <Checkbox v-model="colorInfo" label="Info" color="info" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Rounded Variants -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Rounded Variants</h2>
+    <DocExample title="Rounded Variants">
+
       <div class="flex flex-wrap items-center gap-6">
         <Checkbox v-model="roundedNone" label="None" rounded="none" />
         <Checkbox v-model="roundedSm" label="Small" rounded="sm" />
@@ -86,11 +85,11 @@
         <Checkbox v-model="roundedLg" label="Large" rounded="lg" />
         <Checkbox v-model="roundedFull" label="Full (Circle)" rounded="full" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Indeterminate State -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Indeterminate State</h2>
+    <DocExample title="Indeterminate State">
+
       <div class="space-y-4 max-w-md">
         <Checkbox 
           v-model="parentCheck"
@@ -104,20 +103,20 @@
           <Checkbox v-model="childItems[2]" label="Item 3" @change="updateParent" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Label Positions -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Label Positions</h2>
+    <DocExample title="Label Positions">
+
       <div class="space-y-4 max-w-md">
         <Checkbox v-model="pos1" label="Label on right (default)" />
         <Checkbox v-model="pos2" label="Label on left" label-position="left" />
       </div>
-    </section>
+    </DocExample>
 
     <!-- States -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">States</h2>
+    <DocExample title="States">
+
       <div class="space-y-4">
         <div class="flex flex-wrap items-center gap-6">
           <Checkbox v-model="stateDisabled1" label="Disabled (off)" :disabled="true" />
@@ -127,11 +126,11 @@
           <Checkbox v-model="stateReadonly" label="Readonly" :readonly="true" />
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Validation -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Validation</h2>
+    <DocExample title="Validation">
+
       <div class="space-y-4 max-w-md">
         <Checkbox 
           v-model="validationError" 
@@ -151,11 +150,11 @@
           :error="!validationBoth ? 'Recommended for best experience' : false"
         />
       </div>
-    </section>
+    </DocExample>
 
     <!-- Custom Values -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Custom True/False Values</h2>
+    <DocExample title="Custom True/False Values">
+
       <div class="space-y-4 max-w-md">
         <Checkbox 
           v-model="customString" 
@@ -164,7 +163,7 @@
           false-value="inactive"
         />
         <p class="text-sm ui-text-secondary">Value: "{{ customString }}"</p>
-        
+
         <Checkbox 
           v-model="customNumber" 
           label="Priority" 
@@ -172,7 +171,7 @@
           :false-value="0"
         />
         <p class="text-sm ui-text-secondary">Value: {{ customNumber }}</p>
-        
+
         <Checkbox 
           v-model="customYesNo" 
           label="Confirmed" 
@@ -181,11 +180,11 @@
         />
         <p class="text-sm ui-text-secondary">Value: "{{ customYesNo }}"</p>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Array Binding (Multiple Selection) -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Multiple Selection (Array Binding)</h2>
+    <DocExample title="Multiple Selection (Array Binding)">
+
       <div class="space-y-4 max-w-md">
         <p class="text-sm ui-text-secondary mb-2">Select your interests:</p>
         <div class="space-y-2">
@@ -200,11 +199,11 @@
           Selected: {{ interests.length ? interests.join(', ') : 'None' }}
         </p>
       </div>
-    </section>
+    </DocExample>
 
     <!-- With Slot Content -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">With Slot Content</h2>
+    <DocExample title="With Slot Content">
+
       <div class="space-y-4 max-w-md">
         <Checkbox v-model="slot1">
           I agree to the <a href="#" class="text-primary underline hover:text-primary/80">terms of service</a>
@@ -219,11 +218,11 @@
           </span>
         </Checkbox>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Permissions Panel Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Permissions Panel Example</h2>
+    <DocExample title="Permissions Panel Example">
+
       <div class="max-w-lg bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3">
           <h3 class="font-semibold ui-text-primary">User Permissions</h3>
@@ -264,11 +263,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Todo List Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Todo List Example</h2>
+    <DocExample title="Todo List Example">
+
       <div class="max-w-md bg-color-2 rounded-xl border border-color-3 overflow-hidden">
         <div class="p-4 border-b border-color-3 flex items-center justify-between">
           <h3 class="font-semibold ui-text-primary">Today's Tasks</h3>
@@ -299,11 +298,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Filter Panel Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Filter Panel Example</h2>
+    <DocExample title="Filter Panel Example">
+
       <div class="max-w-sm bg-color-2 rounded-xl border border-color-3 p-4">
         <h3 class="font-semibold ui-text-primary mb-4">Filter by Category</h3>
         <div class="space-y-2">
@@ -328,11 +327,11 @@
           </p>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- Form Group Example -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Form Group Example</h2>
+    <DocExample title="Form Group Example">
+
       <div class="max-w-md space-y-6">
         <div class="space-y-3">
           <label class="text-sm font-medium ui-text-primary">Preferred contact method:</label>
@@ -352,11 +351,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </DocExample>
 
     <!-- All Props Reference -->
-    <section class="space-y-4">
-      <h2 class="text-lg font-semibold ui-text-primary border-b border-color-3 pb-2">Props Reference</h2>
+    <DocSection title="Props Reference">
+
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
           <thead class="bg-color-2">
@@ -377,7 +376,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </DocSection>
 
   </div>
 </template>
