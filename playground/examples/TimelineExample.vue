@@ -80,7 +80,7 @@
     <!-- Vertical, one side (LTR/RTL aware) -->
     <DocExample title="Vertical (One side, RTL)"><div dir="rtl">
 
-      <Timeline class="faruma" :rtl="true" :items="dhivehiItems" direction="vertical" side="one" :elevation="1" clickable condensed />
+      <Timeline class="dhivehi" :rtl="true" :items="dhivehiItems" direction="vertical" side="one" :elevation="1" clickable condensed />
     </div></DocExample>
   </div>
 </template>

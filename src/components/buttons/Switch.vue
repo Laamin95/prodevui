@@ -21,7 +21,7 @@
         <!-- Switch Thumb -->
         <span
           :class="[
-            'absolute inline-flex items-center justify-center bg-white rounded-full shadow-md transition-all duration-200 ease-in-out',
+            'ui-switch-thumb absolute inline-flex items-center justify-center bg-white rounded-full shadow-md transition-all duration-200 ease-in-out',
             thumbSizeClasses,
             thumbPositionClasses
           ]"
@@ -453,4 +453,13 @@ const trackClasses = computed(() => {
 .w-15 {
   width: 3.75rem;
 }
+</style>
+<style>
+/* RTL: the thumb starts at the right edge, so it slides the other way */
+.ui-switch-thumb:dir(rtl).translate-x-0\.5 { transform: translateX(-0.125rem); }
+.ui-switch-thumb:dir(rtl).translate-x-3\.5 { transform: translateX(-0.875rem); }
+.ui-switch-thumb:dir(rtl).translate-x-4\.5 { transform: translateX(-1.125rem); }
+.ui-switch-thumb:dir(rtl).translate-x-5\.5 { transform: translateX(-1.375rem); }
+.ui-switch-thumb:dir(rtl).translate-x-6\.5 { transform: translateX(-1.625rem); }
+.ui-switch-thumb:dir(rtl).translate-x-7\.5 { transform: translateX(-1.875rem); }
 </style>

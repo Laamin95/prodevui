@@ -6,7 +6,8 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<{
   sortable?: boolean
   sortDirection?: 'asc' | 'desc' | null
-  align?: 'left' | 'center' | 'right'
+  /** start/end follow the text direction; left/right are fixed */
+  align?: 'start' | 'end' | 'left' | 'center' | 'right'
 }>()
 
 const emit = defineEmits<{
@@ -14,10 +15,12 @@ const emit = defineEmits<{
 }>()
 
 const alignClass = computed(() => ({
+  start: 'text-start',
+  end: 'text-end',
   left: 'text-left',
   center: 'text-center',
   right: 'text-right',
-}[props.align ?? 'left']))
+}[props.align ?? 'start']))
 </script>
 
 <template>
@@ -33,7 +36,7 @@ const alignClass = computed(() => ({
     <div class="inline-flex items-center gap-1">
       <slot />
       <!-- Sort indicator -->
-      <span v-if="sortable" class="ml-1 flex flex-col opacity-40 group-hover:opacity-100 transition-opacity">
+      <span v-if="sortable" class="ms-1 flex flex-col opacity-40 group-hover:opacity-100 transition-opacity">
         <svg
           v-if="sortDirection === 'asc'"
           class="w-3 h-3 opacity-100 text-primary"

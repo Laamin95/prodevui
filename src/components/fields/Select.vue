@@ -58,17 +58,17 @@
 
           <!-- Single select label -->
           <div v-if="!selectedLabel && !multiple && !searchQuery && !label"
-              :class="['absolute left-0 right-8 px-3 truncate pointer-events-none text-gray-400',]">
+              :class="['absolute start-0 end-8 px-3 truncate pointer-events-none text-gray-400',]">
               {{ placeholder }}
           </div>
           <div v-if="selectedLabel && !multiple && !searchQuery"
-              :class="['absolute left-0 right-8 px-3 truncate pointer-events-none',]">
+              :class="['absolute start-0 end-8 px-3 truncate pointer-events-none',]">
               {{ selectedLabel }}
           </div>
 
           <!-- Multi-select badges — absolute but anchored from left-3 to align with px-3 padding -->
           <div v-if="multiple && selectedValues.length > 0"
-               class="absolute inset-y-0 left-3 right-14 flex items-center gap-1 overflow-hidden">
+               class="absolute inset-y-0 start-3 end-14 flex items-center gap-1 overflow-hidden">
               <!-- Single badge -->
               <template v-if="selectedValues.length < 2">
                   <div v-for="value in selectedValues" :key="value">
@@ -105,6 +105,7 @@
       <div
         ref="dropdownRef"
         v-if="isOpen"
+        v-bind="teleportAttrs"
         :class="[
           'shadow-lg z-[9999] overflow-hidden',
           bg ?? 'ui-bg-color',
@@ -177,6 +178,7 @@
   // import Base from '@/components/fields/Base.vue'
   // import Icon from '@/components/icons/Icon.vue'
   import { vOnClickOutside } from '@vueuse/components'
+  import { useTeleportDir } from '../../lib/core/useTeleportDir'
   // import Checkbox from '@/components/fields/Checkbox.vue'
 
 
@@ -263,6 +265,11 @@
   })
 
   const isOpen = ref(false)
+
+  // The menu is teleported to <body>: carry the field's direction, language and font with it
+  const { sync: syncDir, teleportAttrs } = useTeleportDir(triggerRef, () => ({ dir: computedDir.value, lang: computedLang.value }))
+  watch(isOpen, open => { if (open) syncDir() }, { flush: 'sync' })
+
   const computedItems = computed(() => {
     if (props.url && fetchedItems.value.length > 0) {
       return fetchedItems.value

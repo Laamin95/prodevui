@@ -136,9 +136,10 @@ export interface GuidePage {
 }
 
 export const guidePages: GuidePage[] = [
-  { slug: 'introduction', name: 'Introduction', description: 'What prodevui is and what it includes.' },
-  { slug: 'installation', name: 'Installation', description: 'Add prodevui to a Vue 3 + Tailwind app.' },
+  { slug: 'introduction', name: 'Introduction', description: 'What ProdevUi is and what it includes.' },
+  { slug: 'installation', name: 'Installation', description: 'Add ProdevUi to a Vue 3 + Tailwind app.' },
   { slug: 'theming', name: 'Theming', description: 'Colour tokens, dark mode and global defaults.' },
+  { slug: 'rtl', name: 'RTL and Dhivehi', description: 'Right-to-left layouts, the Thaana font and how direction is chosen.' },
 ]
 
 /** Every page in sidebar order, for search and prev/next links */

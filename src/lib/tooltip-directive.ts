@@ -96,18 +96,16 @@ function applyPlacementModifiers(base: TooltipOptions, modifiers: Partial<Record
 }
 
 function getClassModifiers(modifiers: Partial<Record<string, boolean>> | undefined): string[] {
-  const supported = ['faruma']
   const mods: string[] = []
   if (!modifiers) return mods
-  for (const key of supported) {
-    if ((modifiers as any)[key]) mods.push(key)
-  }
+  // v-tooltip.dhivehi (v-tooltip.faruma is the old name, still accepted)
+  if ((modifiers as any).dhivehi || (modifiers as any).faruma) mods.push('dhivehi')
   return mods
 }
 
 function applyClassesToTooltip(state: TooltipState) {
   if (!state.tooltipEl) return
-  const supported = ['faruma']
+  const supported = ['dhivehi']
   for (const key of supported) {
     if (state.classModifiers.includes(key)) state.tooltipEl.classList.add(key)
     else state.tooltipEl.classList.remove(key)
@@ -141,10 +139,10 @@ function ensureTooltipEl(state: TooltipState) {
   const content = document.createElement('div')
   content.className = 'vts-tooltip-content'
   
-  // Add faruma class if global language is dv
+  // Dhivehi font when the global language is dv or the .dhivehi modifier is set
   const { language } = useI18n()
-  if (language.value === 'dv' || state.classModifiers.includes('faruma')) {
-    content.classList.add('faruma')
+  if (language.value === 'dv' || state.classModifiers.includes('dhivehi')) {
+    content.classList.add('dhivehi')
   }
   
   content.textContent = getLocalizedText(state.options.text)
@@ -168,12 +166,12 @@ function updateText(state: TooltipState) {
   if (content) {
     content.textContent = getLocalizedText(state.options.text)
     
-    // Update faruma class based on global language
+    // Update the Dhivehi font class based on global language
     const { language } = useI18n()
-    if (language.value === 'dv' || state.classModifiers.includes('faruma')) {
-      content.classList.add('faruma')
+    if (language.value === 'dv' || state.classModifiers.includes('dhivehi')) {
+      content.classList.add('dhivehi')
     } else {
-      content.classList.remove('faruma')
+      content.classList.remove('dhivehi')
     }
   }
 }

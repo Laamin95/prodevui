@@ -67,7 +67,7 @@
           ]"
         >
           <slot>{{ label }}</slot>
-          <span v-if="required" class="text-red-500 ml-0.5">*</span>
+          <span v-if="required" class="text-red-500 ms-0.5">*</span>
         </span>
         <span
           v-if="description"

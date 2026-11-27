@@ -28,7 +28,7 @@
           <Icon :name="homeIcon" :size="16" color="text-current" />
         </a>
         <span :class="['mx-2', separatorClasses]">
-          <Icon v-if="separatorIcon" :name="separatorIcon" :size="12" color="text-current" />
+          <Icon v-if="separatorIcon" :name="separatorIcon" class="rtl:-scale-x-100" :size="12" color="text-current" />
           <span v-else>{{ separator }}</span>
         </span>
       </li>
@@ -80,7 +80,7 @@
           aria-hidden="true"
         >
           <slot name="separator">
-            <Icon v-if="separatorIcon" :name="separatorIcon" :size="12" color="text-current" />
+            <Icon v-if="separatorIcon" :name="separatorIcon" class="rtl:-scale-x-100" :size="12" color="text-current" />
             <span v-else>{{ separator }}</span>
           </slot>
         </span>

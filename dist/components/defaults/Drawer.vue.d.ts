@@ -1,7 +1,7 @@
 type __VLS_Props = {
     modelValue: boolean;
     /** Edge the drawer slides in from */
-    location?: 'right' | 'left' | 'top' | 'bottom';
+    location?: 'right' | 'left' | 'top' | 'bottom' | 'start' | 'end';
     /** Width for left/right drawers, height for top/bottom. Numbers are pixels */
     size?: number | string;
     title?: string;
@@ -19,6 +19,10 @@ type __VLS_Props = {
     headerClass?: string;
     contentClass?: string;
     footerClass?: string;
+    /** Force a direction. By default the drawer follows the place it's used in */
+    dir?: 'rtl' | 'ltr';
+    /** `dv` also switches to right-to-left with the Thaana font */
+    lang?: string;
 };
 declare function close(): void;
 declare var __VLS_21: {}, __VLS_28: {
@@ -43,7 +47,7 @@ declare const __VLS_base: import('vue').DefineComponent<__VLS_Props, {}, {}, {},
     "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
 }>, {
     size: number | string;
-    location: "right" | "left" | "top" | "bottom";
+    location: "right" | "left" | "top" | "bottom" | "start" | "end";
     closebutton: boolean;
     scrim: boolean;
     lockScroll: boolean;

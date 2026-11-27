@@ -24,14 +24,14 @@
         @keydown.space.prevent="toggleItem(index)"
         :aria-expanded="activeIndex === index"
         :aria-controls="`panel-${index}`"
-        class="w-full flex items-center justify-between px-6 py-4 text-left transition-all hover:bg-color-1"
+        class="w-full flex items-center justify-between px-6 py-4 text-start transition-all hover:bg-color-1"
         :class="[
           activeIndex === index ? 'bg-color-1' : 'bg-color-2',
           clickable && 'cursor-pointer'
         ]"
       >
         <!-- Left Icon (optional) -->
-        <div v-if="hasLeftIcon" class="flex-shrink-0 mr-3">
+        <div v-if="hasLeftIcon" class="flex-shrink-0 me-3">
           <slot name="left-icon" :item="item" :index="index">
             <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold">
               {{ index + 1 }}
@@ -50,7 +50,7 @@
         </div>
 
         <!-- Right Content (optional) -->
-        <div v-if="item.badge || item.rightIcon" class="flex-shrink-0 ml-4 flex items-center gap-2">
+        <div v-if="item.badge || item.rightIcon" class="flex-shrink-0 ms-4 flex items-center gap-2">
           <!-- Badge -->
            <ChipGroup
             v-if="item.badge"

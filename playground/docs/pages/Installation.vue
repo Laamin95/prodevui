@@ -3,11 +3,11 @@
     <header class="mb-12 space-y-3">
       <p class="doc-eyebrow">Getting started</p>
       <h1 class="doc-h1">Installation</h1>
-      <p class="doc-lead">Add prodevui to a Vue 3 app that uses Tailwind CSS 3. Setup takes four steps.</p>
+      <p class="doc-lead">Add ProdevUi to a Vue 3 app that uses Tailwind CSS 3. Setup takes four steps.</p>
     </header>
 
     <div class="doc-examples">
-      <DocSection title="1. Install the package" description="prodevui is installed from GitHub at a release tag. Install the peer dependencies alongside it.">
+      <DocSection title="1. Install the package" description="ProdevUi is installed from GitHub at a release tag. Install the peer dependencies alongside it.">
         <CodeBlock lang="bash" :code="install" />
         <p class="doc-prose mt-4 doc-muted">
           When you move to a newer release, install the new tag explicitly. A plain <code>npm install</code> keeps the
@@ -19,7 +19,7 @@
         <CodeBlock lang="ts" filename="src/main.ts" :code="main" />
       </DocSection>
 
-      <DocSection title="3. Configure Tailwind" description="prodevui uses Tailwind classes internally, so Tailwind has to scan its build output. Dark mode must use the class strategy.">
+      <DocSection title="3. Configure Tailwind" description="ProdevUi uses Tailwind classes internally, so Tailwind has to scan its build output. Dark mode must use the class strategy.">
         <CodeBlock lang="js" filename="tailwind.config.js" :code="tailwind" />
       </DocSection>
 
@@ -59,7 +59,7 @@ app.use(ProDevUI, defineUiConfig({
 app.mount('#app')`
 
 const tailwind = `export default {
-  darkMode: 'class', // prodevui toggles :root.dark
+  darkMode: 'class', // ProdevUi toggles :root.dark
   content: [
     './index.html',
     './src/**/*.{vue,js,ts,jsx,tsx}',

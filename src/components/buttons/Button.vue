@@ -2,7 +2,7 @@
   <button :class="buttonClasses" :disabled="disabled || loading" @click="handleClick">
 
     <!-- Prepend Icon -->
-    <span v-if="($slots.prepend || prependIcon) || loading" class="mr-2">
+    <span v-if="($slots.prepend || prependIcon) || loading" class="me-2">
       <!-- Loader -->
       <span v-if="loading" class="loader " />
       <slot v-if="!loading" name="prepend">
@@ -21,7 +21,7 @@
     </span>
 
     <!-- Append Icon -->
-    <span v-if="$slots.append || appendIcon" class="ml-2">
+    <span v-if="$slots.append || appendIcon" class="ms-2">
       
       <slot name="append">
         <Icon
@@ -132,7 +132,7 @@
     roundedMap[props.rounded],
     variantClasses.value,
     props.block ? 'w-full' : '',
-    currentLang.value === 'dv' ? 'faruma' : '',
+    currentLang.value === 'dv' ? 'dhivehi' : '',
     props.disabled || props.loading ? 'opacity-90 cursor-not-allowed' : 'cursor-pointer'
   ])
 

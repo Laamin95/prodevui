@@ -1,5 +1,5 @@
 <template>
-  <div :dir="selectedDirection !== '' ? selectedDirection : ''" :class="[faruma, margin, width, 'group/select overflow-visible ']">
+  <div :dir="selectedDirection !== '' ? selectedDirection : ''" :class="[dhivehi, margin, width, 'group/select overflow-visible ']">
     <div
       :class="[
         `relative border focus:outline-none transition cursor-pointer flex items-center justify-between gap-2 `,
@@ -48,7 +48,7 @@
         </div>
       </div>
     </div>
-    <div v-if="messagesToShow.length" :class="['mt-1 text-xs', selectLanguage === 'dv' ? 'text-right' : 'text-left', 'ui-text-secondary']">
+    <div v-if="messagesToShow.length" :class="['mt-1 text-xs', 'text-start', 'ui-text-secondary']">
       <div v-for="(msg, i) in messagesToShow" :key="i" :class="isErrored ? 'text-red-500' : ''">
         {{ useLanguageSelected(msg, selectLanguage, '') }}
         <!-- {{ msg }} -->
@@ -220,8 +220,8 @@
     return Selected === 'dv' ? 'dv' : 'en'
   })
 
-  const faruma = computed(() => {
-    if (selectLanguage.value == 'dv') return 'faruma'
+  const dhivehi = computed(() => {
+    if (selectLanguage.value == 'dv') return 'dhivehi'
     return ''
   })
 
@@ -310,10 +310,10 @@
     // When label is floating (focused, has value, or is open) - use isFocused
     if (isFocused.value || hasValue.value || props.isOpen) {
       if (selectLanguage.value === 'dv') {
-        positionX = 'right-8'
+        positionX = 'start-8'
         // console.log('Floating RTL positionX:', positionX)
       } else {
-        positionX = 'left-8'
+        positionX = 'start-8'
         // console.log('Floating RTL positionX:', positionX)
       }
       fontSize = 'text-xs'

@@ -29,7 +29,7 @@
           ]"
           :aria-label="firstText || 'First page'"
         >
-          <Icon v-if="!firstText" name="chevron-double-left" :size="iconSize" :type="iconType" />
+          <Icon v-if="!firstText" name="chevron-double-left" class="rtl:-scale-x-100" :size="iconSize" :type="iconType" />
           <span v-else>{{ firstText }}</span>
         </button>
       </li>
@@ -49,7 +49,7 @@
           ]"
           :aria-label="prevText || 'Previous page'"
         >
-          <Icon v-if="!prevText" name="chevron-left" :size="iconSize" :type="iconType" />
+          <Icon v-if="!prevText" name="chevron-left" class="rtl:-scale-x-100" :size="iconSize" :type="iconType" />
           <span v-else>{{ prevText }}</span>
         </button>
       </li>
@@ -104,7 +104,7 @@
           ]"
           :aria-label="nextText || 'Next page'"
         >
-          <Icon v-if="!nextText" name="chevron-right" :size="iconSize" :type="iconType" />
+          <Icon v-if="!nextText" name="chevron-right" class="rtl:-scale-x-100" :size="iconSize" :type="iconType" />
           <span v-else>{{ nextText }}</span>
         </button>
       </li>
@@ -124,7 +124,7 @@
           ]"
           :aria-label="lastText || 'Last page'"
         >
-          <Icon v-if="!lastText" name="chevron-double-right" :size="iconSize" :type="iconType" />
+          <Icon v-if="!lastText" name="chevron-double-right" class="rtl:-scale-x-100" :size="iconSize" :type="iconType" />
           <span v-else>{{ lastText }}</span>
         </button>
       </li>

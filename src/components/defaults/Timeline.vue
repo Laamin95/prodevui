@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="timelineRoot"
     class="relative ui-text-color"
     :class="[
       direction === 'vertical' ? 'py-2' : 'py-6 px-2'
@@ -45,8 +46,10 @@
           v-if="segmented && i < items.length - 1"
           :class="['absolute w-0.5', item.lineClass || 'bg-color-3']"
           :style="{
+            // From the bottom of this dot to the top of the next one: the next
+            // dot sits 0.5rem below its item's top, past the gap between items.
             top: `calc(0.5rem + ${dotSizePx}px)`,
-            bottom: `-${condensed ? 12 : 24}px`,
+            bottom: `calc(-${condensed ? 12 : 24}px - 0.5rem)`,
             ...(side === 'one'
               ? (isRtl ? { right: `${dotSizePx / 2 - 1}px` } : { left: `${dotSizePx / 2 - 1}px` })
               : { left: '50%', transform: 'translateX(-50%)' })
@@ -181,7 +184,7 @@
 <script setup>
   import { computed, inject, ref, useSlots } from 'vue'
 
-  import { globalRtl } from '../../lib/rtl/rtl'
+  import { useInheritedRtl } from '../../lib/core/useInheritedRtl'
   const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setLanguage: () => {} })
 
   const props = defineProps({
@@ -207,7 +210,8 @@
     },
     rtl: {
       type: Boolean,
-      default: false
+      // undefined = follow the page / surrounding direction
+      default: undefined
     },
     lineStyle: {
       type: String,
@@ -257,7 +261,9 @@
     }
   })
 
-  const isRtl = computed(() => props.rtl ?? globalRtl.value)
+  // Follows setRtl() and any dir="rtl" wrapper; the rtl prop forces it either way
+  const timelineRoot = ref(null)
+  const isRtl = useInheritedRtl(timelineRoot, () => props.rtl)
 
   // Slots detection for card content customization
   const slots = useSlots()

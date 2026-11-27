@@ -5,7 +5,7 @@
       <button :class="triggerClasses">
         <slot name="label">{{ label }}</slot>
         <svg
-          class="ml-2 h-4 w-4 transition-transform"
+          class="ms-2 h-4 w-4 transition-transform"
           :class="{ 'rotate-180': isOpen }"
           fill="none"
           stroke="currentColor"
@@ -30,6 +30,7 @@
       <div
         v-if="isOpen"
         ref="menuRef"
+        v-bind="teleportAttrs"
         :style="menuStyle"
         :class="menuClasses"
       >
@@ -54,6 +55,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { sizes, iconSizes, roundedMap, colorMap } from '../../lib/componentConfig'
 import { getDefault } from '../../lib/config'
+import { useTeleportDir } from '../../lib/core/useTeleportDir'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -83,6 +85,10 @@ const isOpen = ref(props.modelValue)
 const triggerRef = ref(null)
 const menuRef = ref(null)
 const menuStyle = ref({})
+
+// The menu is teleported to <body>: carry the trigger's direction, language and font with it
+const { sync: syncDir, isRtl, teleportAttrs } = useTeleportDir(triggerRef)
+watch(isOpen, open => { if (open) syncDir() }, { flush: 'sync' })
 
 // Classes
 const variantClasses = computed(() => {
@@ -186,10 +192,13 @@ const updatePosition = () => {
     top = trigger.top - menu.height - props.offsetY
   }
 
-  // Align based on prop
-  if (props.align === 'right') {
+  // Align based on prop. left/right mean start/end, so they swap in RTL.
+  const align = isRtl.value
+    ? ({ left: 'right', right: 'left' }[props.align] ?? props.align)
+    : props.align
+  if (align === 'right') {
     left = trigger.right - menu.width + props.offsetX
-  } else if (props.align === 'center') {
+  } else if (align === 'center') {
     left = trigger.left + (trigger.width / 2) - (menu.width / 2) + props.offsetX
   }
 

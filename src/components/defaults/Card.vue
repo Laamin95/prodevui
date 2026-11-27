@@ -1,7 +1,7 @@
 <template>
   <div
     :dir="selectedDirection !== '' ? selectedDirection : ''"
-    :class="[faruma, margin, border, roundedMap[rounded], shadow, cardClass, width, bg, `relative`,]"
+    :class="[dhivehi, margin, border, roundedMap[rounded], shadow, cardClass, width, bg, `relative`,]"
   >
     <!-- Card Header -->
     <div
@@ -137,8 +137,8 @@ const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setL
         lang: selectLanguage.value,
     }));
 
-    const faruma = computed(() => {
-       if (selectLanguage.value == 'dv') return 'faruma'
+    const dhivehi = computed(() => {
+       if (selectLanguage.value == 'dv') return 'dhivehi'
        return ''
     })
 

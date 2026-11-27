@@ -226,8 +226,8 @@ const props = defineProps({
     allowNegative: { type: Boolean, default: true },
     align: { 
         type: String, 
-        default: 'left',
-        validator: (v) => ['left', 'center', 'right'].includes(v)
+        default: 'start',
+        validator: (v) => ['start', 'end', 'left', 'center', 'right'].includes(v)
     },
     mouseWheel: { type: Boolean, default: false },
 })
@@ -268,11 +268,13 @@ const isAtMax = computed(() => internalValue.value !== null && internalValue.val
 
 const textAlign = computed(() => {
     const alignMap = {
+        start: 'text-start',
+        end: 'text-end',
         left: 'text-left',
         center: 'text-center',
         right: 'text-right'
     }
-    return alignMap[props.align] || 'text-left'
+    return alignMap[props.align] || 'text-start'
 })
 
 const sizeClasses = computed(() => {

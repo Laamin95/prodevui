@@ -121,8 +121,8 @@ const selectLanguage = computed(() => {
     console.log('selectLanguage in Card222:', Selected)
     return (Selected === 'dv') ? 'dv' : 'en'
 })
-const faruma = computed(() => {
-    if (selectLanguage.value == 'dv') return 'faruma'
+const dhivehi = computed(() => {
+    if (selectLanguage.value == 'dv') return 'dhivehi'
     return ''
 })
 // Check if label is a translation key or plain text

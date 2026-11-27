@@ -8,7 +8,7 @@
 
     <!-- <Card class="p-4 flex-1" :style="{ backgroundColor: 'var(--vts-color-surface)', borderColor: 'var(--vts-color-border)' }">
       <h2 class="text-lg font-semibold mb-2" :style="headingStyles">Overlay Example</h2>
-      <p class="faruma" :style="textStyles">
+      <p class="dhivehi" :style="textStyles">
         This example demonstrates different types of modals using the Overlay component.
         You can open a basic modal, a persistent modal that cannot be closed by clicking outside,
         a bottom sheet that slides up from the bottom, and a fullscreen modal that occupies the entire viewport.
@@ -35,12 +35,12 @@
     <Overlay v-model="persistent" persistent closebutton>
         <template #header>
             <div class="px-4 pt-2">
-                <h2 class="text-lg font-semibold faruma" :style="headingStyles">ތަޅުވާ މޮޑެލް</h2>
+                <h2 class="text-lg font-semibold dhivehi" :style="headingStyles">ތަޅުވާ މޮޑެލް</h2>
             </div>
         </template>
-        <p class="faruma" :style="textStyles">ތެޅެންޔާ ތަޅުވާނެ</p>
+        <p class="dhivehi" :style="textStyles">ތެޅެންޔާ ތަޅުވާނެ</p>
         <template #footer>
-            <Button class="faruma" color="primary" @click="persistent = false">ފަހިމްތި</Button>
+            <Button class="dhivehi" color="primary" @click="persistent = false">ފަހިމްތި</Button>
         </template>
     </Overlay>
 
@@ -51,9 +51,9 @@
             <h2 class="text-lg font-semibold" :style="headingStyles">Header</h2>
         </div>
       </template>
-      <p class="mb-4 faruma" :style="textStyles">ސްކްރޯލް</p>
+      <p class="mb-4 dhivehi" :style="textStyles">ސްކްރޯލް</p>
       <div class="space-y-2">
-        <p v-for="i in 60" :key="i" class="faruma" :style="textStyles">ވަރަށް ގިނަ ބައިވަރު އެކި އެކި ލިޔުންލިޔަން ހިތާ ހިތާ {{ i }}</p>
+        <p v-for="i in 60" :key="i" class="dhivehi" :style="textStyles">ވަރަށް ގިނަ ބައިވަރު އެކި އެކި ލިޔުންލިޔަން ހިތާ ހިތާ {{ i }}</p>
       </div>
 
       <template #footer>

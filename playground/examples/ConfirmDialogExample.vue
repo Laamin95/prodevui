@@ -64,7 +64,7 @@
         <div>
           <h3 class="font-semibold text-sm mb-3 ui-text-color">1 — Mount once in your root layout</h3>
           <pre class="text-xs bg-color-1 p-4 rounded-lg border border-color overflow-x-auto"><code>&lt;!-- AppLayout.vue or App.vue --&gt;
-&lt;ConfirmDialog /&gt;   &lt;!-- globally registered by prodevui --&gt;</code></pre>
+&lt;ConfirmDialog /&gt;   &lt;!-- globally registered by ProdevUi --&gt;</code></pre>
         </div>
 
         <!-- Import -->

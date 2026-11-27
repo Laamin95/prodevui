@@ -1,4 +1,4 @@
-# prodevui
+# ProdevUi
 
 Vue 3 component library for Prodev apps. Tailwind CSS, heroicons, dark-mode built in.
 
@@ -36,11 +36,11 @@ app.mount('#app')
 
 ```js
 export default {
-  darkMode: 'class',   // prodevui uses :root.dark — must be 'class' mode
+  darkMode: 'class',   // ProdevUi uses :root.dark — must be 'class' mode
   content: [
     './index.html',
     './src/**/*.{vue,js,ts,jsx,tsx}',
-    './node_modules/prodevui/dist/**/*.{js,cjs}',  // required — prodevui uses Tailwind classes internally
+    './node_modules/prodevui/dist/**/*.{js,cjs}',  // required — ProdevUi uses Tailwind classes internally
   ],
   theme: {
     extend: {
@@ -639,7 +639,7 @@ Token colors (`bg-ui-surface-2`, `text-ui-text-secondary`, etc.) are driven by C
 
 ## Updating the package
 
-**In the prodevui repo:**
+**In the ProdevUi repo:**
 1. Make your changes in `src/`
 2. Bump `version` in `package.json`
 3. `npm run build`

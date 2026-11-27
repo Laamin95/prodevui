@@ -4,16 +4,19 @@ import { computed } from 'vue'
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{
-  align?: 'left' | 'center' | 'right'
+  /** start/end follow the text direction; left/right are fixed */
+  align?: 'start' | 'end' | 'left' | 'center' | 'right'
   muted?: boolean
   mono?: boolean
 }>()
 
 const alignClass = computed(() => ({
+  start: 'text-start',
+  end: 'text-end',
   left: 'text-left',
   center: 'text-center',
   right: 'text-right',
-}[props.align ?? 'left']))
+}[props.align ?? 'start']))
 </script>
 
 <template>

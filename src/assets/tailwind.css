@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Dhivehi (Thaana) font
+ *
+ * Components add the `dhivehi` class to anything in Dhivehi (lang="dv"), and
+ * setRtl(true) adds `rtl-font` to <html>. Both use --ui-dhivehi-font, which
+ * defaults to Rasmee (bundled with the package).
+ *
+ * To use another font, set the variable in your app (recommended, always wins):
+ *
+ *   :root { --ui-dhivehi-font: 'MV Faruma', sans-serif; }
+ *
+ * or style the class directly, in CSS that loads after prodevui/style.css:
+ *
+ *   .dhivehi { font-family: 'MV Faruma', sans-serif; }
+ */
+@font-face {
+  font-family: 'Rasmee';
+  src: url('./fonts/Rasmee.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The variable sits in a cascade layer, so setting it anywhere in your app wins */
+@layer prodevui {
+  :root {
+    --ui-dhivehi-font: 'Rasmee', 'MV Faruma', 'Faruma', 'Noto Sans Thaana', sans-serif;
+  }
+}
+
+/* The class is unlayered on purpose: a layered rule would lose to element rules such as
+   Tailwind's `button, input { font-family: inherit }`, and buttons/inputs would drop the font */
+.dhivehi {
+  font-family: var(--ui-dhivehi-font);
+}
+
+/* Whole app in Dhivehi (setRtl(true)). Unlayered so it beats a plain `body { font-family }`;
+   override with `.rtl-font body { … }` in your app if you need to. */
+:root.rtl-font body {
+  font-family: var(--ui-dhivehi-font);
+}
+
 /* Custom CSS variables for theme switching */
 @layer base {
   :root {

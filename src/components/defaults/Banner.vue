@@ -202,7 +202,7 @@ const progressBarClasses = computed(() => {
   }
   
   return [
-    'absolute bottom-0 left-0 h-1 transition-all duration-100',
+    'absolute bottom-0 start-0 h-1 transition-all duration-100',
     variantMap[props.variant]
   ]
 })

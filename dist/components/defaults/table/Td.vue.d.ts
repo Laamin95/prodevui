@@ -1,5 +1,6 @@
 type __VLS_Props = {
-    align?: 'left' | 'center' | 'right';
+    /** start/end follow the text direction; left/right are fixed */
+    align?: 'start' | 'end' | 'left' | 'center' | 'right';
     muted?: boolean;
     mono?: boolean;
 };

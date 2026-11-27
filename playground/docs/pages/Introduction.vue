@@ -4,12 +4,12 @@
       <p class="doc-eyebrow">Getting started</p>
       <h1 class="doc-h1">Introduction</h1>
       <p class="doc-lead">
-        prodevui is the Vue 3 component library behind Prodev apps. It gives you {{ count }} ready-made components
+        ProdevUi is the Vue 3 component library behind Prodev apps. It gives you {{ count }} ready-made components
         for forms, feedback, navigation and data display, styled with Tailwind CSS and heroicons, with dark mode
         and right-to-left layouts built in.
       </p>
       <div class="flex flex-wrap gap-3 pt-3">
-        <Button prepend-icon="arrow-down-tray" @click="$router.push('/docs/installation')">Install prodevui</Button>
+        <Button prepend-icon="arrow-down-tray" @click="$router.push('/docs/installation')">Install ProdevUi</Button>
         <Button variant="outlined" @click="$router.push('/docs/components/button')">Browse components</Button>
       </div>
     </header>

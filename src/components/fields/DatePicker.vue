@@ -66,12 +66,16 @@
     <div
         ref="panelRef"
         v-if="isOpen"
+        v-bind="teleportAttrs"
         :class="[
             'w-fit',
             menuClass
         ]"
         :style="{ ...panelStyle, ...menuStyle }"
     >
+        <!-- vue-datepicker only half-mirrors in RTL (header flips, the day grid doesn't),
+             so the calendar stays left-to-right; the panel still aligns to the field's start edge -->
+        <div dir="ltr" class="ui-dp-ltr">
         <VueDatePicker
             v-model="internalDate"
             inline
@@ -91,6 +95,7 @@
             :text-input="textInput"
             @update:model-value="handleDateSelect"
         />
+        </div>
     </div>
     </Transition>
     </Teleport>
@@ -105,6 +110,7 @@
     import '@vuepic/vue-datepicker/dist/main.css'
     import { Base } from '../../'
     import { vOnClickOutside } from '@vueuse/components'
+    import { useTeleportDir } from '../../lib/core/useTeleportDir'
 
     const emit = defineEmits(['update:modelValue', 'change', 'clear', 'open', 'close']);
 
@@ -259,14 +265,21 @@
     // computed would cache the first position and go stale after any scroll.
     const panelStyle = ref({ position: 'fixed', zIndex: 9999 })
 
+    // The calendar is teleported to <body>: carry the field's direction, language and font with it
+    const { sync: syncDir, isRtl: panelRtl, teleportAttrs } = useTeleportDir(containerRef, () => ({ dir: computedDir.value, lang: computedLang.value }))
+
     const updatePanelPosition = () => {
         if (!containerRef.value) return
+        syncDir()
         const rect = containerRef.value.getBoundingClientRect()
         // `fixed` is viewport-relative — never add scrollX/scrollY here.
+        // In RTL the calendar lines up with the field's right edge instead of its left.
         panelStyle.value = {
             position: 'fixed',
             top: `${rect.bottom + 4}px`,
-            left: `${rect.left}px`,
+            ...(panelRtl.value
+                ? { right: `${document.documentElement.clientWidth - rect.right}px` }
+                : { left: `${rect.left}px` }),
             zIndex: 9999,
         }
     }
@@ -563,4 +576,10 @@ const handleDateSelect = (date) => {
   --dp-font-family:                inherit;
   --dp-border-radius:              0.5rem;
 }
+</style>
+
+<style>
+/* The calendar is kept LTR (see template). vue-datepicker rotates its nav arrows under
+   any [dir=rtl] ancestor, which would point them the wrong way inside our LTR wrapper. */
+[dir='ltr'].ui-dp-ltr .dp__inner_nav { transform: none; }
 </style>

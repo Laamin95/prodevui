@@ -8,7 +8,7 @@
       bordered && 'ring-1 ring-offset-1',
       borderColorClasses,
       clickable && 'cursor-pointer hover:opacity-80',
-      dot && 'pl-1.5',
+      dot && 'ps-1.5',
       containerClass
     ]"
     :style="containerStyle"
@@ -18,7 +18,7 @@
     <span
       v-if="dot"
       :class="[
-        'rounded-full mr-1.5',
+        'rounded-full me-1.5',
         dotSizeClasses,
         dotColorClasses
       ]"
@@ -30,7 +30,7 @@
       :name="icon"
       :type="iconType"
       :size="iconSize"
-      :class="['flex-shrink-0', content && 'mr-1']"
+      :class="['flex-shrink-0', content && 'me-1']"
     />
 
     <!-- Content -->
@@ -44,7 +44,7 @@
       :name="icon"
       :type="iconType"
       :size="iconSize"
-      :class="['flex-shrink-0', content && 'ml-1']"
+      :class="['flex-shrink-0', content && 'ms-1']"
     />
 
     <!-- Close Button -->
@@ -53,7 +53,7 @@
       type="button"
       @click.stop="handleClose"
       :class="[
-        'ml-1 flex-shrink-0 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors',
+        'ms-1 flex-shrink-0 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors',
         closeButtonSizeClasses
       ]"
       aria-label="Remove badge"

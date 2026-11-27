@@ -1,7 +1,8 @@
 type __VLS_Props = {
     sortable?: boolean;
     sortDirection?: 'asc' | 'desc' | null;
-    align?: 'left' | 'center' | 'right';
+    /** start/end follow the text direction; left/right are fixed */
+    align?: 'start' | 'end' | 'left' | 'center' | 'right';
 };
 declare var __VLS_1: {};
 type __VLS_Slots = {} & {
