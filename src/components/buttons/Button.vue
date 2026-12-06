@@ -6,14 +6,14 @@
       <!-- Loader -->
       <span v-if="loading" class="loader " />
       <slot v-if="!loading" name="prepend">
-        <Icon v-if="prependIcon" :name="prependIcon" type="outline" :size="iconSizes[props.size]" color="text-current" :strokeWidth="1.5" :class="iconClass" />
+        <Icon v-if="prependIcon" :name="prependIcon" type="outline" :size="iconSizes[props.size]" color="text-current" :strokeWidth="strokeWidth" :class="iconClass" />
       </slot>
     </span>
 
     <!-- Label -->
     <span class="whitespace-nowrap " >
       <slot>
-        <Icon v-if="icon" :name="icon" type="mini" :size="iconSizes[props.size]" color="text-current" :strokeWidth="1.5" :class="iconClass" />
+        <Icon v-if="icon" :name="icon" type="mini" :size="iconSizes[props.size]" color="text-current" :strokeWidth="strokeWidth" :class="iconClass" />
         <div v-if="!icon">
           {{ displayLabel }}
         </div>
@@ -32,7 +32,7 @@
           :class="iconClass"
           stroke="currentColor"
           color="text-current"
-          :strokeWidth="1.5"
+          :strokeWidth="strokeWidth"
         />
       </slot>
     </span>
@@ -104,8 +104,8 @@
       default: ''
     },
     appendIcon: {
-      type: String,
-      default: ''
+      type: [String, Number],
+      default: 1.5
     },
     padding: {
       type: Boolean,
