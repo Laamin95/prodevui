@@ -133,10 +133,11 @@ const bannerClasses = computed(() => {
   // Variant colors
   const variantMap = {
     default: 'bg-background border-border text-foreground',
-    info: 'bg-blue-50 border-blue-200 text-blue-900',
-    success: 'bg-green-50 border-green-200 text-green-900',
-    warning: 'bg-yellow-50 border-yellow-200 text-yellow-900',
-    error: 'bg-red-50 border-red-200 text-red-900',
+    // Dark mode: a faint tint of the colour on the dark surface, with light text
+    info: 'bg-blue-50 border-blue-200 text-blue-900 dark:bg-blue-500/10 dark:border-blue-500/30 dark:text-blue-200',
+    success: 'bg-green-50 border-green-200 text-green-900 dark:bg-green-500/10 dark:border-green-500/30 dark:text-green-200',
+    warning: 'bg-yellow-50 border-yellow-200 text-yellow-600 dark:bg-yellow-500/10 dark:border-yellow-500/30 dark:text-yellow-200',
+    error: 'bg-red-50 border-red-200 text-red-900 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-200',
   }
 
   base.push(variantMap[props.variant])

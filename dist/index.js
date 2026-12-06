@@ -1,4 +1,4 @@
-import { computed as i, ref as V, watch as pe, shallowRef as Yt, triggerRef as kt, readonly as Xt, reactive as st, inject as be, createElementBlock as a, openBlock as r, normalizeClass as d, createCommentVNode as p, createElementVNode as m, renderSlot as M, createBlock as _, unref as H, toDisplayString as I, createTextVNode as he, Fragment as ue, renderList as ve, withModifiers as ae, createVNode as Y, Transition as $e, withCtx as ne, provide as et, toRef as ot, resolveComponent as Se, normalizeStyle as ce, onMounted as Me, onBeforeUnmount as Pe, withDirectives as Ee, vShow as qe, defineComponent as Ve, useSlots as it, useAttrs as Jt, defineAsyncComponent as ft, normalizeProps as Qt, guardReactiveProps as Zt, resolveDynamicComponent as We, getCurrentInstance as Pt, toValue as Dt, nextTick as Oe, Teleport as Ye, mergeProps as we, withKeys as Ce, vModelText as ht, createSlots as Xe, onUpdated as _t, isRef as St, createStaticVNode as el, toHandlers as bt } from "vue";
+import { computed as i, ref as V, watch as pe, shallowRef as Yt, triggerRef as kt, readonly as Xt, reactive as st, inject as be, createElementBlock as a, openBlock as r, normalizeClass as c, createCommentVNode as p, createElementVNode as m, renderSlot as M, createBlock as _, unref as H, toDisplayString as I, createTextVNode as he, Fragment as ue, renderList as ve, withModifiers as ae, createVNode as Y, Transition as $e, withCtx as ne, provide as et, toRef as ot, resolveComponent as Se, normalizeStyle as ce, onMounted as Me, onBeforeUnmount as Pe, withDirectives as Ee, vShow as We, defineComponent as Ve, useSlots as it, useAttrs as Jt, defineAsyncComponent as ft, normalizeProps as Qt, guardReactiveProps as Zt, resolveDynamicComponent as qe, getCurrentInstance as Pt, toValue as Dt, nextTick as Oe, Teleport as Ye, mergeProps as we, withKeys as Ce, vModelText as ht, createSlots as Xe, onUpdated as _t, isRef as St, createStaticVNode as el, toHandlers as bt } from "vue";
 import { vOnClickOutside as Et } from "@vueuse/components";
 import { VueDatePicker as tl } from "@vuepic/vue-datepicker";
 const yt = {
@@ -72,10 +72,10 @@ const yt = {
 }, gt = V(localStorage.getItem("language") || "en"), nt = () => {
   const e = (l, o = "") => {
     const s = o || gt.value, h = l.split(".");
-    let f = Ct[s];
+    let g = Ct[s];
     for (const k of h)
-      f = f?.[k];
-    return f || l;
+      g = g?.[k];
+    return g || l;
   }, n = (l) => {
     Ct[l] && (gt.value = l, localStorage.setItem("language", l), document.documentElement.lang = l);
   }, t = i(() => gt.value);
@@ -268,25 +268,25 @@ function Tt(e) {
 }
 function pt(e, n) {
   if (!n.tooltipEl) return;
-  const t = n.tooltipEl, l = e.getBoundingClientRect(), o = t.getBoundingClientRect(), s = window.scrollX || window.pageXOffset, h = window.scrollY || window.pageYOffset, f = sl(n.options.placement || "top"), k = n.options.offset?.x ?? 0, $ = n.options.offset?.y ?? 0, y = n.options.arrow ? 8 : 0;
-  let b = 0, c = 0;
-  switch (f) {
+  const t = n.tooltipEl, l = e.getBoundingClientRect(), o = t.getBoundingClientRect(), s = window.scrollX || window.pageXOffset, h = window.scrollY || window.pageYOffset, g = sl(n.options.placement || "top"), k = n.options.offset?.x ?? 0, $ = n.options.offset?.y ?? 0, y = n.options.arrow ? 8 : 0;
+  let b = 0, f = 0;
+  switch (g) {
     case "top":
-      b = l.top + h - o.height - y - $, c = l.left + s + l.width / 2 - o.width / 2 + k;
+      b = l.top + h - o.height - y - $, f = l.left + s + l.width / 2 - o.width / 2 + k;
       break;
     case "bottom":
-      b = l.bottom + h + y + $, c = l.left + s + l.width / 2 - o.width / 2 + k;
+      b = l.bottom + h + y + $, f = l.left + s + l.width / 2 - o.width / 2 + k;
       break;
     case "left":
-      b = l.top + h + l.height / 2 - o.height / 2 + $, c = l.left + s - o.width - y - k;
+      b = l.top + h + l.height / 2 - o.height / 2 + $, f = l.left + s - o.width - y - k;
       break;
     case "right":
-      b = l.top + h + l.height / 2 - o.height / 2 + $, c = l.right + s + y + k;
+      b = l.top + h + l.height / 2 - o.height / 2 + $, f = l.right + s + y + k;
       break;
   }
-  if (t.style.top = `${b}px`, t.style.left = `${c}px`, t.style.visibility = "", n.options.arrow && n.arrowEl) {
+  if (t.style.top = `${b}px`, t.style.left = `${f}px`, t.style.visibility = "", n.options.arrow && n.arrowEl) {
     const u = n.arrowEl;
-    switch (u.style.width = "8px", u.style.height = "8px", f) {
+    switch (u.style.width = "8px", u.style.height = "8px", g) {
       case "top":
         u.style.bottom = "-4px", u.style.left = "50%", u.style.top = "", u.style.right = "", u.style.transform = "translateX(-50%) rotate(225deg)";
         break;
@@ -337,14 +337,14 @@ const dl = {
       l.options.openOnHover && mt(e, l, "hover");
     }, l.handlers.mouseout = (h) => {
       if (!l.options.openOnHover) return;
-      const f = h.relatedTarget;
-      f && e.contains(f) || Qe(l);
+      const g = h.relatedTarget;
+      g && e.contains(g) || Qe(l);
     }, l.handlers.focusin = () => l.options.openOnFocus && mt(e, l, "focus"), l.handlers.focusout = () => l.options.openOnFocus && Qe(l), l.handlers.click = () => {
       l.options.openOnClick && (l.open ? Qe(l) : mt(e, l, "click"));
     }, l.handlers.docClick = (h) => {
       if (!l.open) return;
-      const f = h.target;
-      l.tooltipEl && l.tooltipEl.contains(f) || e.contains(f) || Qe(l);
+      const g = h.target;
+      l.tooltipEl && l.tooltipEl.contains(g) || e.contains(g) || Qe(l);
     }, l.handlers.keydown = (h) => {
       h.key === "Escape" && Qe(l);
     }, e.addEventListener("mouseover", l.handlers.mouseover), e.addEventListener("mouseout", l.handlers.mouseout), e.addEventListener("focusin", l.handlers.focusin), e.addEventListener("focusout", l.handlers.focusout), e.addEventListener("click", l.handlers.click), document.addEventListener("click", l.handlers.docClick, { passive: !0 }), document.addEventListener("keydown", l.handlers.keydown), e.__tooltipState = l;
@@ -366,13 +366,13 @@ function fl() {
   if (vt)
     return vt;
   const e = (h) => {
-    const f = ++cl, k = V(!0), $ = () => {
+    const g = ++cl, k = V(!0), $ = () => {
       k.value = !1, setTimeout(() => {
-        const b = Ke.value.findIndex((c) => c.id === f);
+        const b = Ke.value.findIndex((f) => f.id === g);
         b > -1 && (Ke.value.splice(b, 1), kt(Ke));
       }, 300);
     }, y = {
-      id: f,
+      id: g,
       isVisible: k,
       options: {
         message: "",
@@ -396,10 +396,10 @@ function fl() {
   }, s = {
     snackbars: Ke,
     show: e,
-    success: (h, f = {}) => e({ message: h, variant: "success", icon: "success", ...f }),
-    error: (h, f = {}) => e({ message: h, variant: "error", icon: "error", ...f }),
-    warning: (h, f = {}) => e({ message: h, variant: "warning", icon: "warning", ...f }),
-    info: (h, f = {}) => e({ message: h, variant: "info", icon: "info", ...f })
+    success: (h, g = {}) => e({ message: h, variant: "success", icon: "success", ...g }),
+    error: (h, g = {}) => e({ message: h, variant: "error", icon: "error", ...g }),
+    warning: (h, g = {}) => e({ message: h, variant: "warning", icon: "warning", ...g }),
+    info: (h, g = {}) => e({ message: h, variant: "info", icon: "info", ...g })
   };
   return vt = s, s;
 }
@@ -482,6 +482,10 @@ const ge = (e, n) => {
       type: String,
       default: ""
     },
+    strokeWidth: {
+      type: String,
+      default: ""
+    },
     prependIcon: {
       type: String,
       default: ""
@@ -503,80 +507,83 @@ const ge = (e, n) => {
   },
   emits: ["click"],
   setup(e, { emit: n }) {
-    const { t, setLanguage: l } = be("i18n", { t: (g) => g, setLanguage: () => {
-    } }), o = n, s = be("parentLang", ""), h = i(() => f.lang ? f.lang : s), f = e, k = {
+    const { t, setLanguage: l } = be("i18n", { t: (d) => d, setLanguage: () => {
+    } }), o = n, s = be("parentLang", ""), h = i(() => g.lang ? g.lang : s), g = e, k = {
       xs: "p-2",
       sm: "p-1.5",
       md: "p-2",
       lg: "p-2.5",
       xl: "p-3"
-    }, $ = i(() => Ze[f.color] ? Ze[f.color][f.variant] : Ze.primary[f.variant]), y = i(() => [
+    }, $ = i(() => Ze[g.color] ? Ze[g.color][g.variant] : Ze.primary[g.variant]), y = i(() => [
       "inline-flex items-center justify-center font-medium transition-all select-none",
-      f.padding ? k[f.size] : f.icon ? "" : xt[f.size],
-      Be[f.rounded],
+      g.padding ? k[g.size] : g.icon ? "" : xt[g.size],
+      Be[g.rounded],
       $.value,
-      f.block ? "w-full" : "",
+      g.block ? "w-full" : "",
       h.value === "dv" ? "dhivehi" : "",
-      f.disabled || f.loading ? "opacity-90 cursor-not-allowed" : "cursor-pointer"
-    ]), b = (g) => {
-      !f.disabled && !f.loading && o("click", g);
-    }, c = i(() => {
-      if (!f.label)
+      g.disabled || g.loading ? "opacity-90 cursor-not-allowed" : "cursor-pointer"
+    ]), b = (d) => {
+      !g.disabled && !g.loading && o("click", d);
+    }, f = i(() => {
+      if (!g.label)
         return t("buttons.submit", h.value);
-      if (f.label.startsWith("buttons.")) {
-        const g = t(f.label, h.value);
-        if (g !== f.label)
-          return g;
+      if (g.label.startsWith("buttons.")) {
+        const d = t(g.label, h.value);
+        if (d !== g.label)
+          return d;
       }
-      return f.label;
+      return g.label;
     });
-    return (g, u) => (r(), a("button", {
-      class: d(y.value),
+    return (d, u) => (r(), a("button", {
+      class: c(y.value),
       disabled: e.disabled || e.loading,
       onClick: b
     }, [
-      g.$slots.prepend || e.prependIcon || e.loading ? (r(), a("span", yl, [
+      d.$slots.prepend || e.prependIcon || e.loading ? (r(), a("span", yl, [
         e.loading ? (r(), a("span", pl)) : p("", !0),
-        e.loading ? p("", !0) : M(g.$slots, "prepend", { key: 1 }, () => [
+        e.loading ? p("", !0) : M(d.$slots, "prepend", { key: 1 }, () => [
           e.prependIcon ? (r(), _(H(_e), {
             key: 0,
             name: e.prependIcon,
             type: "outline",
-            size: H(Re)[f.size],
+            size: H(Re)[g.size],
             color: "text-current",
-            class: d(e.iconClass)
+            strokeWidth: 1.5,
+            class: c(e.iconClass)
           }, null, 8, ["name", "size", "class"])) : p("", !0)
         ], !0)
       ])) : p("", !0),
       m("span", hl, [
-        M(g.$slots, "default", {}, () => [
+        M(d.$slots, "default", {}, () => [
           e.icon ? (r(), _(H(_e), {
             key: 0,
             name: e.icon,
             type: "mini",
-            size: H(Re)[f.size],
+            size: H(Re)[g.size],
             color: "text-current",
-            class: d(e.iconClass)
+            strokeWidth: 1.5,
+            class: c(e.iconClass)
           }, null, 8, ["name", "size", "class"])) : p("", !0),
-          e.icon ? p("", !0) : (r(), a("div", bl, I(c.value), 1))
+          e.icon ? p("", !0) : (r(), a("div", bl, I(f.value), 1))
         ], !0)
       ]),
-      g.$slots.append || e.appendIcon ? (r(), a("span", xl, [
-        M(g.$slots, "append", {}, () => [
+      d.$slots.append || e.appendIcon ? (r(), a("span", xl, [
+        M(d.$slots, "append", {}, () => [
           e.appendIcon ? (r(), _(H(_e), {
             key: 0,
             name: e.appendIcon,
             type: "outline",
-            size: H(Re)[f.size],
-            class: d(e.iconClass),
+            size: H(Re)[g.size],
+            class: c(e.iconClass),
             stroke: "currentColor",
-            color: "text-current"
+            color: "text-current",
+            strokeWidth: 1.5
           }, null, 8, ["name", "size", "class"])) : p("", !0)
         ], !0)
       ])) : p("", !0)
     ], 10, vl));
   }
-}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-08e41991"]]), Sl = {
+}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-0ac18966"]]), Sl = {
   key: 0,
   class: "text-red-500 ml-0.5"
 }, Cl = ["aria-label"], $l = ["onClick"], zl = {
@@ -691,7 +698,7 @@ const ge = (e, n) => {
       value: w[t.itemValue] ?? w,
       description: w[t.itemDescription] || "",
       disabled: w[t.itemDisabled] || !1
-    })), h = (w) => t.modelValue === null || t.modelValue === void 0 ? !1 : typeof w == "object" && typeof t.modelValue == "object" ? JSON.stringify(w) === JSON.stringify(t.modelValue) : t.modelValue === w, f = (w) => {
+    })), h = (w) => t.modelValue === null || t.modelValue === void 0 ? !1 : typeof w == "object" && typeof t.modelValue == "object" ? JSON.stringify(w) === JSON.stringify(t.modelValue) : t.modelValue === w, g = (w) => {
       t.readonly || (l("update:modelValue", w), l("change", w));
     }, k = i(() => {
       const w = {
@@ -729,7 +736,7 @@ const ge = (e, n) => {
         xl: "text-lg"
       };
       return w[t.size] || w.md;
-    }), c = i(() => {
+    }), f = i(() => {
       const w = {
         xs: "text-xs",
         sm: "text-xs",
@@ -738,7 +745,7 @@ const ge = (e, n) => {
         xl: "text-base"
       };
       return w[t.size] || w.md;
-    }), g = i(() => {
+    }), d = i(() => {
       const w = {
         primary: {
           selected: "border-primary text-primary",
@@ -769,7 +776,7 @@ const ge = (e, n) => {
       return w[t.color] || w.primary;
     }), u = (w, z) => {
       const x = z || t.disabled;
-      return t.error ? h(w) ? "border-red-500 text-red-500" : "border-red-500 hover:border-red-600" : x ? h(w) ? "border-gray-400 text-gray-400 cursor-not-allowed" : "border-gray-300 bg-gray-100 dark:bg-gray-800 cursor-not-allowed" : h(w) ? g.value.selected : g.value.unselected;
+      return t.error ? h(w) ? "border-red-500 text-red-500" : "border-red-500 hover:border-red-600" : x ? h(w) ? "border-gray-400 text-gray-400 cursor-not-allowed" : "border-gray-300 bg-gray-100 dark:bg-gray-800 cursor-not-allowed" : h(w) ? d.value.selected : d.value.unselected;
     }, C = (w) => {
       if (t.error) return "bg-red-500";
       if (w || t.disabled) return "bg-gray-400";
@@ -783,11 +790,11 @@ const ge = (e, n) => {
       return z[t.color] || z.primary;
     };
     return (w, z) => (r(), a("div", {
-      class: d(["relative", e.margin])
+      class: c(["relative", e.margin])
     }, [
       e.groupLabel ? (r(), a("label", {
         key: 0,
-        class: d([
+        class: c([
           "block mb-2 font-medium ui-text-primary",
           b.value
         ])
@@ -796,7 +803,7 @@ const ge = (e, n) => {
         e.required ? (r(), a("span", Sl, "*")) : p("", !0)
       ], 2)) : p("", !0),
       m("div", {
-        class: d([
+        class: c([
           "flex",
           e.inline ? "flex-row flex-wrap gap-x-6 gap-y-2" : "flex-col gap-2"
         ]),
@@ -805,15 +812,15 @@ const ge = (e, n) => {
       }, [
         (r(!0), a(ue, null, ve(s.value, (x, O) => (r(), a("label", {
           key: x.value,
-          class: d([
+          class: c([
             "inline-flex items-start gap-3 cursor-pointer select-none group",
             x.disabled || e.disabled ? "opacity-50 cursor-not-allowed" : "",
             e.labelPosition === "left" ? "flex-row-reverse" : ""
           ]),
-          onClick: ae((D) => !x.disabled && !e.disabled && f(x.value), ["prevent"])
+          onClick: ae((D) => !x.disabled && !e.disabled && g(x.value), ["prevent"])
         }, [
           m("div", {
-            class: d([
+            class: c([
               "relative flex-shrink-0 flex items-center justify-center rounded-full border-2 transition-all duration-200",
               k.value,
               u(x.value, x.disabled)
@@ -823,7 +830,7 @@ const ge = (e, n) => {
               default: ne(() => [
                 h(x.value) ? (r(), a("div", {
                   key: 0,
-                  class: d([
+                  class: c([
                     "rounded-full bg-current transition-all duration-200",
                     $.value,
                     C(x.disabled)
@@ -837,7 +844,7 @@ const ge = (e, n) => {
           x.label || x.description ? (r(), a("div", Bl, [
             x.label ? (r(), a("span", {
               key: 0,
-              class: d([
+              class: c([
                 "ui-text-primary leading-tight transition-colors",
                 y.value,
                 !x.disabled && !e.disabled ? "group-hover:text-primary" : ""
@@ -845,9 +852,9 @@ const ge = (e, n) => {
             }, I(x.label), 3)) : p("", !0),
             x.description ? (r(), a("span", {
               key: 1,
-              class: d([
+              class: c([
                 "ui-text-secondary mt-0.5",
-                c.value
+                f.value
               ])
             }, I(x.description), 3)) : p("", !0)
           ])) : p("", !0)
@@ -948,13 +955,13 @@ const ge = (e, n) => {
       return s[t.size] || s.md;
     });
     return (s, h) => (r(), a("div", {
-      class: d(["relative", e.margin]),
+      class: c(["relative", e.margin]),
       role: "radiogroup",
       "aria-label": e.label
     }, [
       e.label ? (r(), a("label", {
         key: 0,
-        class: d([
+        class: c([
           "block mb-2 font-medium ui-text-primary",
           o.value
         ])
@@ -963,7 +970,7 @@ const ge = (e, n) => {
         e.required ? (r(), a("span", Al, "*")) : p("", !0)
       ], 2)) : p("", !0),
       m("div", {
-        class: d([
+        class: c([
           "flex",
           e.inline ? "flex-row flex-wrap gap-x-6 gap-y-2" : "flex-col gap-2"
         ])
@@ -1039,7 +1046,7 @@ const ge = (e, n) => {
   setup(e, { emit: n }) {
     const t = e, l = be("radioGroup", null), o = n, s = i(() => l ? l.modelValue.value === t.value : !1), h = () => {
       l && l.select(t.value), o("update:modelValue", t.value), o("change", t.value);
-    }, f = i(() => {
+    }, g = i(() => {
       const u = {
         xs: "w-3.5 h-3.5",
         sm: "w-4 h-4",
@@ -1084,7 +1091,7 @@ const ge = (e, n) => {
         info: { selected: "border-blue-500", unselected: "border-color-3 hover:border-blue-500" }
       };
       return u[t.color] || u.primary;
-    }), c = i(() => {
+    }), f = i(() => {
       const u = {
         primary: "bg-primary",
         success: "bg-green-500",
@@ -1093,9 +1100,9 @@ const ge = (e, n) => {
         info: "bg-blue-500"
       };
       return u[t.color] || u.primary;
-    }), g = i(() => t.disabled ? s.value ? "border-gray-400 cursor-not-allowed" : "border-gray-300 bg-gray-100 dark:bg-gray-800 cursor-not-allowed" : s.value ? b.value.selected : b.value.unselected);
+    }), d = i(() => t.disabled ? s.value ? "border-gray-400 cursor-not-allowed" : "border-gray-300 bg-gray-100 dark:bg-gray-800 cursor-not-allowed" : s.value ? b.value.selected : b.value.unselected);
     return (u, C) => (r(), a("label", {
-      class: d([
+      class: c([
         "inline-flex items-start gap-3 cursor-pointer select-none group",
         e.disabled ? "opacity-50 cursor-not-allowed" : "",
         e.labelPosition === "left" ? "flex-row-reverse" : "",
@@ -1104,20 +1111,20 @@ const ge = (e, n) => {
       onClick: C[0] || (C[0] = ae((w) => !e.disabled && h(), ["prevent"]))
     }, [
       m("div", {
-        class: d([
+        class: c([
           "relative flex-shrink-0 flex items-center justify-center rounded-full border-2 transition-all duration-200",
-          f.value,
-          g.value
+          g.value,
+          d.value
         ])
       }, [
         Y($e, { name: "scale" }, {
           default: ne(() => [
             s.value ? (r(), a("div", {
               key: 0,
-              class: d([
+              class: c([
                 "rounded-full transition-all duration-200",
                 k.value,
-                c.value
+                f.value
               ])
             }, null, 2)) : p("", !0)
           ]),
@@ -1127,7 +1134,7 @@ const ge = (e, n) => {
       e.label || e.description || u.$slots.default ? (r(), a("div", Ol, [
         e.label || u.$slots.default ? (r(), a("span", {
           key: 0,
-          class: d([
+          class: c([
             "ui-text-primary leading-tight transition-colors",
             $.value,
             e.disabled ? "" : "group-hover:text-primary"
@@ -1140,7 +1147,7 @@ const ge = (e, n) => {
         ], 2)) : p("", !0),
         e.description ? (r(), a("span", {
           key: 1,
-          class: d([
+          class: c([
             "ui-text-secondary mt-0.5",
             y.value
           ])
@@ -1157,10 +1164,10 @@ const ge = (e, n) => {
 }, Fl = {
   key: 0,
   class: "text-red-500 ml-0.5"
-}, ql = {
+}, Wl = {
   key: 0,
   class: "mt-1.5 text-sm text-red-500 flex items-center gap-1"
-}, Wl = {
+}, ql = {
   key: 1,
   class: "mt-1.5 text-sm ui-text-secondary"
 }, Kl = {
@@ -1278,7 +1285,7 @@ const ge = (e, n) => {
         xl: "w-15 h-8"
       };
       return w[t.size] || w.md;
-    }), f = i(() => {
+    }), g = i(() => {
       const w = {
         xs: "w-3 h-3",
         sm: "w-4 h-4",
@@ -1329,7 +1336,7 @@ const ge = (e, n) => {
         xl: "text-lg"
       };
       return w[t.size] || w.md;
-    }), c = i(() => {
+    }), f = i(() => {
       const w = {
         xs: "text-xs",
         sm: "text-xs",
@@ -1338,7 +1345,7 @@ const ge = (e, n) => {
         xl: "text-base"
       };
       return w[t.size] || w.md;
-    }), g = i(() => {
+    }), d = i(() => {
       const w = {
         primary: "bg-primary",
         success: "bg-green-500",
@@ -1356,12 +1363,12 @@ const ge = (e, n) => {
         info: "text-blue-500"
       };
       return w[t.color] || w.primary;
-    }), C = i(() => t.error ? o.value ? "bg-red-500" : "bg-red-200 dark:bg-red-900/30" : t.disabled || t.loading ? o.value ? "bg-gray-400 dark:bg-gray-600" : "bg-gray-200 dark:bg-gray-700" : o.value ? g.value : "bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600");
+    }), C = i(() => t.error ? o.value ? "bg-red-500" : "bg-red-200 dark:bg-red-900/30" : t.disabled || t.loading ? o.value ? "bg-gray-400 dark:bg-gray-600" : "bg-gray-200 dark:bg-gray-700" : o.value ? d.value : "bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600");
     return (w, z) => (r(), a("div", {
-      class: d(["relative", e.margin])
+      class: c(["relative", e.margin])
     }, [
       m("label", {
-        class: d([
+        class: c([
           "inline-flex items-center gap-3 cursor-pointer select-none group",
           e.disabled || e.loading ? "opacity-50 cursor-not-allowed" : "",
           e.labelPosition === "left" ? "flex-row-reverse" : "",
@@ -1370,7 +1377,7 @@ const ge = (e, n) => {
         onClick: ae(s, ["prevent"])
       }, [
         m("div", {
-          class: d([
+          class: c([
             "relative inline-flex flex-shrink-0 transition-colors duration-200 ease-in-out rounded-full",
             h.value,
             C.value,
@@ -1378,15 +1385,15 @@ const ge = (e, n) => {
           ])
         }, [
           m("span", {
-            class: d([
+            class: c([
               "ui-switch-thumb absolute inline-flex items-center justify-center bg-white rounded-full shadow-md transition-all duration-200 ease-in-out",
-              f.value,
+              g.value,
               k.value
             ])
           }, [
             e.loading ? (r(), a("svg", {
               key: 0,
-              class: d(["animate-spin text-gray-400", $.value]),
+              class: c(["animate-spin text-gray-400", $.value]),
               xmlns: "http://www.w3.org/2000/svg",
               fill: "none",
               viewBox: "0 0 24 24"
@@ -1409,7 +1416,7 @@ const ge = (e, n) => {
               default: ne(() => [
                 o.value && !e.loading && e.showIcons ? (r(), a("svg", {
                   key: 0,
-                  class: d([$.value, u.value]),
+                  class: c([$.value, u.value]),
                   fill: "none",
                   stroke: "currentColor",
                   viewBox: "0 0 24 24"
@@ -1428,7 +1435,7 @@ const ge = (e, n) => {
               default: ne(() => [
                 !o.value && !e.loading && e.showIcons ? (r(), a("svg", {
                   key: 0,
-                  class: d([$.value, "text-gray-400"]),
+                  class: c([$.value, "text-gray-400"]),
                   fill: "none",
                   stroke: "currentColor",
                   viewBox: "0 0 24 24"
@@ -1446,10 +1453,10 @@ const ge = (e, n) => {
           ], 2),
           e.inset ? (r(), a("span", Ul, [
             m("span", {
-              class: d(["transition-opacity duration-200", o.value ? "opacity-100" : "opacity-0"])
+              class: c(["transition-opacity duration-200", o.value ? "opacity-100" : "opacity-0"])
             }, [
               (r(), a("svg", {
-                class: d([y.value, "text-white"]),
+                class: c([y.value, "text-white"]),
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24"
@@ -1463,10 +1470,10 @@ const ge = (e, n) => {
               ])], 2))
             ], 2),
             m("span", {
-              class: d(["transition-opacity duration-200", o.value ? "opacity-0" : "opacity-100"])
+              class: c(["transition-opacity duration-200", o.value ? "opacity-0" : "opacity-100"])
             }, [
               (r(), a("svg", {
-                class: d([y.value, "text-gray-400"]),
+                class: c([y.value, "text-gray-400"]),
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24"
@@ -1484,7 +1491,7 @@ const ge = (e, n) => {
         e.label || e.description || w.$slots.default ? (r(), a("div", Hl, [
           e.label || w.$slots.default ? (r(), a("span", {
             key: 0,
-            class: d([
+            class: c([
               "ui-text-primary leading-tight transition-colors",
               b.value,
               !e.disabled && !e.loading ? "group-hover:text-primary" : ""
@@ -1497,14 +1504,14 @@ const ge = (e, n) => {
           ], 2)) : p("", !0),
           e.description ? (r(), a("span", {
             key: 1,
-            class: d([
+            class: c([
               "ui-text-secondary mt-0.5",
-              c.value
+              f.value
             ])
           }, I(e.description), 3)) : p("", !0)
         ])) : p("", !0)
       ], 2),
-      e.error ? (r(), a("p", ql, [
+      e.error ? (r(), a("p", Wl, [
         z[5] || (z[5] = m("svg", {
           class: "w-4 h-4 flex-shrink-0",
           fill: "none",
@@ -1520,7 +1527,7 @@ const ge = (e, n) => {
         ], -1)),
         he(" " + I(typeof e.error == "string" ? e.error : ""), 1)
       ])) : p("", !0),
-      e.hint && !e.error ? (r(), a("p", Wl, I(e.hint), 1)) : p("", !0)
+      e.hint && !e.error ? (r(), a("p", ql, I(e.hint), 1)) : p("", !0)
     ], 2));
   }
 }, Gl = /* @__PURE__ */ ge(Kl, [["__scopeId", "data-v-838475f5"]]), Yl = ["src", "alt"], Xl = { key: 0 }, Jl = {
@@ -1626,7 +1633,7 @@ const ge = (e, n) => {
         "2xl": "text-xl"
       };
       return x[t.size] || x.md;
-    }), f = {
+    }), g = {
       xs: 14,
       sm: 16,
       md: 20,
@@ -1688,7 +1695,7 @@ const ge = (e, n) => {
         return O[t.size] || O.md;
       }
       return x[t.size] || x.md;
-    }), c = i(() => {
+    }), f = i(() => {
       const x = {
         "top-left": "-top-0.5 -left-0.5",
         "top-right": "-top-0.5 -right-0.5",
@@ -1696,7 +1703,7 @@ const ge = (e, n) => {
         "bottom-right": "-bottom-0.5 -right-0.5"
       };
       return x[t.dotPosition] || x["bottom-right"];
-    }), g = i(() => {
+    }), d = i(() => {
       const x = {
         success: "bg-success",
         error: "bg-error",
@@ -1723,7 +1730,7 @@ const ge = (e, n) => {
     return (x, O) => {
       const D = Se("Icon");
       return r(), a("div", {
-        class: d([
+        class: c([
           "inline-flex items-center justify-center flex-shrink-0 relative",
           "font-medium select-none overflow-hidden",
           s.value,
@@ -1741,29 +1748,29 @@ const ge = (e, n) => {
           key: 0,
           src: e.src,
           alt: e.alt,
-          class: d(["w-full h-full object-cover", e.imageClass]),
+          class: c(["w-full h-full object-cover", e.imageClass]),
           onError: w
         }, null, 42, Yl)) : e.icon ? (r(), _(D, {
           key: 1,
           name: e.icon,
-          size: f[t.size],
+          size: g[t.size],
           color: "text-current"
         }, null, 8, ["name", "size"])) : e.initials || e.name ? (r(), a("span", {
           key: 2,
-          class: d(["uppercase font-semibold", h.value])
+          class: c(["uppercase font-semibold", h.value])
         }, I(C.value), 3)) : (r(), _(D, {
           key: 3,
           name: "user",
-          size: f[t.size],
+          size: g[t.size],
           color: "text-current"
         }, null, 8, ["size"])),
         e.dot || e.badge ? (r(), a("span", {
           key: 4,
-          class: d([
+          class: c([
             "absolute rounded-full",
-            c.value,
+            f.value,
             b.value,
-            g.value,
+            d.value,
             e.badge && "flex items-center justify-center text-xs font-bold text-white"
           ]),
           style: ce(u.value)
@@ -1829,12 +1836,12 @@ const ge = (e, n) => {
       });
     });
     let h = 0;
-    const f = V("");
+    const g = V("");
     function k() {
-      const S = window.scrollY, q = S - h;
-      h = S, S > 0 && q > 0 ? f.value = "-translate-y-12 opacity-95" : f.value = "";
+      const S = window.scrollY, W = S - h;
+      h = S, S > 0 && W > 0 ? g.value = "-translate-y-12 opacity-95" : g.value = "";
     }
-    const $ = i(() => n.rtl ? ["actions", "nav", "prepend"] : ["prepend", "nav", "actions"]), y = i(() => n.rtl ? "flex-row-reverse" : "flex-row"), b = i(() => n.rtl ? "mr-2" : ""), c = i(() => n.rtl ? "mr-2" : "ml-2"), g = i(() => {
+    const $ = i(() => n.rtl ? ["actions", "nav", "prepend"] : ["prepend", "nav", "actions"]), y = i(() => n.rtl ? "flex-row-reverse" : "flex-row"), b = i(() => n.rtl ? "mr-2" : ""), f = i(() => n.rtl ? "mr-2" : "ml-2"), d = i(() => {
       const S = n.titleAlign;
       return n.rtl ? {
         center: "justify-center text-center w-full",
@@ -1848,14 +1855,14 @@ const ge = (e, n) => {
     }), u = i(
       () => n.rtl ? "hidden md:flex md:mr-6 md:space-x-4 items-center" : "hidden md:flex md:ml-6 md:space-x-4 items-center"
     ), C = i(() => n.rtl ? "space-x-2 space-x-reverse" : "space-x-2"), w = i(() => n.rtl ? "left-0" : "right-0"), z = V(!1), x = () => z.value = !z.value, O = i(() => n.shadow ? n.shadow : n.elevation ? `shadow-${n.elevation}` : ""), D = i(() => typeof n.zIndex == "string" && n.zIndex.startsWith("z-") ? n.zIndex : "z-30"), N = i(() => typeof n.zIndex == "number" ? { zIndex: n.zIndex } : void 0), re = i(() => n.dense ? "py-1" : ""), ee = V(!1);
-    return (S, q) => {
+    return (S, W) => {
       const oe = Se("Icon");
       return r(), a("header", {
         ref_key: "el",
         ref: l,
         "data-component": "appbar",
         dir: e.rtl ? "rtl" : "ltr",
-        class: d([
+        class: c([
           "w-full flex flex-col transition-transform duration-300 bg-color-1",
           D.value,
           e.fixed ? "fixed top-0 left-0" : e.floating ? "absolute top-0 left-1/2 -translate-x-1/2 rounded-xl shadow-lg" : "relative",
@@ -1867,22 +1874,22 @@ const ge = (e, n) => {
           e.m,
           e.customClass,
           re.value,
-          f.value
+          g.value
         ]),
         style: ce([e.customStyle, N.value])
       }, [
         m("div", {
-          class: d(["w-full flex items-center justify-between", y.value, e.dense ? "h-12" : "h-16"])
+          class: c(["w-full flex items-center justify-between", y.value, e.dense ? "h-12" : "h-16"])
         }, [
           (r(!0), a(ue, null, ve($.value, (E) => (r(), a(ue, { key: E }, [
             E === "prepend" ? (r(), a("div", {
               key: 0,
-              class: d(["flex items-center", b.value])
+              class: c(["flex items-center", b.value])
             }, [
               M(S.$slots, "prepend"),
               e.drawer || e.menu ? (r(), a("button", {
                 key: 0,
-                onClick: q[0] || (q[0] = (j) => S.$emit("toggle-drawer")),
+                onClick: W[0] || (W[0] = (j) => S.$emit("toggle-drawer")),
                 class: "inline-flex items-center justify-center .vts-pa-2 rounded-md"
               }, [
                 M(S.$slots, "drawer-icon", {}, () => [
@@ -1894,24 +1901,24 @@ const ge = (e, n) => {
                 ])
               ])) : p("", !0),
               m("div", {
-                class: d(["flex-shrink-0 flex items-center", c.value, g.value])
+                class: c(["flex-shrink-0 flex items-center", f.value, d.value])
               }, [
                 M(S.$slots, "title", {}, () => [
                   m("span", {
-                    class: d(["font-semibold", e.titleClass])
+                    class: c(["font-semibold", e.titleClass])
                   }, I(e.title), 3)
                 ])
               ], 2)
             ], 2)) : p("", !0),
             E === "nav" ? (r(), a("nav", {
               key: 1,
-              class: d(u.value)
+              class: c(u.value)
             }, [
               M(S.$slots, "nav")
             ], 2)) : p("", !0),
             E === "actions" ? (r(), a("div", {
               key: 2,
-              class: d(["flex items-center", C.value])
+              class: c(["flex items-center", C.value])
             }, [
               M(S.$slots, "actions"),
               e.overflowActions.length ? (r(), a("div", Zl, [
@@ -1926,7 +1933,7 @@ const ge = (e, n) => {
                 ]),
                 z.value ? (r(), a("div", {
                   key: 0,
-                  class: d(["absolute vts-mt-2 w-40 rounded shadow-lg z-50 bg-color-1", w.value])
+                  class: c(["absolute vts-mt-2 w-40 rounded shadow-lg z-50 bg-color-1", w.value])
                 }, [
                   m("ul", null, [
                     (r(!0), a(ue, null, ve(e.overflowActions, (j, Q) => (r(), a("li", { key: Q }, [
@@ -1954,7 +1961,7 @@ const ge = (e, n) => {
             M(S.$slots, "mobile-nav")
           ])
         ], 512), [
-          [qe, ee.value]
+          [We, ee.value]
         ])
       ], 14, Ql);
     };
@@ -2068,7 +2075,7 @@ const ge = (e, n) => {
         xl: "w-3 h-3"
       };
       return C[t.size] || C.md;
-    }), f = i(() => {
+    }), g = i(() => {
       const C = {
         xs: "w-3 h-3",
         sm: "w-3.5 h-3.5",
@@ -2119,7 +2126,7 @@ const ge = (e, n) => {
       error: "bg-error",
       warning: "bg-warning",
       info: "bg-info"
-    }[t.dotColor] || "bg-current"), c = i(() => t.uppercase ? "uppercase" : ""), g = (C) => {
+    }[t.dotColor] || "bg-current"), f = i(() => t.uppercase ? "uppercase" : ""), d = (C) => {
       t.clickable && l("click", C);
     }, u = (C) => {
       l("close", C);
@@ -2127,7 +2134,7 @@ const ge = (e, n) => {
     return (C, w) => {
       const z = Se("Icon");
       return r(), a("span", {
-        class: d([
+        class: c([
           "inline-flex items-center justify-center font-medium transition-all",
           o.value,
           k.value,
@@ -2139,11 +2146,11 @@ const ge = (e, n) => {
           e.containerClass
         ]),
         style: ce(e.containerStyle),
-        onClick: g
+        onClick: d
       }, [
         e.dot ? (r(), a("span", {
           key: 0,
-          class: d([
+          class: c([
             "rounded-full me-1.5",
             h.value,
             b.value
@@ -2154,11 +2161,11 @@ const ge = (e, n) => {
           name: e.icon,
           type: e.iconType,
           size: s.value,
-          class: d(["flex-shrink-0", e.content && "me-1"])
+          class: c(["flex-shrink-0", e.content && "me-1"])
         }, null, 8, ["name", "type", "size", "class"])) : p("", !0),
         e.content || C.$slots.default ? (r(), a("span", {
           key: 2,
-          class: d(c.value)
+          class: c(f.value)
         }, [
           M(C.$slots, "default", {}, () => [
             he(I(e.content), 1)
@@ -2169,15 +2176,15 @@ const ge = (e, n) => {
           name: e.icon,
           type: e.iconType,
           size: s.value,
-          class: d(["flex-shrink-0", e.content && "ms-1"])
+          class: c(["flex-shrink-0", e.content && "ms-1"])
         }, null, 8, ["name", "type", "size", "class"])) : p("", !0),
         e.closeable ? (r(), a("button", {
           key: 4,
           type: "button",
           onClick: ae(u, ["stop"]),
-          class: d([
+          class: c([
             "ms-1 flex-shrink-0 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors",
-            f.value
+            g.value
           ]),
           "aria-label": "Remove badge"
         }, [
@@ -2242,7 +2249,7 @@ const ge = (e, n) => {
   emits: ["update:modelValue", "close", "dismiss"],
   setup(e, { expose: n, emit: t }) {
     const l = e, o = t, s = V(l.modelValue), h = V(100);
-    let f = null, k = null;
+    let g = null, k = null;
     pe(() => l.modelValue, (D) => {
       s.value = D, D && l.timeout && x();
     });
@@ -2254,19 +2261,20 @@ const ge = (e, n) => {
       l.sticky && D.push(l.position === "bottom" ? "bottom-0" : "top-0");
       const N = {
         default: "bg-background border-border text-foreground",
-        info: "bg-blue-50 border-blue-200 text-blue-900",
-        success: "bg-green-50 border-green-200 text-green-900",
-        warning: "bg-yellow-50 border-yellow-200 text-yellow-900",
-        error: "bg-red-50 border-red-200 text-red-900"
+        // Dark mode: a faint tint of the colour on the dark surface, with light text
+        info: "bg-blue-50 border-blue-200 text-blue-900 dark:bg-blue-500/10 dark:border-blue-500/30 dark:text-blue-200",
+        success: "bg-green-50 border-green-200 text-green-900 dark:bg-green-500/10 dark:border-green-500/30 dark:text-green-200",
+        warning: "bg-yellow-50 border-yellow-200 text-yellow-600 dark:bg-yellow-500/10 dark:border-yellow-500/30 dark:text-yellow-200",
+        error: "bg-red-50 border-red-200 text-red-900 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-200"
       };
       return D.push(N[l.variant]), l.outlined ? D.push("border-t-4") : D.push("border-t"), l.elevation && D.push("shadow-md"), D.push(Be[l.rounded]), D;
     }), b = i(() => [
       "flex items-start gap-3",
       l.dense ? "p-3" : "p-4"
-    ]), c = i(() => [
+    ]), f = i(() => [
       "font-semibold",
       l.dense ? "text-sm" : "text-base"
-    ]), g = i(() => [
+    ]), d = i(() => [
       l.dense ? "text-xs" : "text-sm",
       "mt-1"
     ]), u = i(() => [
@@ -2294,11 +2302,11 @@ const ge = (e, n) => {
       l.showProgress && (k = setInterval(() => {
         const re = Date.now() - D;
         h.value = Math.max(0, 100 - re / N * 100);
-      }, 10)), f = setTimeout(() => {
+      }, 10)), g = setTimeout(() => {
         z(), o("dismiss");
       }, l.timeout);
     }, O = () => {
-      f && (clearTimeout(f), f = null), k && (clearInterval(k), k = null), h.value = 100;
+      g && (clearTimeout(g), g = null), k && (clearInterval(k), k = null), h.value = 100;
     };
     return Me(() => {
       s.value && l.timeout && x();
@@ -2315,11 +2323,11 @@ const ge = (e, n) => {
       default: ne(() => [
         s.value ? (r(), a("div", {
           key: 0,
-          class: d(y.value),
+          class: c(y.value),
           role: "alert"
         }, [
           m("div", {
-            class: d(b.value)
+            class: c(b.value)
           }, [
             D.$slots.prepend || $.value ? (r(), a("div", on, [
               M(D.$slots, "prepend", {}, () => [
@@ -2353,7 +2361,7 @@ const ge = (e, n) => {
             m("div", fn, [
               e.title || D.$slots.title ? (r(), a("div", {
                 key: 0,
-                class: d(c.value)
+                class: c(f.value)
               }, [
                 M(D.$slots, "title", {}, () => [
                   he(I(e.title), 1)
@@ -2361,7 +2369,7 @@ const ge = (e, n) => {
               ], 2)) : p("", !0),
               e.message || D.$slots.default ? (r(), a("div", {
                 key: 1,
-                class: d(g.value)
+                class: c(d.value)
               }, [
                 M(D.$slots, "default", {}, () => [
                   he(I(e.message), 1)
@@ -2373,7 +2381,7 @@ const ge = (e, n) => {
               e.closeable ? (r(), a("button", {
                 key: 0,
                 onClick: z,
-                class: d(u.value),
+                class: c(u.value),
                 "aria-label": "Close banner"
               }, [...N[4] || (N[4] = [
                 m("svg", {
@@ -2394,7 +2402,7 @@ const ge = (e, n) => {
           ], 2),
           e.timeout && e.showProgress ? (r(), a("div", {
             key: 0,
-            class: d(C.value),
+            class: c(C.value),
             style: ce(w.value)
           }, null, 6)) : p("", !0)
         ], 2)) : p("", !0)
@@ -2402,7 +2410,7 @@ const ge = (e, n) => {
       _: 3
     }));
   }
-}, vn = /* @__PURE__ */ ge(mn, [["__scopeId", "data-v-a80c2ee5"]]), yn = ["aria-label"], pn = {
+}, vn = /* @__PURE__ */ ge(mn, [["__scopeId", "data-v-97be5f7f"]]), yn = ["aria-label"], pn = {
   key: 0,
   class: "flex items-center"
 }, hn = ["href"], bn = { key: 1 }, xn = ["href", "onClick"], wn = ["aria-current"], kn = { key: 1 }, Sn = {
@@ -2483,7 +2491,7 @@ const ge = (e, n) => {
         bold: "text-ui-text-color font-medium hover:underline"
       };
       return y[t.variant] || y.default;
-    }), f = i(() => {
+    }), g = i(() => {
       const y = {
         default: "text-ui-text-color font-medium",
         muted: "text-ui-text-secondary",
@@ -2494,17 +2502,17 @@ const ge = (e, n) => {
       y.disabled || (l("item-click", { item: y, index: b }), l("click", { item: y, index: b }));
     };
     return (y, b) => {
-      const c = Se("Icon");
+      const f = Se("Icon");
       return r(), a("nav", {
         "aria-label": e.ariaLabel,
-        class: d([
+        class: c([
           "flex items-center",
           e.containerClass
         ]),
         style: ce(e.containerStyle)
       }, [
         m("ol", {
-          class: d([
+          class: c([
             "flex items-center flex-wrap",
             o.value,
             s.value
@@ -2513,23 +2521,23 @@ const ge = (e, n) => {
           e.showHome ? (r(), a("li", pn, [
             m("a", {
               href: e.homeHref,
-              onClick: b[0] || (b[0] = ae((g) => $({ label: "Home", href: e.homeHref, icon: e.homeIcon }, 0), ["prevent"])),
-              class: d([
+              onClick: b[0] || (b[0] = ae((d) => $({ label: "Home", href: e.homeHref, icon: e.homeIcon }, 0), ["prevent"])),
+              class: c([
                 "inline-flex items-center transition-colors",
                 h.value,
                 "hover:text-primary"
               ])
             }, [
-              Y(c, {
+              Y(f, {
                 name: e.homeIcon,
                 size: 16,
                 color: "text-current"
               }, null, 8, ["name"])
             ], 10, hn),
             m("span", {
-              class: d(["mx-2", k.value])
+              class: c(["mx-2", k.value])
             }, [
-              e.separatorIcon ? (r(), _(c, {
+              e.separatorIcon ? (r(), _(f, {
                 key: 0,
                 name: e.separatorIcon,
                 class: "rtl:-scale-x-100",
@@ -2538,61 +2546,61 @@ const ge = (e, n) => {
               }, null, 8, ["name"])) : (r(), a("span", bn, I(e.separator), 1))
             ], 2)
           ])) : p("", !0),
-          (r(!0), a(ue, null, ve(e.items, (g, u) => (r(), a("li", {
+          (r(!0), a(ue, null, ve(e.items, (d, u) => (r(), a("li", {
             key: u,
             class: "flex items-center"
           }, [
             M(y.$slots, "item", {
-              item: g,
+              item: d,
               index: u,
               isLast: u === e.items.length - 1
             }, () => [
-              u !== e.items.length - 1 && !g.disabled ? (r(), a("a", {
+              u !== e.items.length - 1 && !d.disabled ? (r(), a("a", {
                 key: 0,
-                href: g.href || "#",
-                onClick: ae((C) => $(g, u), ["prevent"]),
-                class: d([
+                href: d.href || "#",
+                onClick: ae((C) => $(d, u), ["prevent"]),
+                class: c([
                   "inline-flex items-center gap-2 transition-colors",
                   h.value,
                   "hover:text-primary",
-                  g.class
+                  d.class
                 ])
               }, [
-                g.icon ? (r(), _(c, {
+                d.icon ? (r(), _(f, {
                   key: 0,
-                  name: g.icon,
+                  name: d.icon,
                   size: 14,
                   color: "text-current"
                 }, null, 8, ["name"])) : p("", !0),
-                m("span", null, I(g.label), 1)
+                m("span", null, I(d.label), 1)
               ], 10, xn)) : (r(), a("span", {
                 key: 1,
-                class: d([
+                class: c([
                   "inline-flex items-center gap-2",
-                  f.value,
-                  g.disabled && "opacity-50 cursor-not-allowed",
-                  g.class
+                  g.value,
+                  d.disabled && "opacity-50 cursor-not-allowed",
+                  d.class
                 ]),
                 "aria-current": u === e.items.length - 1 ? "page" : void 0
               }, [
-                g.icon ? (r(), _(c, {
+                d.icon ? (r(), _(f, {
                   key: 0,
-                  name: g.icon,
+                  name: d.icon,
                   size: 14,
                   color: "text-current"
                 }, null, 8, ["name"])) : p("", !0),
                 m("span", {
-                  class: d(e.truncate && "truncate max-w-[200px]")
-                }, I(g.label), 3)
+                  class: c(e.truncate && "truncate max-w-[200px]")
+                }, I(d.label), 3)
               ], 10, wn))
             ], !0),
             u !== e.items.length - 1 ? (r(), a("span", {
               key: 0,
-              class: d(["mx-2", k.value]),
+              class: c(["mx-2", k.value]),
               "aria-hidden": "true"
             }, [
               M(y.$slots, "separator", {}, () => [
-                e.separatorIcon ? (r(), _(c, {
+                e.separatorIcon ? (r(), _(f, {
                   key: 0,
                   name: e.separatorIcon,
                   class: "rtl:-scale-x-100",
@@ -2675,35 +2683,35 @@ const ge = (e, n) => {
       id: t.id,
       dir: l.value,
       lang: o.value
-    })), h = i(() => o.value == "dv" ? "dhivehi" : ""), f = i(() => tt(t.labels, o.value, ""));
+    })), h = i(() => o.value == "dv" ? "dhivehi" : ""), g = i(() => tt(t.labels, o.value, ""));
     return (k, $) => (r(), a("div", {
       dir: l.value !== "" ? l.value : "",
-      class: d([h.value, e.margin, e.border, H(Be)[e.rounded], e.shadow, e.cardClass, e.width, e.bg, "relative"])
+      class: c([h.value, e.margin, e.border, H(Be)[e.rounded], e.shadow, e.cardClass, e.width, e.bg, "relative"])
     }, [
       k.$slots.header || e.title || e.labels && (e.labels.en.title !== "" || e.labels.dv.title !== "") ? (r(), a("div", zn, [
         M(k.$slots, "header", {}, () => [
           m("div", {
-            class: d([e.headerClass, e.headerBg, e.headerPadding, H(al)[e.rounded], e.headerBd, e.headerText, "overflow-hidden"])
+            class: c([e.headerClass, e.headerBg, e.headerPadding, H(al)[e.rounded], e.headerBd, e.headerText, "overflow-hidden"])
           }, [
             m("h3", {
-              class: d([e.titleClass, e.headerTextSize])
-            }, I(f.value.title ? f.value.title : t.title), 3)
+              class: c([e.titleClass, e.headerTextSize])
+            }, I(g.value.title ? g.value.title : t.title), 3)
           ], 2)
         ])
       ])) : p("", !0),
       m("div", {
-        class: d([e.bodyClass, e.padding, e.textColor, e.textSize])
+        class: c([e.bodyClass, e.padding, e.textColor, e.textSize])
       }, [
         M(k.$slots, "default", { attrs: s.value }, () => [
-          he(I(f.value.body ? f.value.body : ""), 1)
+          he(I(g.value.body ? g.value.body : ""), 1)
         ])
       ], 2),
       k.$slots.footer ? (r(), a("div", {
         key: 1,
-        class: d([e.footerClass, e.footerBg, e.footerText, e.footerTextSize, e.footerBd, e.footerMargin, e.footerPadding, H(ol)[e.rounded]])
+        class: c([e.footerClass, e.footerBg, e.footerText, e.footerTextSize, e.footerBd, e.footerMargin, e.footerPadding, H(ol)[e.rounded]])
       }, [
         M(k.$slots, "footer", {}, () => [
-          he(I(f.value.footer ? f.value.footer : ""), 1)
+          he(I(g.value.footer ? g.value.footer : ""), 1)
         ])
       ], 2)) : p("", !0)
     ], 10, $n));
@@ -2734,7 +2742,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
       danger: "trash",
       warning: "exclamation-triangle",
       info: "information-circle"
-    })[s.value] ?? "trash"), f = i(() => ({
+    })[s.value] ?? "trash"), g = i(() => ({
       danger: "text-red-500",
       warning: "text-yellow-500",
       info: "text-blue-500"
@@ -2747,7 +2755,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
       return y[s.value] ?? y.danger;
     }), $ = i(() => ({ danger: "danger", warning: "warning", info: "primary" })[s.value] ?? "danger");
     return (y, b) => {
-      const c = Se("Icon"), g = Se("Button"), u = Se("Overlay");
+      const f = Se("Icon"), d = Se("Button"), u = Se("Overlay");
       return r(), _(u, {
         "model-value": o.value,
         persistent: !1,
@@ -2757,7 +2765,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
       }, {
         footer: ne(() => [
           m("div", Ln, [
-            Y(g, {
+            Y(d, {
               label: H(n)?.options.cancelLabel ?? "Cancel",
               variant: "outlined",
               color: "gray",
@@ -2765,7 +2773,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
               size: "sm",
               onClick: H(l)
             }, null, 8, ["label", "onClick"]),
-            Y(g, {
+            Y(d, {
               label: H(n)?.options.confirmLabel ?? "Confirm",
               color: $.value,
               "prepend-icon": "check",
@@ -2777,12 +2785,12 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
         default: ne(() => [
           m("div", Vn, [
             m("div", {
-              class: d(["flex items-center justify-center w-14 h-14 rounded-full flex-shrink-0", k.value])
+              class: c(["flex items-center justify-center w-14 h-14 rounded-full flex-shrink-0", k.value])
             }, [
-              Y(c, {
+              Y(f, {
                 name: h.value,
                 size: 28,
-                color: f.value
+                color: g.value
               }, null, 8, ["name", "color"])
             ], 2),
             H(n)?.options.title ? (r(), a("h3", Tn, I(H(n).options.title), 1)) : p("", !0),
@@ -2870,7 +2878,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
         };
         return b[n.spacing] || b.md;
       }
-    }), h = i(() => `${n.inset ? n.orientation === "vertical" ? "my-4" : "mx-4" : ""}`), f = i(() => {
+    }), h = i(() => `${n.inset ? n.orientation === "vertical" ? "my-4" : "mx-4" : ""}`), g = i(() => {
       if (n.orientation === "vertical") {
         const b = {
           thin: "w-px",
@@ -2893,23 +2901,23 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
         dotted: "border-color-3 border-dotted",
         thick: "bg-color-3 border-color-3",
         gradient: "bg-gradient-to-r from-transparent via-color-3 to-transparent"
-      }, c = b[n.variant] || b.default;
+      }, f = b[n.variant] || b.default;
       if (n.variant === "dashed" || n.variant === "dotted") {
-        const g = n.orientation === "vertical" ? "border-l" : "border-t";
-        return `${c} ${g}`;
+        const d = n.orientation === "vertical" ? "border-l" : "border-t";
+        return `${f} ${d}`;
       }
-      return c;
+      return f;
     }), $ = i(() => n.color ? n.variant === "dashed" || n.variant === "dotted" ? { borderColor: n.color } : { backgroundColor: n.color } : {}), y = i(() => {
-      const b = n.orientation === "vertical" ? "py-2" : "px-4", c = {
+      const b = n.orientation === "vertical" ? "py-2" : "px-4", f = {
         xs: "text-xs",
         sm: "text-sm",
         base: "text-base",
         lg: "text-lg"
       };
-      return `${b} ${c[n.textSize] || c.sm} text-ui-text-secondary font-medium`;
+      return `${b} ${f[n.textSize] || f.sm} text-ui-text-secondary font-medium`;
     });
-    return (b, c) => (r(), a("div", {
-      class: d([
+    return (b, f) => (r(), a("div", {
+      class: c([
         "flex items-center",
         o.value,
         s.value,
@@ -2921,17 +2929,17 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
     }, [
       l.value && e.orientation === "horizontal" && e.position === "left" ? (r(), a("div", {
         key: 0,
-        class: d(["flex-shrink-0", y.value])
+        class: c(["flex-shrink-0", y.value])
       }, [
         M(b.$slots, "default", {}, () => [
           he(I(e.text), 1)
         ], !0)
       ], 2)) : p("", !0),
       m("div", {
-        class: d([
+        class: c([
           "flex-grow",
           h.value,
-          f.value,
+          g.value,
           k.value,
           e.orientation === "vertical" && "h-full"
         ]),
@@ -2939,7 +2947,7 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
       }, null, 6),
       l.value && e.orientation === "horizontal" && e.position === "center" ? (r(), a("div", {
         key: 1,
-        class: d(["flex-shrink-0", y.value])
+        class: c(["flex-shrink-0", y.value])
       }, [
         M(b.$slots, "default", {}, () => [
           he(I(e.text), 1)
@@ -2947,17 +2955,17 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
       ], 2)) : p("", !0),
       l.value && e.orientation === "horizontal" ? (r(), a("div", {
         key: 2,
-        class: d([
+        class: c([
           "flex-grow",
           h.value,
-          f.value,
+          g.value,
           k.value
         ]),
         style: ce($.value)
       }, null, 6)) : p("", !0),
       l.value && e.orientation === "horizontal" && e.position === "right" ? (r(), a("div", {
         key: 3,
-        class: d(["flex-shrink-0", y.value])
+        class: c(["flex-shrink-0", y.value])
       }, [
         M(b.$slots, "default", {}, () => [
           he(I(e.text), 1)
@@ -2972,25 +2980,26 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
     name: {},
     type: { default: "solid" },
     size: { default: 24 },
-    color: { default: "currentColor" }
+    color: { default: "currentColor" },
+    strokeWidth: { default: void 0 }
   },
   setup(e) {
-    const n = e, t = Jt(), l = (c) => c.replace(/-([a-z])/g, (g, u) => u.toUpperCase()).replace(/(?:^|_|\s|-)(\w)/g, (g, u) => u.toUpperCase()).replace(/Icon$/, "") + "Icon", o = i(() => l(n.name)), s = i(() => {
-      const c = Number(n.size);
-      return Number.isFinite(c) && c > 0 ? c : null;
+    const n = e, t = Jt(), l = (f) => f.replace(/-([a-z])/g, (d, u) => u.toUpperCase()).replace(/(?:^|_|\s|-)(\w)/g, (d, u) => u.toUpperCase()).replace(/Icon$/, "") + "Icon", o = i(() => l(n.name)), s = i(() => {
+      const f = Number(n.size);
+      return Number.isFinite(f) && f > 0 ? f : null;
     }), h = i(() => {
       if (n.type === "outline") return ["o24"];
       if (n.type === "micro") return ["s16", "s20", "s24"];
       if (n.type === "mini") return ["s20", "s24"];
-      const c = s.value;
-      if (c !== null) {
-        if (c <= 16) return ["s16", "s20", "s24"];
-        if (c <= 20) return ["s20", "s24"];
+      const f = s.value;
+      if (f !== null) {
+        if (f <= 16) return ["s16", "s20", "s24"];
+        if (f <= 20) return ["s20", "s24"];
       }
       return ["s24"];
     });
-    async function f(c) {
-      switch (c) {
+    async function g(f) {
+      switch (f) {
         case "o24":
           return await import("./index-CdjTVJ3l.js");
         case "s20":
@@ -3004,9 +3013,9 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
     const k = i(
       () => ft({
         loader: async () => {
-          for (const c of h.value) {
-            const g = (await f(c))[o.value];
-            if (g) return g;
+          for (const f of h.value) {
+            const d = (await g(f))[o.value];
+            if (d) return d;
           }
           throw new Error(`Icon "${o.value}" not found in ${n.type} icons`);
         },
@@ -3020,38 +3029,42 @@ const Vn = { class: "px-3 pt-6 pb-2 flex flex-col items-center text-center gap-3
         timeout: 5e3
       })
     ), $ = i(() => {
+      if (n.strokeWidth !== void 0 && n.strokeWidth !== null && n.strokeWidth !== "") {
+        const d = Number(n.strokeWidth);
+        if (Number.isFinite(d) && d > 0) return d;
+      }
       if (n.type !== "outline") return null;
-      const c = s.value;
-      return c === null || c >= 20 ? null : +(1.25 * 24 / c).toFixed(3);
-    }), y = (c) => c ? /(?:^|\s)(?:text-|fill-|stroke-|bg-|ring-|border-)/.test(c) : !1, b = i(() => {
-      const c = /^\d+(\.\d+)?$/.test(String(n.size)) ? `${n.size}px` : String(n.size), u = ["hero-icon", y(n.color) ? n.color : "", t.class].filter(Boolean), C = typeof t.style == "object" && t.style ? t.style : {}, { class: w, style: z, ...x } = t;
+      const f = s.value;
+      return f === null || f >= 20 ? null : +(1.25 * 24 / f).toFixed(3);
+    }), y = (f) => f ? /(?:^|\s)(?:text-|fill-|stroke-|bg-|ring-|border-)/.test(f) : !1, b = i(() => {
+      const f = /^\d+(\.\d+)?$/.test(String(n.size)) ? `${n.size}px` : String(n.size), u = ["hero-icon", y(n.color) ? n.color : "", t.class].filter(Boolean), C = typeof t.style == "object" && t.style ? t.style : {}, { class: w, style: z, ...x } = t;
       return {
         ...x,
         class: u,
         style: {
           ...C,
-          width: c,
-          height: c,
-          minWidth: c,
-          maxWidth: c,
-          minHeight: c,
-          maxHeight: c,
+          width: f,
+          height: f,
+          minWidth: f,
+          maxWidth: f,
+          minHeight: f,
+          maxHeight: f,
           // Read by the .hero-icon > svg rule; overridable per instance.
           ...$.value !== null ? { "--hero-stroke": String($.value) } : {},
           ...y(n.color) ? {} : { color: n.color }
         }
       };
     });
-    return (c, g) => (r(), a("span", Qt(Zt(b.value)), [
-      (r(), _(We(k.value)))
+    return (f, d) => (r(), a("span", Qt(Zt(b.value)), [
+      (r(), _(qe(k.value)))
     ], 16));
   }
 });
 function rt(e, n = () => ({})) {
   const t = V(De.value ? "rtl" : "ltr"), l = V("");
   function o() {
-    const f = n();
-    let k = f.dir === "rtl" || f.lang === "dv" ? "rtl" : f.dir === "ltr" || f.lang === "en" ? "ltr" : "", $ = f.lang || (f.dir === "rtl" ? "dv" : f.dir === "ltr" ? "en" : "");
+    const g = n();
+    let k = g.dir === "rtl" || g.lang === "dv" ? "rtl" : g.dir === "ltr" || g.lang === "en" ? "ltr" : "", $ = g.lang || (g.dir === "rtl" ? "dv" : g.dir === "ltr" ? "en" : "");
     const y = Dt(e);
     y && typeof window < "u" && (k || (k = getComputedStyle(y).direction === "rtl" ? "rtl" : "ltr"), $ || ($ = y.closest("[lang]")?.getAttribute("lang") ?? "")), t.value = k || (De.value ? "rtl" : "ltr"), l.value = $;
   }
@@ -3095,10 +3108,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     const t = e, l = n, o = i({
       get: () => t.modelValue,
       set: (S) => l("update:modelValue", S)
-    }), s = V(t.modelValue), { sync: h, isRtl: f, teleportAttrs: k } = rt(Rt(), () => ({ dir: t.dir, lang: t.lang })), $ = V(), y = V(!1), b = `ui-drawer-title-${Math.random().toString(36).slice(2, 9)}`;
-    let c = null, g = "";
+    }), s = V(t.modelValue), { sync: h, isRtl: g, teleportAttrs: k } = rt(Rt(), () => ({ dir: t.dir, lang: t.lang })), $ = V(), y = V(!1), b = `ui-drawer-title-${Math.random().toString(36).slice(2, 9)}`;
+    let f = null, d = "";
     const u = i(
-      () => t.location === "start" ? f.value ? "right" : "left" : t.location === "end" ? f.value ? "left" : "right" : t.location
+      () => t.location === "start" ? g.value ? "right" : "left" : t.location === "end" ? g.value ? "left" : "right" : t.location
     ), C = i(() => u.value === "left" || u.value === "right"), w = i(() => typeof t.size == "number" ? `${t.size}px` : t.size), z = i(
       () => C.value ? { width: `min(${w.value}, 100vw)` } : { height: `min(${w.value}, 100dvh)` }
     ), x = i(() => ({
@@ -3128,29 +3141,29 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         return;
       }
       if (S.key === "Tab" && $.value) {
-        const q = Array.from($.value.querySelectorAll(Un)).filter((j) => j.offsetParent !== null);
-        if (!q.length) {
+        const W = Array.from($.value.querySelectorAll(Un)).filter((j) => j.offsetParent !== null);
+        if (!W.length) {
           S.preventDefault();
           return;
         }
-        const oe = q[0], E = q[q.length - 1];
+        const oe = W[0], E = W[W.length - 1];
         S.shiftKey && document.activeElement === oe ? (S.preventDefault(), E.focus()) : !S.shiftKey && document.activeElement === E && (S.preventDefault(), oe.focus());
       }
     }
     function ee(S) {
-      !t.lockScroll || typeof document > "u" || (S ? (g = document.body.style.overflow, document.body.style.overflow = "hidden") : document.body.style.overflow = g);
+      !t.lockScroll || typeof document > "u" || (S ? (d = document.body.style.overflow, document.body.style.overflow = "hidden") : document.body.style.overflow = d);
     }
     return pe(
       () => t.modelValue,
       async (S) => {
-        S ? (h(), s.value = !0, c = document.activeElement, ee(!0), l("open"), await Oe(), $.value?.focus()) : (ee(!1), l("close"), c?.focus?.());
+        S ? (h(), s.value = !0, f = document.activeElement, ee(!0), l("open"), await Oe(), $.value?.focus()) : (ee(!1), l("close"), f?.focus?.());
       },
       { immediate: !1 }
     ), t.modelValue && typeof document < "u" && ee(!0), Me(() => {
       t.modelValue && h();
     }), Pe(() => {
       t.modelValue && ee(!1);
-    }), (S, q) => (r(), _(Ye, {
+    }), (S, W) => (r(), _(Ye, {
       to: "body",
       disabled: !e.teleport
     }, [
@@ -3174,7 +3187,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         Y($e, {
           name: `ui-drawer-${u.value}`,
           appear: "",
-          onAfterLeave: q[0] || (q[0] = (oe) => s.value = !1)
+          onAfterLeave: W[0] || (W[0] = (oe) => s.value = !1)
         }, {
           default: ne(() => [
             o.value ? (r(), a("aside", {
@@ -3185,13 +3198,13 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               "aria-modal": e.scrim ? "true" : void 0,
               "aria-labelledby": e.title ? b : void 0,
               tabindex: "-1",
-              class: d(["pointer-events-auto absolute flex flex-col ui-bg-color ui-text-color shadow-2xl outline-none", [x.value, O.value, y.value && "animate-shake", e.panelClass]]),
+              class: c(["pointer-events-auto absolute flex flex-col ui-bg-color ui-text-color shadow-2xl outline-none", [x.value, O.value, y.value && "animate-shake", e.panelClass]]),
               style: ce(z.value),
               onKeydown: re
             }, [
               e.title || S.$slots.header || e.closebutton ? (r(), a("header", {
                 key: 0,
-                class: d(["flex shrink-0 items-center gap-3 border-b border-color-3 px-5 py-4", e.headerClass])
+                class: c(["flex shrink-0 items-center gap-3 border-b border-color-3 px-5 py-4", e.headerClass])
               }, [
                 m("div", Nn, [
                   M(S.$slots, "header", {}, () => [
@@ -3217,13 +3230,13 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 ])) : p("", !0)
               ], 2)) : p("", !0),
               m("div", {
-                class: d(["min-h-0 flex-1 overflow-y-auto px-5 py-4", e.contentClass])
+                class: c(["min-h-0 flex-1 overflow-y-auto px-5 py-4", e.contentClass])
               }, [
                 M(S.$slots, "default", { close: D }, void 0, !0)
               ], 2),
               S.$slots.footer ? (r(), a("footer", {
                 key: 1,
-                class: d(["flex shrink-0 items-center justify-end gap-2 border-t border-color-3 px-5 py-3", e.footerClass])
+                class: c(["flex shrink-0 items-center justify-end gap-2 border-t border-color-3 px-5 py-3", e.footerClass])
               }, [
                 M(S.$slots, "footer", { close: D }, void 0, !0)
               ], 2)) : p("", !0)
@@ -3234,7 +3247,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       ], 16, On)) : p("", !0)
     ], 8, ["disabled"]));
   }
-}), Fn = /* @__PURE__ */ ge(Hn, [["__scopeId", "data-v-49204874"]]), qn = ["onClick"], Wn = {
+}), Fn = /* @__PURE__ */ ge(Hn, [["__scopeId", "data-v-49204874"]]), Wn = ["onClick"], qn = {
   __name: "Dropdown",
   props: {
     modelValue: { type: Boolean, default: !1 },
@@ -3263,20 +3276,20 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   },
   emits: ["update:modelValue", "select", "opened", "closed"],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = t, s = V(l.modelValue), h = V(null), f = V(null), k = V({}), { sync: $, isRtl: y, teleportAttrs: b } = rt(h);
+    const l = e, o = t, s = V(l.modelValue), h = V(null), g = V(null), k = V({}), { sync: $, isRtl: y, teleportAttrs: b } = rt(h);
     pe(s, (S) => {
       S && $();
     }, { flush: "sync" });
-    const c = i(() => {
+    const f = i(() => {
       const S = Ze[l.color] || Ze.gray;
       return S[l.variant] || S.contained;
-    }), g = i(() => [
+    }), d = i(() => [
       "inline-flex items-center justify-center font-medium transition-all cursor-pointer select-none",
       l.icon ? "" : xt[l.size],
       Be[l.rounded],
       "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
       "disabled:pointer-events-none disabled:opacity-50",
-      c.value,
+      f.value,
       l.disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
     ]), u = i(() => [
       "fixed z-50 ui-bg-color",
@@ -3304,16 +3317,16 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     }, O = (S) => {
       o("select", S), l.closeOnContentClick && x();
     }, D = () => {
-      if (!h.value || !f.value) return;
-      const S = h.value.getBoundingClientRect(), q = f.value.getBoundingClientRect(), oe = {
+      if (!h.value || !g.value) return;
+      const S = h.value.getBoundingClientRect(), W = g.value.getBoundingClientRect(), oe = {
         width: window.innerWidth,
         height: window.innerHeight
       };
       let E = S.bottom + l.offsetY, j = S.left + l.offsetX;
-      const Q = E + q.height > oe.height, A = j + q.width > oe.width;
-      Q && (E = S.top - q.height - l.offsetY);
+      const Q = E + W.height > oe.height, A = j + W.width > oe.width;
+      Q && (E = S.top - W.height - l.offsetY);
       const U = y.value ? { left: "right", right: "left" }[l.align] ?? l.align : l.align;
-      U === "right" ? j = S.right - q.width + l.offsetX : U === "center" && (j = S.left + S.width / 2 - q.width / 2 + l.offsetX), A && (j = oe.width - q.width - 8), j < 8 && (j = 8);
+      U === "right" ? j = S.right - W.width + l.offsetX : U === "center" && (j = S.left + S.width / 2 - W.width / 2 + l.offsetX), A && (j = oe.width - W.width - 8), j < 8 && (j = 8);
       const Z = l.width === "auto" ? `${Math.max(S.width, parseInt(l.minWidth))}px` : typeof l.width == "number" ? `${l.width}px` : l.width;
       k.value = {
         position: "fixed",
@@ -3325,7 +3338,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         zIndex: 50 + l.elevation
       };
     }, N = (S) => {
-      h.value && !h.value.contains(S.target) && f.value && !f.value.contains(S.target) && x();
+      h.value && !h.value.contains(S.target) && g.value && !g.value.contains(S.target) && x();
     }, re = () => {
       l.openOnHover && z();
     }, ee = () => {
@@ -3335,7 +3348,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       document.addEventListener("click", N), window.addEventListener("scroll", D, !0), window.addEventListener("resize", D), l.openOnHover && h.value && (h.value.addEventListener("mouseenter", re), h.value.addEventListener("mouseleave", ee));
     }), Pe(() => {
       document.removeEventListener("click", N), window.removeEventListener("scroll", D, !0), window.removeEventListener("resize", D), l.openOnHover && h.value && (h.value.removeEventListener("mouseenter", re), h.value.removeEventListener("mouseleave", ee));
-    }), n({ open: z, close: x, toggle: w }), (S, q) => (r(), a(ue, null, [
+    }), n({ open: z, close: x, toggle: w }), (S, W) => (r(), a(ue, null, [
       m("div", {
         ref_key: "triggerRef",
         ref: h,
@@ -3344,17 +3357,17 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }, [
         M(S.$slots, "trigger", {}, () => [
           m("button", {
-            class: d(g.value)
+            class: c(d.value)
           }, [
             M(S.$slots, "label", {}, () => [
               he(I(e.label), 1)
             ], !0),
             (r(), a("svg", {
-              class: d(["ms-2 h-4 w-4 transition-transform", { "rotate-180": s.value }]),
+              class: c(["ms-2 h-4 w-4 transition-transform", { "rotate-180": s.value }]),
               fill: "none",
               stroke: "currentColor",
               viewBox: "0 0 24 24"
-            }, [...q[0] || (q[0] = [
+            }, [...W[0] || (W[0] = [
               m("path", {
                 "stroke-linecap": "round",
                 "stroke-linejoin": "round",
@@ -3378,7 +3391,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             s.value ? (r(), a("div", we({
               key: 0,
               ref_key: "menuRef",
-              ref: f
+              ref: g
             }, H(b), {
               style: k.value,
               class: u.value
@@ -3387,8 +3400,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 (r(!0), a(ue, null, ve(e.items, (oe, E) => (r(), a("div", {
                   key: E,
                   onClick: (j) => O(oe),
-                  class: d(C.value)
-                }, I(oe.label || oe), 11, qn))), 128))
+                  class: c(C.value)
+                }, I(oe.label || oe), 11, Wn))), 128))
               ], !0)
             ], 16)) : p("", !0)
           ]),
@@ -3397,7 +3410,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       ]))
     ], 64));
   }
-}, Kn = /* @__PURE__ */ ge(Wn, [["__scopeId", "data-v-0d17d1c3"]]), Gn = ["tabindex"], Yn = {
+}, Kn = /* @__PURE__ */ ge(qn, [["__scopeId", "data-v-0d17d1c3"]]), Gn = ["tabindex"], Yn = {
   key: 0,
   class: "mr-2"
 }, Xn = { class: "flex-1" }, Jn = {
@@ -3458,7 +3471,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       l[o.size] ?? l.md,
       o.disabled ? "pointer-events-none opacity-50" : "hover:bg-color-1 ui-text-color focus:bg-color-2",
       o.active ? "bg-color-2 ui-text-color" : ""
-    ]), f = () => {
+    ]), g = () => {
       o.disabled || s("select");
     }, k = i(() => {
       let y = "";
@@ -3467,16 +3480,16 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     i(() => k.value == "dv" ? "dhivehi" : "");
     const $ = i(() => tt(o.label, k.value, o.label));
     return (y, b) => {
-      const c = Se("Icon");
+      const f = Se("Icon");
       return r(), a("div", {
-        onClick: f,
-        class: d(h.value),
+        onClick: g,
+        class: c(h.value),
         role: "menuitem",
         tabindex: e.disabled ? -1 : 0
       }, [
         y.$slots.prepend || e.prependIcon ? (r(), a("span", Yn, [
           M(y.$slots, "prepend", {}, () => [
-            e.prependIcon ? (r(), _(c, {
+            e.prependIcon ? (r(), _(f, {
               key: 0,
               name: e.prependIcon,
               type: "outline",
@@ -3492,7 +3505,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         ]),
         y.$slots.append || e.appendIcon ? (r(), a("span", Jn, [
           M(y.$slots, "append", {}, () => [
-            e.appendIcon ? (r(), _(c, {
+            e.appendIcon ? (r(), _(f, {
               key: 0,
               name: e.appendIcon,
               type: "outline",
@@ -3555,8 +3568,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         if (t.exclusive)
           s.value = s.value === b ? -1 : b;
         else {
-          const c = Array.isArray(s.value) ? [...s.value] : [], g = c.indexOf(b);
-          g > -1 ? c.splice(g, 1) : c.push(b), s.value = c;
+          const f = Array.isArray(s.value) ? [...s.value] : [], d = f.indexOf(b);
+          d > -1 ? f.splice(d, 1) : f.push(b), s.value = f;
         }
         l("change", {
           index: b,
@@ -3565,22 +3578,22 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         });
       }
     }
-    function f(b, c, g) {
+    function g(b, f, d) {
       l("action-click", {
         action: b.id || b.label,
-        item: c,
-        index: g
-      }), b.callback && b.callback(c, g);
+        item: f,
+        index: d
+      }), b.callback && b.callback(f, d);
     }
     function k(b) {
-      const c = {
+      const f = {
         primary: "bg-primary text-white hover:bg-primary/90",
         secondary: "bg-color-3 text-ui-text-color hover:bg-color-4",
         outline: "border border-color text-ui-text-color hover:bg-color-1",
         ghost: "text-primary hover:bg-color-1",
         danger: "bg-error text-white hover:bg-error/90"
       };
-      return c[b || "secondary"] || c.secondary;
+      return f[b || "secondary"] || f.secondary;
     }
     function $(b) {
       b.style.height = "0", b.offsetHeight, b.style.height = b.scrollHeight + "px";
@@ -3588,10 +3601,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     function y(b) {
       b.style.height = "0";
     }
-    return (b, c) => {
-      const g = Se("Icon");
+    return (b, f) => {
+      const d = Se("Icon");
       return r(), a("div", {
-        class: d([
+        class: c([
           "border overflow-hidden transition-all duration-300",
           e.border,
           e.rounded ? H(Be)[e.rounded] : "",
@@ -3601,7 +3614,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }, [
         (r(!0), a(ue, null, ve(e.items, (u, C) => (r(), a("div", {
           key: u.id ?? C,
-          class: d([
+          class: c([
             "border-b ui-border-color last:border-b-0 transition-all",
             s.value === C && "bg-color-1"
           ])
@@ -3614,7 +3627,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             ],
             "aria-expanded": s.value === C,
             "aria-controls": `panel-${C}`,
-            class: d(["w-full flex items-center justify-between px-6 py-4 text-start transition-all hover:bg-color-1", [
+            class: c(["w-full flex items-center justify-between px-6 py-4 text-start transition-all hover:bg-color-1", [
               s.value === C ? "bg-color-1" : "bg-color-2",
               e.clickable && "cursor-pointer"
             ]])
@@ -3640,16 +3653,16 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               }, null, 8, ["chips"])) : p("", !0),
               u.rightIcon ? (r(), a("div", ar, [
                 m("i", {
-                  class: d(["text-lg", u.rightIcon])
+                  class: c(["text-lg", u.rightIcon])
                 }, null, 2)
               ])) : p("", !0)
             ])) : p("", !0),
-            Y(g, {
+            Y(d, {
               name: "chevron-down",
               type: "outline",
               size: "16",
               color: "text-input-border",
-              class: d(["transition-transform duration-200", s.value === C ? "rotate-180" : ""])
+              class: c(["transition-transform duration-200", s.value === C ? "rotate-180" : ""])
             }, null, 8, ["class"])
           ], 42, Zn),
           Y($e, {
@@ -3677,8 +3690,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                     }, () => [
                       (r(!0), a(ue, null, ve(u.actions, (w) => (r(), a("button", {
                         key: w.label,
-                        onClick: (z) => f(w, u, C),
-                        class: d([
+                        onClick: (z) => g(w, u, C),
+                        class: c([
                           "px-4 py-2 text-sm font-medium rounded-md transition-all",
                           k(w.variant)
                         ])
@@ -3787,7 +3800,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   },
   emits: ["newsletter-submit", "theme-toggle", "link-click"],
   setup(e, { emit: n }) {
-    const t = e, l = n, o = V(""), s = V(""), h = V(!1), f = i(() => document.documentElement.classList.contains("dark")), k = i(() => t.sections && t.sections.length > 0);
+    const t = e, l = n, o = V(""), s = V(""), h = V(!1), g = i(() => document.documentElement.classList.contains("dark")), k = i(() => t.sections && t.sections.length > 0);
     function $() {
       o.value && (l("newsletter-submit", {
         email: o.value
@@ -3796,12 +3809,12 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }, 3e3));
     }
     function y() {
-      document.documentElement.classList.toggle("dark"), l("theme-toggle", f.value);
+      document.documentElement.classList.toggle("dark"), l("theme-toggle", g.value);
     }
-    return (b, c) => {
-      const g = Se("Icon");
+    return (b, f) => {
+      const d = Se("Icon");
       return r(), a("footer", {
-        class: d([
+        class: c([
           "border-t border-color transition-colors duration-300",
           "bg-color-2 text-ui-text-color",
           e.containerClass
@@ -3836,7 +3849,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                   rel: "noopener noreferrer",
                   class: "inline-flex items-center justify-center w-8 h-8 rounded-full bg-color-3 text-ui-text-color hover:bg-primary hover:text-white transition-all duration-200"
                 }, [
-                  Y(g, {
+                  Y(d, {
                     name: C.icon,
                     size: 16,
                     color: "text-current"
@@ -3854,7 +3867,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 class: "flex gap-2"
               }, [
                 Ee(m("input", {
-                  "onUpdate:modelValue": c[0] || (c[0] = (u) => o.value = u),
+                  "onUpdate:modelValue": f[0] || (f[0] = (u) => o.value = u),
                   type: "email",
                   placeholder: "Enter your email",
                   class: "flex-1 px-3 py-2 text-sm border border-color rounded-md bg-color-1 text-ui-text-color placeholder-ui-text-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all",
@@ -3862,18 +3875,18 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 }, null, 512), [
                   [ht, o.value]
                 ]),
-                c[1] || (c[1] = m("button", {
+                f[1] || (f[1] = m("button", {
                   type: "submit",
                   class: "px-4 py-2 text-sm font-medium bg-primary text-white rounded-md hover:bg-primary/90 transition-all duration-200"
                 }, " Subscribe ", -1))
               ], 32),
               s.value ? (r(), a("p", {
                 key: 0,
-                class: d(["text-xs mt-2", h.value ? "text-error" : "text-success"])
+                class: c(["text-xs mt-2", h.value ? "text-error" : "text-success"])
               }, I(s.value), 3)) : p("", !0)
             ])
           ])) : p("", !0),
-          c[2] || (c[2] = m("div", { class: "border-t border-color" }, null, -1))
+          f[2] || (f[2] = m("div", { class: "border-t border-color" }, null, -1))
         ]),
         m("div", Sr, [
           m("div", Cr, [
@@ -3890,10 +3903,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 m("button", {
                   onClick: y,
                   class: "p-2 rounded-md hover:bg-color-2 transition-colors",
-                  title: f.value ? "Light mode" : "Dark mode"
+                  title: g.value ? "Light mode" : "Dark mode"
                 }, [
-                  Y(g, {
-                    name: f.value ? "sun" : "moon",
+                  Y(d, {
+                    name: g.value ? "sun" : "moon",
                     size: 18,
                     color: "text-current"
                   }, null, 8, ["name"])
@@ -3916,27 +3929,27 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   },
   emits: ["update:modelValue", "submit"],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = t, s = st(/* @__PURE__ */ new Map()), h = st({}), f = st({}), k = (z, x) => {
-      s.set(z, x), f[z] = !1;
+    const l = e, o = t, s = st(/* @__PURE__ */ new Map()), h = st({}), g = st({}), k = (z, x) => {
+      s.set(z, x), g[z] = !1;
     }, $ = (z) => {
-      s.delete(z), delete h[z], delete f[z], C();
+      s.delete(z), delete h[z], delete g[z], C();
     }, y = async () => {
       let z = !0;
       Object.keys(h).forEach((x) => delete h[x]);
       for (const [x, O] of s.entries())
-        O?.validate && (f[x] = !0, await O.validate() || (z = !1));
+        O?.validate && (g[x] = !0, await O.validate() || (z = !1));
       return C(), { valid: z, errors: { ...h } };
     }, b = () => {
       for (const [z, x] of s.entries())
         x?.reset && x.reset();
-      c();
-    }, c = () => {
+      f();
+    }, f = () => {
       for (const [z, x] of s.entries())
         x?.resetValidation && x.resetValidation();
-      Object.keys(h).forEach((z) => delete h[z]), Object.keys(f).forEach((z) => f[z] = !1), C();
-    }, g = (z, x, O) => {
-      f[z] = !0, x ? delete h[z] : h[z] = O, C();
-    }, u = i(() => Array.from(s.keys()).every((x) => f[x] === !0) && Object.keys(h).length === 0), C = () => {
+      Object.keys(h).forEach((z) => delete h[z]), Object.keys(g).forEach((z) => g[z] = !1), C();
+    }, d = (z, x, O) => {
+      g[z] = !0, x ? delete h[z] : h[z] = O, C();
+    }, u = i(() => Array.from(s.keys()).every((x) => g[x] === !0) && Object.keys(h).length === 0), C = () => {
       Oe(() => {
         l.modelValue !== null && o("update:modelValue", u.value);
       });
@@ -3947,12 +3960,12 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     return et("formContext", {
       register: k,
       unregister: $,
-      validate: g,
+      validate: d,
       validateOn: i(() => l.validateOn)
     }), n({
       validate: y,
       reset: b,
-      resetValidation: c,
+      resetValidation: f,
       isValid: u
     }), (z, x) => (r(), a("form", {
       onSubmit: ae(w, ["prevent"])
@@ -3961,7 +3974,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         isValid: u.value,
         validate: y,
         reset: b,
-        resetValidation: c
+        resetValidation: f
       })
     ], 32));
   }
@@ -3976,7 +3989,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   },
   setup(e) {
     return (n, t) => (r(), a("div", {
-      class: d(`border border-color-3 rounded-lg ${e.color} w-full relative p-4`)
+      class: c(`border border-color-3 rounded-lg ${e.color} w-full relative p-4`)
     }, [
       e.title ? (r(), a("div", Pr, [
         m("span", Dr, I(e.title), 1)
@@ -4033,7 +4046,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   setup(e) {
     const n = e, t = i(() => ({
       height: `calc(100vh - ${n.appBarOffset}px)`
-    })), l = typeof n.leftWidth == "number" ? n.leftWidth : parseInt(n.leftWidth) || 320, o = V(l), s = V(!1), h = V(null), f = i(() => ({
+    })), l = typeof n.leftWidth == "number" ? n.leftWidth : parseInt(n.leftWidth) || 320, o = V(l), s = V(!1), h = V(null), g = i(() => ({
       width: `${o.value}px`,
       minWidth: `${o.value}px`
     }));
@@ -4042,23 +4055,23 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     }
     function $(b) {
       if (!h.value) return;
-      const c = h.value.getBoundingClientRect(), g = b.clientX - c.left;
-      o.value = Math.max(n.minWidth, Math.min(g, Math.min(n.maxWidth, c.width - 300)));
+      const f = h.value.getBoundingClientRect(), d = b.clientX - f.left;
+      o.value = Math.max(n.minWidth, Math.min(d, Math.min(n.maxWidth, f.width - 300)));
     }
     function y() {
       s.value = !1;
     }
     return Pe(() => {
       s.value = !1;
-    }), (b, c) => (r(), a("div", {
+    }), (b, f) => (r(), a("div", {
       ref_key: "containerRef",
       ref: h,
-      class: d(["flex overflow-hidden", e.bleed ? "-mx-6 -my-5" : "", s.value ? "select-none" : ""]),
+      class: c(["flex overflow-hidden", e.bleed ? "-mx-6 -my-5" : "", s.value ? "select-none" : ""]),
       style: ce(t.value)
     }, [
       m("div", {
-        class: d(["flex-shrink-0 flex flex-col overflow-hidden", e.leftClass]),
-        style: ce(f.value)
+        class: c(["flex-shrink-0 flex flex-col overflow-hidden", e.leftClass]),
+        style: ce(g.value)
       }, [
         M(b.$slots, "left")
       ], 6),
@@ -4067,19 +4080,19 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         onMousedown: k
       }, [
         m("div", {
-          class: d(["absolute inset-y-0 left-[2px] w-px bg-[var(--border-color)] transition-colors", s.value ? "!bg-primary !w-[2px] !left-[1.5px]" : "group-hover:!bg-primary"])
+          class: c(["absolute inset-y-0 left-[2px] w-px bg-[var(--border-color)] transition-colors", s.value ? "!bg-primary !w-[2px] !left-[1.5px]" : "group-hover:!bg-primary"])
         }, null, 2),
         m("div", {
-          class: d(["absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-[3px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none", s.value ? "!opacity-100" : ""])
+          class: c(["absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-[3px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none", s.value ? "!opacity-100" : ""])
         }, [
-          (r(), a(ue, null, ve(4, (g) => m("span", {
-            key: g,
+          (r(), a(ue, null, ve(4, (d) => m("span", {
+            key: d,
             class: "w-[3px] h-[3px] rounded-full bg-primary block"
           })), 64))
         ], 2)
       ], 32),
       m("div", {
-        class: d(["flex-1 min-w-0 flex flex-col overflow-hidden", e.rightClass])
+        class: c(["flex-1 min-w-0 flex flex-col overflow-hidden", e.rightClass])
       }, [
         M(b.$slots, "right")
       ], 2),
@@ -4099,7 +4112,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
 }, Fr = {
   key: 1,
   class: "px-3 py-2"
-}, qr = { class: "relative" }, Wr = { class: "flex-1 overflow-y-auto py-2" }, Kr = {
+}, Wr = { class: "relative" }, qr = { class: "flex-1 overflow-y-auto py-2" }, Kr = {
   key: 0,
   class: "text-xs font-medium text-color-4 uppercase tracking-wider"
 }, Gr = {
@@ -4159,23 +4172,23 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     "item-click"
   ],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = t, s = V(null), h = V(""), f = V([]), k = V(!1), $ = i({
+    const l = e, o = t, s = V(null), h = V(""), g = V([]), k = V(!1), $ = i({
       get: () => l.railExpanded,
       set: (A) => o("update:railExpanded", A)
     }), y = i({
       get: () => l.modelValue,
       set: (A) => o("update:modelValue", A)
-    }), b = i(() => l.permanent || l.rail ? !0 : y.value), c = i(() => !l.rail || l.expandOnHover && k.value ? !1 : !$.value);
-    pe(c, (A) => {
+    }), b = i(() => l.permanent || l.rail ? !0 : y.value), f = i(() => !l.rail || l.expandOnHover && k.value ? !1 : !$.value);
+    pe(f, (A) => {
       o("update:collapsed", A);
     });
-    const g = i(() => c.value ? typeof l.railWidth == "number" ? `${l.railWidth}px` : l.railWidth : typeof l.width == "number" ? `${l.width}px` : l.width);
-    pe(g, (A) => {
+    const d = i(() => f.value ? typeof l.railWidth == "number" ? `${l.railWidth}px` : l.railWidth : typeof l.width == "number" ? `${l.width}px` : l.width);
+    pe(d, (A) => {
       o("update:width", A);
-    }, { immediate: !0 }), et("navWidth", g);
+    }, { immediate: !0 }), et("navWidth", d);
     const u = i(() => {
       const A = {
-        width: g.value
+        width: d.value
       };
       if (l.appBarOffset) {
         const U = typeof l.appBarOffset == "number" ? `${l.appBarOffset}px` : l.appBarOffset;
@@ -4193,17 +4206,17 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       if (h.value) {
         const U = h.value.toLowerCase();
         A = l.items.filter((Z) => {
-          const W = Z.label?.toLowerCase().includes(U), T = Z.children?.some(
+          const q = Z.label?.toLowerCase().includes(U), T = Z.children?.some(
             (v) => v.label?.toLowerCase().includes(U)
           );
-          return W || T;
+          return q || T;
         });
       }
       if (l.groupBy) {
         const U = {};
         return A.forEach((Z) => {
-          const W = Z[l.groupBy] || "Other";
-          U[W] || (U[W] = { title: W, items: [] }), U[W].items.push(Z);
+          const q = Z[l.groupBy] || "Other";
+          U[q] || (U[q] = { title: q, items: [] }), U[q].items.push(Z);
         }), Object.values(U);
       }
       return [{ title: null, items: A }];
@@ -4219,7 +4232,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     let re = null, ee = null;
     const S = () => {
       re && (clearTimeout(re), re = null), ee && (clearTimeout(ee), ee = null);
-    }, q = () => {
+    }, W = () => {
       if (l.expandOnHover && l.rail) {
         S();
         const A = Number(l.hoverDelay) || 0;
@@ -4237,8 +4250,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }
     }, E = (A) => {
       if (o("item-click", A), A.children) {
-        const U = f.value.indexOf(A.id);
-        U > -1 ? f.value.splice(U, 1) : f.value.push(A.id);
+        const U = g.value.indexOf(A.id);
+        U > -1 ? g.value.splice(U, 1) : g.value.push(A.id);
         return;
       }
       (l.closeOnClick || l.temporary) && O();
@@ -4248,13 +4261,13 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     function Q() {
       if (l.items)
         for (const A of l.items)
-          A.children && A.children.some((U) => U.active) && (f.value.includes(A.id) || f.value.push(A.id));
+          A.children && A.children.some((U) => U.active) && (g.value.includes(A.id) || g.value.push(A.id));
     }
     return pe(() => l.items, Q, { deep: !0 }), Me(() => {
       Q(), document.addEventListener("keydown", j);
     }), Pe(() => {
       S(), document.removeEventListener("keydown", j);
-    }), n({ open: x, close: O, toggle: D, isCollapsed: c }), (A, U) => {
+    }), n({ open: x, close: O, toggle: D, isCollapsed: f }), (A, U) => {
       const Z = Se("Icon");
       return r(), a("div", Ur, [
         Y($e, { name: "fade" }, {
@@ -4272,18 +4285,18 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             Ee(m("nav", {
               ref_key: "navRef",
               ref: s,
-              class: d(C.value),
+              class: c(C.value),
               style: ce({ ...u.value, transition: "width 300ms ease-in-out" }),
-              onMouseenter: q,
+              onMouseenter: W,
               onMouseleave: oe
             }, [
               A.$slots.prepend || e.avatarName ? (r(), a("div", {
                 key: 0,
-                class: d(["flex items-center gap-2 border-b border-color-3 w-full min-w-0", c.value ? "justify-center px-2 py-4" : "px-4 py-4 overflow-hidden"])
+                class: c(["flex items-center gap-2 border-b border-color-3 w-full min-w-0", f.value ? "justify-center px-2 py-4" : "px-4 py-4 overflow-hidden"])
               }, [
                 M(A.$slots, "prepend", {}, () => [
                   m("div", {
-                    class: d(["flex items-center gap-2 cursor-pointer px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700", c.value ? "" : "flex-1 min-w-0 overflow-hidden"])
+                    class: c(["flex items-center gap-2 cursor-pointer px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700", f.value ? "" : "flex-1 min-w-0 overflow-hidden"])
                   }, [
                     e.avatarName ? (r(), _(Nt, {
                       key: 0,
@@ -4292,17 +4305,17 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                       variant: "primary",
                       class: "flex-shrink-0"
                     }, null, 8, ["name"])) : p("", !0),
-                    e.avatarName && !c.value ? (r(), a("span", Hr, I(e.avatarName), 1)) : p("", !0)
+                    e.avatarName && !f.value ? (r(), a("span", Hr, I(e.avatarName), 1)) : p("", !0)
                   ], 2)
                 ], !0),
-                e.rail && !e.temporary && !c.value ? (r(), a("button", {
+                e.rail && !e.temporary && !f.value ? (r(), a("button", {
                   key: 0,
                   onClick: N,
                   class: "flex-shrink-0 p-1.5 rounded-md hover:bg-color-2 transition-colors",
                   "aria-label": "Toggle navigation width"
                 }, [
                   (r(), a("svg", {
-                    class: d(["fill-gray-600 dark:fill-gray-200 w-3", e.location === "right" ? "rotate-180" : ""]),
+                    class: c(["fill-gray-600 dark:fill-gray-200 w-3", e.location === "right" ? "rotate-180" : ""]),
                     xmlns: "http://www.w3.org/2000/svg",
                     "shape-rendering": "geometricPrecision",
                     "text-rendering": "geometricPrecision",
@@ -4329,43 +4342,43 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                   })
                 ])) : p("", !0)
               ], 2)) : p("", !0),
-              e.filterable && !c.value ? (r(), a("div", Fr, [
-                m("div", qr, [
+              e.filterable && !f.value ? (r(), a("div", Fr, [
+                m("div", Wr, [
                   Y(H(wt), {
                     modelValue: h.value,
-                    "onUpdate:modelValue": U[0] || (U[0] = (W) => h.value = W),
+                    "onUpdate:modelValue": U[0] || (U[0] = (q) => h.value = q),
                     type: "text",
                     placeholder: e.searchPlaceholder,
                     prepend: "magnifying-glass"
                   }, null, 8, ["modelValue", "placeholder"])
                 ])
               ])) : p("", !0),
-              m("div", Wr, [
-                e.items && e.items.length ? (r(!0), a(ue, { key: 0 }, ve(z.value, (W, T) => (r(), a(ue, { key: T }, [
-                  W.title ? (r(), a("div", {
+              m("div", qr, [
+                e.items && e.items.length ? (r(!0), a(ue, { key: 0 }, ve(z.value, (q, T) => (r(), a(ue, { key: T }, [
+                  q.title ? (r(), a("div", {
                     key: 0,
-                    class: d([
+                    class: c([
                       "flex items-center gap-2 px-3 py-2",
-                      c.value ? "justify-center" : ""
+                      f.value ? "justify-center" : ""
                     ])
                   }, [
-                    c.value ? (r(), a("div", Gr)) : (r(), a("span", Kr, I(W.title), 1))
+                    f.value ? (r(), a("div", Gr)) : (r(), a("span", Kr, I(q.title), 1))
                   ], 2)) : p("", !0),
                   m("ul", Yr, [
-                    (r(!0), a(ue, null, ve(W.items, (v) => (r(), a("li", {
+                    (r(!0), a(ue, null, ve(q.items, (v) => (r(), a("li", {
                       key: v.id || v.label
                     }, [
-                      (r(), _(We(v.href ? "a" : "div"), {
+                      (r(), _(qe(v.href ? "a" : "div"), {
                         href: v.href,
                         onClick: ae((B) => E(v), ["prevent"]),
-                        class: d([
+                        class: c([
                           "group flex items-center gap-3 w-full text-sm font-medium transition-colors",
-                          c.value ? "justify-center px-2 py-2.5" : "px-3 py-2",
+                          f.value ? "justify-center px-2 py-2.5" : "px-3 py-2",
                           v.active ? "bg-color-4 ui-text-secondary" : "ui-text-secondary hover:bg-color-1",
                           H(Be)[e.rounded],
                           v.disabled ? "opacity-50 pointer-events-none" : "cursor-pointer"
                         ]),
-                        title: c.value ? v.label : void 0
+                        title: f.value ? v.label : void 0
                       }, {
                         default: ne(() => [
                           v.icon ? (r(), a("span", Xr, [
@@ -4375,34 +4388,34 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                             }, null, 8, ["name"])
                           ])) : p("", !0),
                           Ee(m("span", { class: "truncate" }, I(v.label), 513), [
-                            [qe, !c.value]
+                            [We, !f.value]
                           ]),
                           Ee(m("span", { class: "ml-auto flex items-center justify-center px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-600" }, I(v.badge), 513), [
-                            [qe, v.badge && !c.value]
+                            [We, v.badge && !f.value]
                           ]),
                           Ee(Y(Z, {
                             name: "chevron-right",
                             size: "16",
-                            class: d(["ml-auto transition-transform", f.value.includes(v.id) ? "rotate-90" : ""])
+                            class: c(["ml-auto transition-transform", g.value.includes(v.id) ? "rotate-90" : ""])
                           }, null, 8, ["class"]), [
-                            [qe, v.children && !c.value]
+                            [We, v.children && !f.value]
                           ])
                         ]),
                         _: 2
                       }, 1032, ["href", "onClick", "class", "title"])),
                       Y($e, { name: "collapse" }, {
                         default: ne(() => [
-                          v.children && f.value.includes(v.id) && !c.value ? (r(), a("ul", {
+                          v.children && g.value.includes(v.id) && !f.value ? (r(), a("ul", {
                             key: 0,
-                            class: d([e.location === "left" ? "mt-1 ml-4 pl-3 border-l border-color-3 space-y-1" : "mt-1 mr-4 pr-3 border-r border-color-3 space-y-1"])
+                            class: c([e.location === "left" ? "mt-1 ml-4 pl-3 border-l border-color-3 space-y-1" : "mt-1 mr-4 pr-3 border-r border-color-3 space-y-1"])
                           }, [
                             (r(!0), a(ue, null, ve(v.children, (B) => (r(), a("li", {
                               key: B.id || B.label
                             }, [
-                              (r(), _(We(B.href ? "a" : "div"), {
+                              (r(), _(qe(B.href ? "a" : "div"), {
                                 href: B.href,
                                 onClick: ae((F) => E(B), ["prevent"]),
-                                class: d([
+                                class: c([
                                   "flex items-center gap-3 w-full px-3 py-2 text-sm transition-colors",
                                   B.active ? "bg-color-3 ui-text-secondary" : "ui-text-secondary hover:bg-color-1",
                                   H(Be)[e.rounded],
@@ -4432,7 +4445,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 M(A.$slots, "append", {}, void 0, !0)
               ])) : p("", !0)
             ], 38), [
-              [qe, b.value]
+              [We, b.value]
             ])
           ]),
           _: 3
@@ -4532,10 +4545,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   setup(e, { emit: n }) {
     const t = e, l = n, o = i({
       get: () => t.modelValue,
-      set: (g) => l("update:modelValue", g)
-    }), s = V(!1), { sync: h, teleportAttrs: f } = rt(Rt(), () => ({ dir: t.dir, lang: t.lang }));
-    pe(() => t.modelValue, (g) => {
-      g && h();
+      set: (d) => l("update:modelValue", d)
+    }), s = V(!1), { sync: h, teleportAttrs: g } = rt(Rt(), () => ({ dir: t.dir, lang: t.lang }));
+    pe(() => t.modelValue, (d) => {
+      d && h();
     }, { flush: "sync" }), Me(() => {
       t.modelValue && h();
     });
@@ -4546,25 +4559,25 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }
       o.value = !1;
     }
-    function $(g) {
-      g.key === "Escape" && o.value && !t.persistent && k();
+    function $(d) {
+      d.key === "Escape" && o.value && !t.persistent && k();
     }
     Me(() => {
       document.addEventListener("keydown", $);
     }), Pe(() => {
       document.removeEventListener("keydown", $);
     });
-    const y = i(() => `${t.transition ?? "center"}`), b = i(() => t.fullscreen ? "h-screen rounded-none" : t.mobileFull ? "!h-screen !rounded-none !mx-0 sm:!h-auto sm:!max-h-[90vh] sm:!rounded-xl sm:!mx-4" : "mx-4 max-h-screen"), c = i(() => t.fullscreen ? "w-full" : t.mobileFull ? `max-sm:!w-full ${t.width}` : t.width);
-    return (g, u) => {
+    const y = i(() => `${t.transition ?? "center"}`), b = i(() => t.fullscreen ? "h-screen rounded-none" : t.mobileFull ? "!h-screen !rounded-none !mx-0 sm:!h-auto sm:!max-h-[90vh] sm:!rounded-xl sm:!mx-4" : "mx-4 max-h-screen"), f = i(() => t.fullscreen ? "w-full" : t.mobileFull ? `max-sm:!w-full ${t.width}` : t.width);
+    return (d, u) => {
       const C = Se("Card");
       return r(), _(Ye, { to: "body" }, [
         Y($e, { name: y.value }, {
           default: ne(() => [
-            o.value ? (r(), a("div", we({ key: 0 }, H(f), {
+            o.value ? (r(), a("div", we({ key: 0 }, H(g), {
               class: ["fixed inset-0 flex items-center justify-center", e.zIndex]
             }), [
               m("div", {
-                class: d(["absolute inset-0 transition-opacity duration-300 bg-black/30 backdrop-blur-sm", e.overlayClass]),
+                class: c(["absolute inset-0 transition-opacity duration-300 bg-black/30 backdrop-blur-sm", e.overlayClass]),
                 onClick: k
               }, null, 2),
               Y($e, { name: y.value }, {
@@ -4579,13 +4592,13 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                     border: e.border,
                     "header-class": e.headerClass,
                     "footer-class": e.footerClass,
-                    width: c.value,
+                    width: f.value,
                     onClick: u[1] || (u[1] = ae(() => {
                     }, ["stop"]))
                   }, Xe({
                     default: ne(() => [
                       m("div", {
-                        class: d(["flex-1 pt-2", e.contentClass]),
+                        class: c(["flex-1 pt-2", e.contentClass]),
                         style: { "overflow-x": "clip" }
                       }, [
                         e.closebutton ? (r(), a("button", {
@@ -4609,22 +4622,22 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                             })
                           ], -1)
                         ])])) : p("", !0),
-                        M(g.$slots, "default")
+                        M(d.$slots, "default")
                       ], 2)
                     ]),
                     _: 2
                   }, [
-                    g.$slots.header ? {
+                    d.$slots.header ? {
                       name: "header",
                       fn: ne(() => [
-                        M(g.$slots, "header")
+                        M(d.$slots, "header")
                       ]),
                       key: "0"
                     } : void 0,
-                    g.$slots.footer ? {
+                    d.$slots.footer ? {
                       name: "footer",
                       fn: ne(() => [
-                        M(g.$slots, "footer")
+                        M(d.$slots, "footer")
                       ]),
                       key: "1"
                     } : void 0
@@ -4744,7 +4757,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         lg: "text-base"
       };
       return S[l.size] || S.md;
-    }), f = i(() => {
+    }), g = i(() => {
       const S = {
         sm: "w-8 h-8 min-w-[32px]",
         md: "w-10 h-10 min-w-[40px]",
@@ -4772,14 +4785,14 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         lg: "rounded-lg"
       };
       return S[l.size] || S.md;
-    }), b = i(() => "border focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"), c = i(() => {
+    }), b = i(() => "border focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"), f = i(() => {
       const S = {
         default: "bg-primary text-white border-primary",
         primary: "bg-primary text-white border-primary",
         outline: "bg-primary text-white border-primary"
       };
       return S[l.variant] || S.default;
-    }), g = i(() => {
+    }), d = i(() => {
       const S = {
         default: "bg-color-2 text-ui-text-color border-color",
         primary: "bg-transparent text-ui-text-color border-color",
@@ -4787,18 +4800,18 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       };
       return S[l.variant] || S.default;
     }), u = i(() => "hover:bg-color-3 hover:border-color-3"), C = i(() => "opacity-50 cursor-not-allowed"), w = i(() => {
-      const S = [], q = l.totalPages, oe = s.value, E = l.maxVisiblePages;
-      if (q <= E)
-        for (let j = 1; j <= q; j++)
+      const S = [], W = l.totalPages, oe = s.value, E = l.maxVisiblePages;
+      if (W <= E)
+        for (let j = 1; j <= W; j++)
           S.push(j);
       else {
         S.push(1);
         const j = Math.floor(E / 2);
         let Q = oe - j, A = oe + j;
-        Q < 2 && (Q = 2, A = E - 1), A > q - 1 && (A = q - 1, Q = q - E + 2), Q > 2 && S.push("...");
+        Q < 2 && (Q = 2, A = E - 1), A > W - 1 && (A = W - 1, Q = W - E + 2), Q > 2 && S.push("...");
         for (let U = Q; U <= A; U++)
           S.push(U);
-        A < q - 1 && S.push("..."), S.push(q);
+        A < W - 1 && S.push("..."), S.push(W);
       }
       return S;
     }), z = i(() => (s.value - 1) * l.perPage + 1), x = i(() => {
@@ -4821,18 +4834,18 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       lastPage: () => {
         O(l.totalPages);
       }
-    }), (S, q) => {
+    }), (S, W) => {
       const oe = Se("Icon");
       return r(), a("nav", {
         "aria-label": e.ariaLabel,
-        class: d([
+        class: c([
           "flex items-center justify-center",
           e.containerClass
         ]),
         style: ce(e.containerStyle)
       }, [
         m("ul", {
-          class: d([
+          class: c([
             "flex items-center",
             h.value,
             $.value
@@ -4842,10 +4855,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             m("button", {
               type: "button",
               disabled: s.value === 1 || e.disabled,
-              onClick: q[0] || (q[0] = (E) => O(1)),
-              class: d([
+              onClick: W[0] || (W[0] = (E) => O(1)),
+              class: c([
                 "inline-flex items-center justify-center transition-all",
-                f.value,
+                g.value,
                 b.value,
                 s.value === 1 || e.disabled ? C.value : u.value,
                 e.rounded && y.value
@@ -4866,9 +4879,9 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               type: "button",
               disabled: s.value === 1 || e.disabled,
               onClick: D,
-              class: d([
+              class: c([
                 "inline-flex items-center justify-center transition-all",
-                f.value,
+                g.value,
                 b.value,
                 s.value === 1 || e.disabled ? C.value : u.value,
                 e.rounded && y.value
@@ -4887,9 +4900,9 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
           (r(!0), a(ue, null, ve(w.value, (E) => (r(), a("li", { key: E }, [
             E === "..." ? (r(), a("span", {
               key: 0,
-              class: d([
+              class: c([
                 "inline-flex items-center justify-center",
-                f.value,
+                g.value,
                 "text-ui-text-secondary"
               ])
             }, " ... ", 2)) : (r(), a("button", {
@@ -4897,11 +4910,11 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               type: "button",
               disabled: e.disabled,
               onClick: (j) => O(E),
-              class: d([
+              class: c([
                 "inline-flex items-center justify-center transition-all font-medium",
-                f.value,
+                g.value,
                 b.value,
-                E === s.value ? c.value : g.value,
+                E === s.value ? f.value : d.value,
                 e.rounded && y.value,
                 !e.disabled && E !== s.value && u.value
               ]),
@@ -4914,9 +4927,9 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               type: "button",
               disabled: s.value === e.totalPages || e.disabled,
               onClick: N,
-              class: d([
+              class: c([
                 "inline-flex items-center justify-center transition-all",
-                f.value,
+                g.value,
                 b.value,
                 s.value === e.totalPages || e.disabled ? C.value : u.value,
                 e.rounded && y.value
@@ -4936,10 +4949,10 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             m("button", {
               type: "button",
               disabled: s.value === e.totalPages || e.disabled,
-              onClick: q[1] || (q[1] = (E) => O(e.totalPages)),
-              class: d([
+              onClick: W[1] || (W[1] = (E) => O(e.totalPages)),
+              class: c([
                 "inline-flex items-center justify-center transition-all",
-                f.value,
+                g.value,
                 b.value,
                 s.value === e.totalPages || e.disabled ? C.value : u.value,
                 e.rounded && y.value
@@ -4958,14 +4971,14 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         ], 2),
         e.showPageInfo ? (r(), a("div", {
           key: 0,
-          class: d([
+          class: c([
             "ml-4 text-ui-text-secondary",
             h.value
           ])
         }, " Page " + I(s.value) + " of " + I(e.totalPages), 3)) : p("", !0),
         e.showTotalInfo && e.totalItems ? (r(), a("div", {
           key: 1,
-          class: d([
+          class: c([
             "ml-4 text-ui-text-secondary",
             h.value
           ])
@@ -5002,7 +5015,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   setup(e) {
     const n = e, t = i(() => Math.min(Math.max(n.modelValue, 0), n.max)), l = i(() => n.max > 0 ? t.value / n.max * 100 : 0), o = i(
       () => n.formatValue ? n.formatValue(t.value, n.max) : `${Math.round(l.value)}%`
-    ), s = i(() => ({ xs: "h-1", sm: "h-1.5", md: "h-2.5", lg: "h-4" })[n.size]), h = i(() => Be[n.rounded] ?? "rounded-full"), f = i(() => ({
+    ), s = i(() => ({ xs: "h-1", sm: "h-1.5", md: "h-2.5", lg: "h-4" })[n.size]), h = i(() => Be[n.rounded] ?? "rounded-full"), g = i(() => ({
       primary: "bg-primary",
       success: "bg-green-500",
       danger: "bg-red-500",
@@ -5018,7 +5031,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       gray: "bg-gray-500/15"
     })[n.color]);
     return ($, y) => (r(), a("div", {
-      class: d(["w-full", e.margin])
+      class: c(["w-full", e.margin])
     }, [
       e.label || e.showValue ? (r(), a("div", pa, [
         e.label ? (r(), a("span", ha, I(e.label), 1)) : p("", !0),
@@ -5031,19 +5044,19 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         "aria-valuemax": e.max,
         "aria-valuenow": e.indeterminate ? void 0 : t.value,
         "aria-valuetext": e.indeterminate ? void 0 : o.value,
-        class: d(["relative w-full overflow-hidden", [s.value, h.value, k.value]])
+        class: c(["relative w-full overflow-hidden", [s.value, h.value, k.value]])
       }, [
         e.buffer !== void 0 && !e.indeterminate ? (r(), a("div", {
           key: 0,
-          class: d(["absolute inset-y-0 left-0 opacity-30 transition-[width] duration-300", [f.value, h.value]]),
+          class: c(["absolute inset-y-0 left-0 opacity-30 transition-[width] duration-300", [g.value, h.value]]),
           style: ce({ width: `${Math.min(Math.max(e.buffer, 0), e.max) / e.max * 100}%` })
         }, null, 6)) : p("", !0),
         e.indeterminate ? (r(), a("div", {
           key: 2,
-          class: d(["ui-progress-indeterminate absolute inset-y-0", [f.value, h.value]])
+          class: c(["ui-progress-indeterminate absolute inset-y-0", [g.value, h.value]])
         }, null, 2)) : (r(), a("div", {
           key: 1,
-          class: d(["relative h-full transition-[width] duration-300 ease-out", [f.value, h.value, e.striped && "ui-progress-striped", e.striped && e.animated && "ui-progress-striped--animated"]]),
+          class: c(["relative h-full transition-[width] duration-300 ease-out", [g.value, h.value, e.striped && "ui-progress-striped", e.striped && e.animated && "ui-progress-striped--animated"]]),
           style: ce({ width: `${l.value}%` })
         }, null, 6))
       ], 10, xa)
@@ -5064,7 +5077,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   setup(e) {
     const n = e, t = i(
       () => typeof n.size == "number" ? n.size : { xs: 16, sm: 20, md: 32, lg: 48, xl: 64 }[n.size]
-    ), l = i(() => n.width ? n.width / t.value * He : t.value <= 20 ? 6 : 4.5), o = i(() => (He - l.value) / 2), s = i(() => 2 * Math.PI * o.value), h = i(() => Math.min(Math.max(n.modelValue, 0), n.max)), f = i(() => n.max > 0 ? h.value / n.max * 100 : 0), k = i(() => s.value * (1 - f.value / 100)), $ = i(() => ({
+    ), l = i(() => n.width ? n.width / t.value * He : t.value <= 20 ? 6 : 4.5), o = i(() => (He - l.value) / 2), s = i(() => 2 * Math.PI * o.value), h = i(() => Math.min(Math.max(n.modelValue, 0), n.max)), g = i(() => n.max > 0 ? h.value / n.max * 100 : 0), k = i(() => s.value * (1 - g.value / 100)), $ = i(() => ({
       primary: "text-primary",
       success: "text-green-500",
       danger: "text-red-500",
@@ -5079,12 +5092,12 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       "aria-valuemin": e.indeterminate ? void 0 : 0,
       "aria-valuemax": e.indeterminate ? void 0 : e.max,
       "aria-valuenow": e.indeterminate ? void 0 : h.value,
-      class: d(["relative inline-grid shrink-0 place-items-center align-middle", $.value]),
+      class: c(["relative inline-grid shrink-0 place-items-center align-middle", $.value]),
       style: ce({ width: `${t.value}px`, height: `${t.value}px` })
     }, [
       (r(), a("svg", {
         viewBox: `0 0 ${He} ${He}`,
-        class: d(["absolute inset-0 h-full w-full", e.indeterminate ? "ui-pc-rotate" : "-rotate-90"]),
+        class: c(["absolute inset-0 h-full w-full", e.indeterminate ? "ui-pc-rotate" : "-rotate-90"]),
         "aria-hidden": "true"
       }, [
         m("circle", {
@@ -5106,7 +5119,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
           "stroke-linecap": "round",
           "stroke-dasharray": s.value,
           "stroke-dashoffset": e.indeterminate ? void 0 : k.value,
-          class: d(e.indeterminate ? "ui-pc-dash" : "transition-[stroke-dashoffset] duration-300 ease-out")
+          class: c(e.indeterminate ? "ui-pc-dash" : "transition-[stroke-dashoffset] duration-300 ease-out")
         }, null, 10, za)
       ], 10, Ca)),
       y.$slots.default || e.showValue ? (r(), a("span", {
@@ -5116,9 +5129,9 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       }, [
         M(y.$slots, "default", {
           value: h.value,
-          percent: f.value
+          percent: g.value
         }, () => [
-          he(I(Math.round(f.value)) + "%", 1)
+          he(I(Math.round(g.value)) + "%", 1)
         ], !0)
       ], 4)) : p("", !0)
     ], 14, Sa));
@@ -5128,7 +5141,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
   style: { minHeight: "100vh" }
 }, Ma = { class: "flex items-center justify-between px-4 py-3" }, La = { class: "flex items-center gap-2" }, Aa = {
   key: 0,
-  class: /* @__PURE__ */ d(["pa-2"]),
+  class: /* @__PURE__ */ c(["pa-2"]),
   "aria-label": "Toggle drawer"
 }, Pa = { class: "flex-1 overflow-auto" }, Da = { key: 0 }, Ea = {
   key: 0,
@@ -5142,7 +5155,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
 }, Ua = {
   key: 0,
   class: "mr-2"
-}, Ha = ["onClick", "onKeydown", "aria-expanded"], Fa = { class: "rail-label" }, qa = { key: 1 }, Wa = { class: "px-4 py-3" }, Ka = {
+}, Ha = ["onClick", "onKeydown", "aria-expanded"], Fa = { class: "rail-label" }, Wa = { key: 1 }, qa = { class: "px-4 py-3" }, Ka = {
   __name: "SideBar",
   props: {
     id: {
@@ -5201,7 +5214,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       const P = t.location === "left";
       return t.rail && !t.modelValue && !A.value || t.rail && t.modelValue && !A.value ? P ? "chevron-right" : "chevron-left" : P ? "chevron-left" : "chevron-right";
     });
-    const l = n, o = V(!!t.modelValue), s = V(null), h = V(t.items ? [...t.items] : []), f = V("");
+    const l = n, o = V(!!t.modelValue), s = V(null), h = V(t.items ? [...t.items] : []), g = V("");
     pe(
       () => t.items,
       (P) => {
@@ -5215,8 +5228,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     );
     const k = i(() => {
       if (!t.items) return [];
-      if (!f.value || f.value.trim().length === 0) return h.value;
-      const P = f.value.toLowerCase();
+      if (!g.value || g.value.trim().length === 0) return h.value;
+      const P = g.value.toLowerCase();
       return h.value.filter((te) => String(te.label || te.name || "").toLowerCase().includes(P) || te.tags && String(te.tags).toLowerCase().includes(P));
     }), $ = i(() => {
       if (!t.items) return [];
@@ -5238,19 +5251,19 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       const te = String(P || "Ungrouped");
       return !!y.value[te];
     }
-    function c(P) {
+    function f(P) {
       if (!t.collapsibleGroups) return;
       const te = String(P || "Ungrouped");
       y.value[te] = !y.value[te], l("group-toggle", { group: P, open: y.value[te] });
     }
-    function g(P, te) {
+    function d(P, te) {
       const se = t.groupParents && te ? t.groupParents[te] : void 0;
-      (!se || !se.href) && (P.preventDefault(), c(te));
+      (!se || !se.href) && (P.preventDefault(), f(te));
     }
     function u(P, te) {
       if (!te) return;
       const se = t.groupParents && te ? t.groupParents[te] : void 0;
-      (P.key === "Enter" || P.key === " ") && (!se || !se.href) && (P.preventDefault(), P.stopPropagation(), c(te));
+      (P.key === "Enter" || P.key === " ") && (!se || !se.href) && (P.preventDefault(), P.stopPropagation(), f(te));
     }
     function C() {
       const P = s.value;
@@ -5329,12 +5342,12 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     ), pe(o, (P) => {
       l("update:modelValue", P), l(P ? "open" : "close");
     });
-    const S = i(() => t.permanent ? !0 : o.value), q = () => {
+    const S = i(() => t.permanent ? !0 : o.value), W = () => {
       t.permanent || (o.value = !1);
     }, oe = () => {
-      t.closeOnScrimClick && q();
+      t.closeOnScrimClick && W();
     }, E = (P) => {
-      P.key === "Escape" && (t.temporary || t.persistent) && q();
+      P.key === "Escape" && (t.temporary || t.persistent) && W();
     };
     Me(() => {
       document.addEventListener("keydown", E), document.addEventListener("click", ee), C();
@@ -5365,7 +5378,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     });
     const A = V(!1), U = i(() => t.rail ? !0 : !!(t.hoverExpand || t.expandOnHover));
     let Z;
-    const W = () => {
+    const q = () => {
       U.value && (Z && window.clearTimeout(Z), A.value = !0);
     }, T = () => {
       U.value && (Z = window.setTimeout(() => {
@@ -5440,14 +5453,14 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       return r(), a("div", Ia, [
         S.value && e.temporary ? (r(), a("div", {
           key: 0,
-          class: d(["fixed inset-0", me.value]),
+          class: c(["fixed inset-0", me.value]),
           style: ce([ze.value]),
           onClick: oe
         }, null, 6)) : p("", !0),
         m("nav", {
           ref_key: "navRef",
           ref: s,
-          class: d([
+          class: c([
             ie.value,
             t.location === "right" ? "border-l" : "border",
             "border-color-2 transform transition-transform duration-200 ease-in-out",
@@ -5461,7 +5474,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
           ]),
           style: ce([ke.value, xe.value ? { paddingTop: xe.value + "px" } : void 0]),
           "aria-hidden": !S.value && !e.permanent,
-          onClick: W
+          onClick: q
         }, [
           m("div", Ta, [
             m("div", Ma, [
@@ -5498,8 +5511,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                 ])) : p("", !0),
                 e.temporary ? (r(), a("button", {
                   key: 1,
-                  onClick: q,
-                  class: d(["ml-2 rounded p-2"]),
+                  onClick: W,
+                  class: c(["ml-2 rounded p-2"]),
                   "aria-label": "Close drawer"
                 }, [
                   Y(se, {
@@ -5517,33 +5530,33 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                   Y(H(wt), {
                     prepend: "magnifying-glass",
                     label: "Search",
-                    modelValue: f.value,
-                    "onUpdate:modelValue": te[0] || (te[0] = (J) => f.value = J),
+                    modelValue: g.value,
+                    "onUpdate:modelValue": te[0] || (te[0] = (J) => g.value = J),
                     placeholder: t.searchPlaceholder
                   }, null, 8, ["modelValue", "placeholder"])
                 ])) : p("", !0),
                 (r(!0), a(ue, null, ve($.value, (J) => (r(), a("div", {
                   key: J.group,
-                  class: d(["py-2", v.value ? "py-1" : ""])
+                  class: c(["py-2", v.value ? "py-1" : ""])
                 }, [
                   J.group ? (r(), a("div", {
                     key: 0,
-                    class: d(["group-header px-3 pt-3 pb-1 text-lg uppercase flex items-center justify-between", P.groupHeaderStyles, v.value ? "pt-1 pb-0 px-1" : ""]),
+                    class: c(["group-header px-3 pt-3 pb-1 text-lg uppercase flex items-center justify-between", P.groupHeaderStyles, v.value ? "pt-1 pb-0 px-1" : ""]),
                     role: "button",
                     tabindex: t.collapsibleGroups ? 0 : -1,
-                    onClick: ae((de) => c(J.group), ["prevent"]),
+                    onClick: ae((de) => f(J.group), ["prevent"]),
                     onKeydown: [
-                      Ce(ae((de) => c(J.group), ["prevent"]), ["enter"]),
-                      Ce(ae((de) => c(J.group), ["prevent"]), ["space"])
+                      Ce(ae((de) => f(J.group), ["prevent"]), ["enter"]),
+                      Ce(ae((de) => f(J.group), ["prevent"]), ["space"])
                     ],
                     "aria-expanded": b(J.group)
                   }, [
                     m("span", ja, [
-                      t.renderGroupParent ? (r(), _(We(t.groupParents && t.groupParents[J.group] && t.groupParents[J.group].href ? "a" : "button"), {
+                      t.renderGroupParent ? (r(), _(qe(t.groupParents && t.groupParents[J.group] && t.groupParents[J.group].href ? "a" : "button"), {
                         key: 0,
                         href: t.groupParents && t.groupParents[J.group] && t.groupParents[J.group].href || void 0,
                         class: "group-parent flex items-center gap-3 px-0 py-0 w-full text-left",
-                        onClick: ae((de) => g(de, J.group), ["stop"]),
+                        onClick: ae((de) => d(de, J.group), ["stop"]),
                         onKeydown: (de) => u(de, J.group)
                       }, {
                         default: ne(() => [
@@ -5560,7 +5573,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                           ])) : p("", !0),
                           !t.rail || !v.value ? (r(), a("span", {
                             key: 2,
-                            class: d(["text-lg uppercase", P.groupHeaderStyles])
+                            class: c(["text-lg uppercase", P.groupHeaderStyles])
                           }, I(t.groupParents && t.groupParents[J.group] && t.groupParents[J.group].label || J.group), 3)) : p("", !0)
                         ]),
                         _: 2
@@ -5573,30 +5586,30 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                         ])) : p("", !0),
                         !t.rail || !v.value ? (r(), a("span", {
                           key: 1,
-                          class: d(["text-lg uppercase", P.groupHeaderStyles])
+                          class: c(["text-lg uppercase", P.groupHeaderStyles])
                         }, I(J.group), 3)) : p("", !0)
                       ], 64))
                     ]),
                     t.collapsibleGroups && (!t.rail || !v.value) ? (r(), a("button", {
                       key: 0,
-                      onClick: ae((de) => c(J.group), ["stop", "prevent"]),
+                      onClick: ae((de) => f(J.group), ["stop", "prevent"]),
                       onKeydown: [
-                        Ce(ae((de) => c(J.group), ["stop", "prevent"]), ["enter"]),
-                        Ce(ae((de) => c(J.group), ["stop", "prevent"]), ["space"])
+                        Ce(ae((de) => f(J.group), ["stop", "prevent"]), ["enter"]),
+                        Ce(ae((de) => f(J.group), ["stop", "prevent"]), ["space"])
                       ],
-                      class: d(["px-2 py-1 rounded focus:outline-none", P.groupHeaderStyles]),
+                      class: c(["px-2 py-1 rounded focus:outline-none", P.groupHeaderStyles]),
                       style: { opacity: 0.7 },
                       "aria-expanded": b(J.group)
                     }, [
                       Y(se, {
                         name: "chevron-down",
                         size: "16",
-                        class: d({ "rotate-180": b(J.group) })
+                        class: c({ "rotate-180": b(J.group) })
                       }, null, 8, ["class"])
                     ], 42, Ha)) : p("", !0)
                   ], 42, Oa)) : p("", !0),
                   Ee(m("ul", {
-                    class: d(["py-1", v.value ? "py-0" : ""])
+                    class: c(["py-1", v.value ? "py-0" : ""])
                   }, [
                     (r(!0), a(ue, null, ve(J.items, (de) => (r(), _(H(Ht), {
                       key: de.id,
@@ -5625,14 +5638,14 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
                       _: 2
                     }, 1032, ["id", "href", "draggable", "dragging", "is-drag-over", "drag-pos", "onDragleave"]))), 128))
                   ], 2), [
-                    [qe, b(J.group)]
+                    [We, b(J.group)]
                   ])
                 ], 2))), 128))
-              ])) : (r(), a("div", qa, [
+              ])) : (r(), a("div", Wa, [
                 M(P.$slots, "default", {}, void 0, !0)
               ]))
             ]),
-            m("div", Wa, [
+            m("div", qa, [
               M(P.$slots, "footer", {}, void 0, !0)
             ])
           ])
@@ -5658,7 +5671,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       t.draggable && l("dragover", { id: t.id, event: $ });
     }, h = ($) => {
       l("dragleave", { id: t.id, event: $ });
-    }, f = ($) => {
+    }, g = ($) => {
       const y = $.dataTransfer.getData("text/plain");
       l("drop", { id: t.id, sourceId: y, event: $ });
     }, k = ($) => {
@@ -5667,7 +5680,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     return ($, y) => (r(), a("li", {
       "data-drawer-item-id": e.id,
       draggable: e.draggable,
-      class: d([
+      class: c([
         "nav-drawer-item flex items-center px-3 py-2 rounded-md cursor-pointer transition-colors",
         "hover:bg-color-2",
         e.dragging ? "opacity-50" : "",
@@ -5677,7 +5690,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
       onDragstart: o,
       onDragover: ae(s, ["prevent"]),
       onDragleave: h,
-      onDrop: ae(f, ["prevent"]),
+      onDrop: ae(g, ["prevent"]),
       onClick: k
     }, [
       e.href ? (r(), a("a", {
@@ -5701,34 +5714,34 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     animation: { default: "pulse" }
   },
   setup(e) {
-    const n = e, t = (f) => f === void 0 ? void 0 : typeof f == "number" ? `${f}px` : f, l = i(() => [
+    const n = e, t = (g) => g === void 0 ? void 0 : typeof g == "number" ? `${g}px` : g, l = i(() => [
       "relative overflow-hidden bg-color-3",
       n.animation === "pulse" && "animate-pulse",
       n.animation === "wave" && "ui-skeleton-wave"
     ]), o = i(
       () => n.rounded ? Be[n.rounded] : n.variant === "rect" ? "rounded-lg" : "rounded"
     ), s = i(() => n.variant === "circle" ? "rounded-full shrink-0" : o.value), h = i(() => {
-      const f = t(n.width);
+      const g = t(n.width);
       if (n.variant === "circle") {
-        const k = f ?? "40px";
+        const k = g ?? "40px";
         return { width: k, height: t(n.height) ?? k };
       }
-      return n.variant === "rect" ? { width: f ?? "100%", height: t(n.height) ?? "8rem" } : { width: f ?? "100%", height: t(n.height) ?? "0.875rem" };
+      return n.variant === "rect" ? { width: g ?? "100%", height: t(n.height) ?? "8rem" } : { width: g ?? "100%", height: t(n.height) ?? "0.875rem" };
     });
-    return (f, k) => e.variant === "text" && e.lines > 1 ? (r(), a("div", {
+    return (g, k) => e.variant === "text" && e.lines > 1 ? (r(), a("div", {
       key: 0,
-      class: d(["flex flex-col", Za]),
+      class: c(["flex flex-col", Za]),
       "aria-hidden": "true"
     }, [
       (r(!0), a(ue, null, ve(e.lines, ($) => (r(), a("div", {
         key: $,
-        class: d([l.value, o.value, Qa]),
+        class: c([l.value, o.value, Qa]),
         style: ce({ width: $ === e.lines ? e.lastLineWidth : t(e.width) ?? "100%" })
       }, null, 6))), 128))
     ])) : (r(), a("div", {
       key: 1,
       "aria-hidden": "true",
-      class: d([l.value, s.value]),
+      class: c([l.value, s.value]),
       style: ce(h.value)
     }, null, 6));
   }
@@ -5808,7 +5821,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         info: "bg-blue-50 text-info border-blue-400"
       };
       return y[t.variant] || y.default;
-    }), f = i(() => {
+    }), g = i(() => {
       if (t.icon && !["success", "error", "warning", "info"].includes(t.icon))
         return t.icon;
       const y = {
@@ -5827,15 +5840,15 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
     return pe(() => t.modelValue, (y) => {
       if (y && t.showProgress && t.timeout > 0) {
         o.value = 100;
-        const b = 50, c = 100 / t.timeout * b;
+        const b = 50, f = 100 / t.timeout * b;
         s = setInterval(() => {
-          o.value -= c, o.value <= 0 && (clearInterval(s), o.value = 0);
+          o.value -= f, o.value <= 0 && (clearInterval(s), o.value = 0);
         }, b);
       }
     }, { immediate: !0 }), Pe(() => {
       s && clearInterval(s);
     }), (y, b) => {
-      const c = Se("Icon");
+      const f = Se("Icon");
       return r(), _($e, {
         "enter-active-class": "transition-all duration-300",
         "enter-from-class": "translate-x-full opacity-0",
@@ -5847,7 +5860,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
         default: ne(() => [
           e.modelValue ? (r(), a("div", {
             key: 0,
-            class: d([
+            class: c([
               "min-w-[300px] max-w-md rounded-lg shadow-lg border",
               "flex items-start gap-3 pointer-events-auto",
               h.value,
@@ -5856,8 +5869,8 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             role: "alert"
           }, [
             e.icon || e.variant !== "default" ? (r(), a("div", to, [
-              Y(c, {
-                name: f.value,
+              Y(f, {
+                name: g.value,
                 size: 20,
                 color: "text-current"
               }, null, 8, ["name"])
@@ -5865,7 +5878,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
             m("div", lo, [
               e.title ? (r(), a("h3", no, I(e.title), 1)) : p("", !0),
               m("p", {
-                class: d(["text-sm", e.multiline ? "" : "truncate"])
+                class: c(["text-sm", e.multiline ? "" : "truncate"])
               }, I(e.message), 3)
             ]),
             e.action ? (r(), a("button", {
@@ -5878,7 +5891,7 @@ const On = ["aria-hidden"], jn = ["aria-modal", "aria-labelledby"], Nn = { class
               onClick: k,
               class: "flex-shrink-0 p-1 rounded hover:bg-black/10 transition-colors"
             }, [
-              Y(c, {
+              Y(f, {
                 name: "x-mark",
                 size: 16,
                 color: "text-current"
@@ -5931,7 +5944,7 @@ function co() {
     attributeFilter: ["dir"]
   }));
 }
-function qt(e, n = () => {
+function Wt(e, n = () => {
 }) {
   const t = V(!1);
   return Me(() => {
@@ -6046,25 +6059,25 @@ const fo = {
   emits: ["item-click"],
   setup(e, { emit: n }) {
     const { language: t } = be("i18n", { language: V("en"), t: (w) => w, setLanguage: () => {
-    } }), l = e, o = V(null), s = qt(o, () => l.rtl), h = it(), f = i(() => !!h.item), k = i(() => !!h.default), $ = i(() => !!h.dot), y = i(() => {
+    } }), l = e, o = V(null), s = Wt(o, () => l.rtl), h = it(), g = i(() => !!h.item), k = i(() => !!h.default), $ = i(() => !!h.dot), y = i(() => {
       const w = Number(l.dotSize);
       return l.dotSize !== "" && l.dotSize !== null && !Number.isNaN(w) ? w : l.dotSize === "sm" ? 10 : l.dotSize === "lg" ? 16 : 12;
     }), b = i(() => l.gap ?? 16);
-    function c(w) {
+    function f(w) {
       if (l.direction === "horizontal") return "bottom";
       if (l.side === "one")
         return s.value ? "right" : "left";
       const x = (l.alternate ? w % 2 === 0 : !0) ? "left" : "right";
       return s.value ? x === "left" ? "right" : "left" : x;
     }
-    function g(w) {
+    function d(w) {
       return l.direction === "horizontal" ? {} : l.side === "one" ? {
         maxWidth: "100%",
         marginLeft: "0",
         marginRight: "0",
         marginInlineStart: b.value + "px",
         marginInlineEnd: "0"
-      } : c(w) === "left" ? {
+      } : f(w) === "left" ? {
         maxWidth: "50%",
         marginLeft: "0",
         marginRight: "calc(50% + 16px)"
@@ -6094,13 +6107,13 @@ const fo = {
     return (w, z) => (r(), a("div", {
       ref_key: "timelineRoot",
       ref: o,
-      class: d(["relative ui-text-color", [
+      class: c(["relative ui-text-color", [
         e.direction === "vertical" ? "py-2" : "py-6 px-2"
       ]])
     }, [
       e.segmented ? p("", !0) : (r(), a("div", {
         key: 0,
-        class: d([
+        class: c([
           "absolute top-0 bottom-0 w-0.5 bg-color-4",
           e.direction === "vertical" && e.side === "both" ? "left-1/2 -translate-x-1/2" : "",
           e.direction === "horizontal" ? "left-0 right-0 h-0.5 w-full" : "h-full",
@@ -6114,14 +6127,14 @@ const fo = {
       e.direction === "vertical" ? (r(), a("div", fo, [
         (r(!0), a(ue, null, ve(e.items, (x, O) => (r(), a("div", {
           key: x.id ?? O,
-          class: d([
+          class: c([
             "relative clear-both",
             e.condensed ? "mb-3" : "mb-6"
           ])
         }, [
           e.segmented && O < e.items.length - 1 ? (r(), a("div", {
             key: 0,
-            class: d(["absolute w-0.5", x.lineClass || "bg-color-3"]),
+            class: c(["absolute w-0.5", x.lineClass || "bg-color-3"]),
             style: ce({
               // From the bottom of this dot to the top of the next one: the next
               // dot sits 0.5rem below its item's top, past the gap between items.
@@ -6132,7 +6145,7 @@ const fo = {
           }, null, 6)) : p("", !0),
           $.value ? (r(), a("div", {
             key: 1,
-            class: d([
+            class: c([
               "absolute z-10 flex items-center justify-center",
               e.side === "one" ? H(s) ? "right-0" : "left-0" : "left-1/2 -translate-x-1/2"
             ]),
@@ -6144,7 +6157,7 @@ const fo = {
             }, void 0, !0)
           ], 2)) : (r(), a("div", {
             key: 2,
-            class: d([
+            class: c([
               "absolute rounded-full border border-solid shadow-sm",
               u(x),
               e.side === "one" ? H(s) ? "right-0" : "left-0" : "left-1/2 -translate-x-1/2"
@@ -6157,7 +6170,7 @@ const fo = {
             })
           }, null, 6)),
           m("div", {
-            class: d([
+            class: c([
               "border border-color-2 shadow-sm rounded-md py-3 px-4 transition-all",
               "align-" + e.align,
               e.clickable ? "cursor-pointer hover:shadow-md" : "",
@@ -6166,7 +6179,7 @@ const fo = {
             ]),
             style: ce({
               background: "var(--color-1)",
-              ...g(O),
+              ...d(O),
               ...x.cardStyle || {}
             }),
             role: "group",
@@ -6177,7 +6190,7 @@ const fo = {
               Ce(ae((D) => C("item-click", { item: x, index: O }), ["prevent"]), ["space"])
             ]
           }, [
-            f.value ? M(w.$slots, "item", {
+            g.value ? M(w.$slots, "item", {
               key: 0,
               item: x,
               index: O
@@ -6194,7 +6207,7 @@ const fo = {
         ], 2))), 128))
       ])) : (r(), a("div", {
         key: 2,
-        class: d(["flex gap-6 items-start justify-between relative", [e.equalizeCards ? "items-stretch" : ""]])
+        class: c(["flex gap-6 items-start justify-between relative", [e.equalizeCards ? "items-stretch" : ""]])
       }, [
         (r(!0), a(ue, null, ve(e.items, (x, O) => (r(), a("div", {
           key: x.id ?? O,
@@ -6207,7 +6220,7 @@ const fo = {
             }, void 0, !0)
           ])) : (r(), a("div", {
             key: 1,
-            class: d([
+            class: c([
               "absolute rounded-full border border-solid shadow-sm left-1/2 -translate-x-1/2 top-0",
               u(x)
             ]),
@@ -6218,7 +6231,7 @@ const fo = {
             })
           }, null, 6)),
           m("div", {
-            class: d([
+            class: c([
               "border border-solid border-color rounded-md py-3 px-4 mt-4 transition-all",
               "align-" + e.align,
               e.elevation === 0 ? "shadow-none" : e.elevation === 1 ? "shadow-sm" : e.elevation === 2 ? "shadow-md" : "shadow-lg",
@@ -6234,7 +6247,7 @@ const fo = {
               Ce(ae((D) => C("item-click", { item: x, index: O }), ["prevent"]), ["space"])
             ]
           }, [
-            f.value ? M(w.$slots, "item", {
+            g.value ? M(w.$slots, "item", {
               key: 0,
               item: x,
               index: O
@@ -6344,10 +6357,10 @@ const fo = {
     const t = e, l = n, o = i(() => (
       /** @type {any[]} */
       t.tabs
-    )), s = V(`tabs-${Math.random().toString(36).substr(2, 9)}`), h = V(t.modelValue), f = V(null), k = V(!1), $ = V(!1), y = V(null), b = qt(y), c = i(() => t.scrollable), g = i(() => c.value ? t.vertical ? "overflow-y-auto" : "overflow-x-auto" : "overflow-visible"), u = ["default", "pills"], C = i(() => ({ left: "self-start", center: "self-center", right: "self-end" })[t.align] || "self-start"), w = i(() => ({ left: "justify-start", center: "justify-center", right: "justify-end" })[t.align] || "justify-start"), z = i(() => t.vertical || t.fullWidth ? "" : u.includes(t.variant) ? C.value : w.value), x = i(() => {
+    )), s = V(`tabs-${Math.random().toString(36).substr(2, 9)}`), h = V(t.modelValue), g = V(null), k = V(!1), $ = V(!1), y = V(null), b = Wt(y), f = i(() => t.scrollable), d = i(() => f.value ? t.vertical ? "overflow-y-auto" : "overflow-x-auto" : "overflow-visible"), u = ["default", "pills"], C = i(() => ({ left: "self-start", center: "self-center", right: "self-end" })[t.align] || "self-start"), w = i(() => ({ left: "justify-start", center: "justify-center", right: "justify-end" })[t.align] || "justify-start"), z = i(() => t.vertical || t.fullWidth ? "" : u.includes(t.variant) ? C.value : w.value), x = i(() => {
       const v = [];
       return t.variant === "default" ? t.vertical ? v.push("inline-flex flex-col h-auto items-stretch rounded-lg bg-color-2 p-1 ui-text-secondary") : v.push("inline-flex h-10 items-center rounded-lg bg-color-2 p-1 ui-text-secondary") : t.variant === "outline" ? t.vertical ? v.push("flex flex-col space-y-1 border-r border-color-3 pr-4") : v.push("flex border-b border-color-3") : t.variant === "pills" ? (v.push("flex gap-2"), t.vertical && v.push("flex-col")) : t.variant === "underline" && (t.vertical ? v.push("flex flex-col space-y-1 border-r-2 border-color-3 pr-4") : v.push("flex border-b-2 border-color-3")), t.fullWidth && !t.vertical && v.push("w-full"), z.value && v.push(z.value), v.join(" ");
-    }), O = i(() => t.variant === "default" ? t.fullWidth ? "w-full" : "" : t.variant === "outline" || t.variant === "underline" ? t.vertical ? "" : t.fullWidth ? "w-full" : "inline-flex" : ""), D = i(() => c.value && t.contentHeight ? "flex-1 min-w-0 min-h-0 overflow-auto" : "flex-1 min-w-0"), N = i(() => {
+    }), O = i(() => t.variant === "default" ? t.fullWidth ? "w-full" : "" : t.variant === "outline" || t.variant === "underline" ? t.vertical ? "" : t.fullWidth ? "w-full" : "inline-flex" : ""), D = i(() => f.value && t.contentHeight ? "flex-1 min-w-0 min-h-0 overflow-auto" : "flex-1 min-w-0"), N = i(() => {
       const v = {
         sm: "text-xs px-2.5 py-1.5",
         default: "text-sm px-3 py-2",
@@ -6372,7 +6385,7 @@ const fo = {
       const B = h.value === v, G = o.value[v]?.disabled || t.disabled;
       let le = "font-medium ";
       return t.fullWidth && !t.vertical && (le += "flex-1 "), t.vertical && (le += "w-full justify-start "), t.variant === "default" ? (le += "rounded-md ", B ? le += "bg-color-1 ui-text-color shadow-sm " : G || (le += "hover:bg-color-3 hover:ui-text-color ")) : t.variant === "outline" ? t.vertical ? (le += "rounded-md border border-transparent ", B ? le += "border-color-3 bg-color-1 ui-text-color shadow-sm " : G || (le += "ui-text-secondary hover:ui-text-color hover:bg-color-2 ")) : (le += "border-b-2 -mb-[2px] rounded-none ", B ? le += "border-primary ui-text-color " : G || (le += "border-transparent ui-text-secondary hover:ui-text-color hover:border-color-4 ")) : t.variant === "pills" ? (le += "rounded-full ", B ? le += "bg-primary text-white shadow-sm " : G || (le += "ui-text-secondary hover:ui-text-color hover:bg-color-2 ")) : t.variant === "underline" && (t.vertical ? (le += "border-r-2 -mr-[2px] rounded-none pr-4 ", B ? le += "border-primary ui-text-color " : G || (le += "border-transparent ui-text-secondary hover:ui-text-color hover:border-color-4 ")) : (le += "border-b-2 -mb-[2px] rounded-none ", B ? le += "border-primary ui-text-color " : G || (le += "border-transparent ui-text-secondary hover:ui-text-color "))), le;
-    }, q = (v) => {
+    }, W = (v) => {
       const B = String(v?.badgeVariant || "").toLowerCase();
       return B.includes("error") || B.includes("danger") || B.includes("red") ? "bg-red-500 text-white" : B.includes("success") || B.includes("green") ? "bg-green-500 text-white" : B.includes("warning") || B.includes("yellow") ? "bg-yellow-500 text-white" : B.includes("info") || B.includes("blue") ? "bg-blue-500 text-white" : B.includes("secondary") ? "bg-color-3 ui-text-color" : "bg-primary text-white";
     }, oe = i(() => {
@@ -6383,8 +6396,8 @@ const fo = {
       };
       return t.vertical ? "pl-0" : v[t.size] || v.default;
     }), E = (v) => {
-      o.value[v]?.disabled || t.disabled || (h.value = v, l("update:modelValue", v), l("change", v), c.value && Oe(() => {
-        const F = document.getElementById(`tab-${s.value}-${v}`), G = f.value;
+      o.value[v]?.disabled || t.disabled || (h.value = v, l("update:modelValue", v), l("change", v), f.value && Oe(() => {
+        const F = document.getElementById(`tab-${s.value}-${v}`), G = g.value;
         if (F && G) {
           const le = F.offsetLeft, ye = le + F.offsetWidth, R = G.scrollLeft, X = R + G.clientWidth;
           le < R ? G.scrollTo({ left: le - 8, behavior: "smooth" }) : ye > X && G.scrollTo({ left: ye - G.clientWidth + 8, behavior: "smooth" });
@@ -6425,15 +6438,15 @@ const fo = {
       }
       G !== B && (E(G), document.getElementById(`tab-${s.value}-${G}`)?.focus());
     }, A = (v) => {
-      if (!f.value || !c.value) return;
-      const B = Math.max(200, f.value.clientWidth * 0.5);
-      f.value.scrollBy({ left: v * B, behavior: "smooth" });
+      if (!g.value || !f.value) return;
+      const B = Math.max(200, g.value.clientWidth * 0.5);
+      g.value.scrollBy({ left: v * B, behavior: "smooth" });
     }, U = () => {
-      if (!f.value || !c.value) {
+      if (!g.value || !f.value) {
         k.value = !1, $.value = !1;
         return;
       }
-      const { scrollLeft: v, scrollWidth: B, clientWidth: F } = f.value;
+      const { scrollLeft: v, scrollWidth: B, clientWidth: F } = g.value;
       k.value = v > 0, $.value = v < B - F - 10;
     };
     pe(
@@ -6443,15 +6456,15 @@ const fo = {
       }
     );
     let Z = null;
-    const W = () => {
-      !f.value || !c.value || (Oe(U), f.value.addEventListener("scroll", U), typeof ResizeObserver < "u" && (Z = new ResizeObserver(U), Z.observe(f.value)));
+    const q = () => {
+      !g.value || !f.value || (Oe(U), g.value.addEventListener("scroll", U), typeof ResizeObserver < "u" && (Z = new ResizeObserver(U), Z.observe(g.value)));
     }, T = () => {
-      f.value && f.value.removeEventListener("scroll", U), Z && (Z.disconnect(), Z = null);
+      g.value && g.value.removeEventListener("scroll", U), Z && (Z.disconnect(), Z = null);
     };
-    return pe(c, (v) => {
-      T(), v && W();
+    return pe(f, (v) => {
+      T(), v && q();
     }), Me(() => {
-      c.value && W();
+      f.value && q();
     }), Pe(() => {
       T();
     }), (v, B) => (r(), a("div", {
@@ -6459,7 +6472,7 @@ const fo = {
       ref: y,
       id: s.value,
       dir: H(b) ? "rtl" : "ltr",
-      class: d([
+      class: c([
         e.vertical ? "flex flex-row gap-6" : "flex flex-col",
         e.scrollable && e.contentHeight ? e.contentHeight : "",
         e.scrollable ? "" : "h-auto"
@@ -6467,18 +6480,18 @@ const fo = {
     }, [
       m("div", {
         ref_key: "scrollContainer",
-        ref: f,
+        ref: g,
         role: "tablist",
         "aria-orientation": e.vertical ? "vertical" : "horizontal",
         "aria-label": e.ariaLabel,
-        class: d([
+        class: c([
           "relative flex-shrink-0",
-          g.value,
+          d.value,
           x.value
         ])
       }, [
         m("div", {
-          class: d([
+          class: c([
             "flex",
             e.vertical ? "flex-col space-y-1" : e.scrollable ? "flex-row whitespace-nowrap" : "flex-row flex-wrap",
             O.value
@@ -6493,7 +6506,7 @@ const fo = {
             "aria-controls": `panel-${s.value}-${G}`,
             tabindex: h.value === G ? 0 : -1,
             disabled: F.disabled || e.disabled,
-            class: d([
+            class: c([
               "relative inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
               "disabled:pointer-events-none disabled:opacity-50",
@@ -6503,17 +6516,17 @@ const fo = {
             onClick: (le) => E(G),
             onKeydown: (le) => Q(le, G)
           }, [
-            F.icon ? (r(), _(We(F.icon), {
+            F.icon ? (r(), _(qe(F.icon), {
               key: 0,
-              class: d(re.value)
+              class: c(re.value)
             }, null, 8, ["class"])) : p("", !0),
             m("span", null, I(F.label), 1),
             F.badge ? (r(), a("span", {
               key: 1,
-              class: d([
+              class: c([
                 "inline-flex items-center justify-center rounded-full text-xs font-medium",
                 ee.value,
-                q(F)
+                W(F)
               ])
             }, I(F.badge), 3)) : p("", !0),
             e.closable && !F.disabled ? (r(), a("button", {
@@ -6583,7 +6596,7 @@ const fo = {
         ])) : p("", !0)
       ], 10, Mo),
       m("div", {
-        class: d(D.value)
+        class: c(D.value)
       }, [
         (r(!0), a(ue, null, ve(o.value, (F, G) => (r(), a(ue, { key: G }, [
           !e.lazy || h.value === G ? Ee((r(), a("div", {
@@ -6592,13 +6605,13 @@ const fo = {
             role: "tabpanel",
             "aria-labelledby": `tab-${s.value}-${G}`,
             tabindex: 0,
-            class: d(["focus-visible:outline-none", oe.value])
+            class: c(["focus-visible:outline-none", oe.value])
           }, [
             M(v.$slots, `content-${G}`, { tab: F }, () => [
               he(I(F.content), 1)
             ])
           ], 10, Do)), [
-            [qe, h.value === G]
+            [We, h.value === G]
           ]) : p("", !0)
         ], 64))), 128))
       ], 2)
@@ -6665,25 +6678,25 @@ const fo = {
   },
   setup(e) {
     return (n, t) => (r(), a("div", {
-      class: d(["flex items-center justify-between gap-4", e.bg, e.border, H(Be)[e.rounded], e.padding, e.margin, e.width, e.height, e.elevation])
+      class: c(["flex items-center justify-between gap-4", e.bg, e.border, H(Be)[e.rounded], e.padding, e.margin, e.width, e.height, e.elevation])
     }, [
       M(n.$slots, "title", {}, () => [
         e.title ? (r(), a("h1", {
           key: 0,
-          class: d([n.textClass ?? "text-2xl font-semibold md:text-nowrap md:whitespace-nowrap"])
+          class: c([n.textClass ?? "text-2xl font-semibold md:text-nowrap md:whitespace-nowrap"])
         }, I(e.title), 3)) : p("", !0)
       ]),
       M(n.$slots, "default")
     ], 2));
   }
-}, qo = { class: "relative w-full overflow-auto rounded-lg border border-color-3" }, Wo = /* @__PURE__ */ Ve({
+}, Wo = { class: "relative w-full overflow-auto rounded-lg border border-color-3" }, qo = /* @__PURE__ */ Ve({
   inheritAttrs: !1,
   __name: "Table",
   props: {
     class: {}
   },
   setup(e) {
-    return (n, t) => (r(), a("div", qo, [
+    return (n, t) => (r(), a("div", Wo, [
       m("table", we({ class: "w-full caption-bottom text-sm" }, n.$attrs), [
         M(n.$slots, "default")
       ], 16)
@@ -6762,7 +6775,7 @@ const fo = {
         e.sortable ? "cursor-pointer select-none hover:text-foreground group" : ""
       ]]
     }, s.$attrs, {
-      onClick: h[0] || (h[0] = (f) => e.sortable ? l("sort") : void 0)
+      onClick: h[0] || (h[0] = (g) => e.sortable ? l("sort") : void 0)
     }), [
       m("div", Jo, [
         M(s.$slots, "default"),
@@ -6885,7 +6898,7 @@ const fo = {
   class: ""
 }, ys = {
   key: 0,
-  class: /* @__PURE__ */ d(["mt-1 text-xs", "text-start", "ui-text-secondary"])
+  class: /* @__PURE__ */ c(["mt-1 text-xs", "text-start", "ui-text-secondary"])
 }, Fe = {
   __name: "Base",
   props: {
@@ -6937,7 +6950,7 @@ const fo = {
   emits: ["update:modelValue", "focus", "blur", "change", "click:prepend", "click:append", "click:clear"],
   setup(e, { emit: n }) {
     const { language: t } = be("i18n", { language: V("en"), t: (T) => T, setLanguage: () => {
-    } }), l = it(), o = n, s = e, h = be("formContext", null), k = Pt()?.uid, $ = V(!1), y = V(!1), b = V([]), c = V(!1), g = i(() => s.focused !== void 0 ? s.focused : $.value), u = i(() => {
+    } }), l = it(), o = n, s = e, h = be("formContext", null), k = Pt()?.uid, $ = V(!1), y = V(!1), b = V([]), f = V(!1), d = i(() => s.focused !== void 0 ? s.focused : $.value), u = i(() => {
       if (s.error === !0 || s.errorMessages && Array.isArray(s.errorMessages) && s.errorMessages.length > 0) return !0;
       if (s.errorMessage && s.errorMessage !== "") {
         if (Array.isArray(s.errorMessage))
@@ -6945,10 +6958,10 @@ const fo = {
         if (typeof s.errorMessage == "string")
           return s.errorMessage.trim() !== "";
       }
-      return !!(c.value && b.value && b.value.length > 0);
+      return !!(f.value && b.value && b.value.length > 0);
     }), C = i(() => s.required ? !0 : Array.isArray(s.rules) && s.rules.includes(yt.required)), w = i(() => s.modelValue === null || s.modelValue === void 0 || s.modelValue === "" ? !1 : Array.isArray(s.modelValue) ? s.modelValue.length > 0 : (typeof s.modelValue == "boolean", !0)), z = i(() => {
       const T = [];
-      return s.errorMessages && Array.isArray(s.errorMessages) && s.errorMessages.length > 0 && T.push(...s.errorMessages), s.errorMessage && (Array.isArray(s.errorMessage) && s.errorMessage.length > 0 ? T.push(...s.errorMessage) : typeof s.errorMessage == "string" && s.errorMessage.trim() !== "" && T.push(s.errorMessage)), c.value && b.value && b.value.length > 0 && T.push(...b.value), T;
+      return s.errorMessages && Array.isArray(s.errorMessages) && s.errorMessages.length > 0 && T.push(...s.errorMessages), s.errorMessage && (Array.isArray(s.errorMessage) && s.errorMessage.length > 0 ? T.push(...s.errorMessage) : typeof s.errorMessage == "string" && s.errorMessage.trim() !== "" && T.push(s.errorMessage)), f.value && b.value && b.value.length > 0 && T.push(...b.value), T;
     });
     function x() {
       if (b.value = [], !s.rules || s.rules.length === 0) return !0;
@@ -6982,12 +6995,12 @@ const fo = {
       focus: Q,
       blur: A,
       change: (T) => o("change", T.target ? T.target.value : T)
-    }, q = i(() => g.value || w.value || s.isOpen ? "-top-[1px]" : "top-[48%]"), oe = i(() => {
+    }, W = i(() => d.value || w.value || s.isOpen ? "-top-[1px]" : "top-[48%]"), oe = i(() => {
       let T = "", v = "";
-      return s.size === "xs" ? (v = "text-xs", T = s.prepend || l.prepend ? "inset-4" : "inset-3") : s.size === "sm" ? (v = "text-sm", T = s.prepend || l.prepend ? "inset-8" : "inset-3") : s.size === "md" ? (v = "text-md", T = s.prepend || l.prepend ? "inset-10" : "inset-3") : s.size === "lg" ? (v = "text-lg", T = s.prepend || l.prepend ? "inset-12" : "inset-3") : s.size === "xl" ? (v = "text-lg", T = s.prepend || l.prepend ? "inset-14" : "inset-3") : (v = "text-sm", T = s.prepend || l.prepend ? "inset-8" : "inset-3"), (g.value || w.value || s.isOpen) && (D.value, T = "start-8", v = "text-xs"), T + " " + v;
+      return s.size === "xs" ? (v = "text-xs", T = s.prepend || l.prepend ? "inset-4" : "inset-3") : s.size === "sm" ? (v = "text-sm", T = s.prepend || l.prepend ? "inset-8" : "inset-3") : s.size === "md" ? (v = "text-md", T = s.prepend || l.prepend ? "inset-10" : "inset-3") : s.size === "lg" ? (v = "text-lg", T = s.prepend || l.prepend ? "inset-12" : "inset-3") : s.size === "xl" ? (v = "text-lg", T = s.prepend || l.prepend ? "inset-14" : "inset-3") : (v = "text-sm", T = s.prepend || l.prepend ? "inset-8" : "inset-3"), (d.value || w.value || s.isOpen) && (D.value, T = "start-8", v = "text-xs"), T + " " + v;
     }), E = i(() => {
-      const T = ["absolute flex gap-1 px-2 items-center transition-all pointer-events-none h-[1px]", oe.value, q.value];
-      return g.value || w.value || s.isOpen ? T.push("bg-inherit") : T.push("bg-transparent"), u.value ? T.push("text-error") : g.value ? T.push("border-input-focus-border") : T.push("text-input-text"), T;
+      const T = ["absolute flex gap-1 px-2 items-center transition-all pointer-events-none h-[1px]", oe.value, W.value];
+      return d.value || w.value || s.isOpen ? T.push("bg-inherit") : T.push("bg-transparent"), u.value ? T.push("text-error") : d.value ? T.push("border-input-focus-border") : T.push("text-input-text"), T;
     }), j = i(() => {
       if (s.hideDetails) return [];
       if (u.value) return z.value;
@@ -6997,13 +7010,13 @@ const fo = {
         if (typeof s.messages == "string" && s.messages.trim() !== "")
           return [s.messages];
       }
-      return s.hint && s.hint.trim() !== "" && (s.persistentHint || g.value) ? [s.hint] : [];
+      return s.hint && s.hint.trim() !== "" && (s.persistentHint || d.value) ? [s.hint] : [];
     });
     function Q(T) {
       $.value = !0, o("focus", T);
     }
     function A(T) {
-      if ($.value = !1, c.value = !0, h?.validateOn?.value) {
+      if ($.value = !1, f.value = !0, h?.validateOn?.value) {
         const v = h.validateOn.value;
         if (v === "blur" || Array.isArray(v) && v.includes("blur")) {
           const F = x();
@@ -7017,9 +7030,9 @@ const fo = {
       o("update:modelValue", T);
     }
     function Z() {
-      b.value = [], y.value = !1, c.value = !1;
+      b.value = [], y.value = !1, f.value = !1;
     }
-    const W = () => {
+    const q = () => {
       const T = s.multiple ? [] : "";
       o("update:modelValue", T), o("change", T), o("click:clear");
     };
@@ -7040,7 +7053,7 @@ const fo = {
       () => s.isOpen,
       (T, v) => {
         if (v === !0 && T === !1) {
-          c.value = !0;
+          f.value = !0;
           const B = x();
           h?.validate && h.validate(k, B, b.value);
         }
@@ -7051,10 +7064,10 @@ const fo = {
       const B = Se("Icon");
       return r(), a("div", {
         dir: O.value !== "" ? O.value : "",
-        class: d([N.value, e.margin, e.width, "group/select overflow-visible "])
+        class: c([N.value, e.margin, e.width, "group/select overflow-visible "])
       }, [
         m("div", {
-          class: d([
+          class: c([
             "relative border focus:outline-none transition cursor-pointer flex items-center justify-between gap-2 ",
             e.width,
             s.height || H(rl)[e.size],
@@ -7069,7 +7082,7 @@ const fo = {
         }, [
           e.label ? (r(), a("div", {
             key: 0,
-            class: d(E.value),
+            class: c(E.value),
             "aria-hidden": "true"
           }, [
             he(I(re.value ? re.value.label : e.label) + " ", 1),
@@ -7099,7 +7112,7 @@ const fo = {
               class: "hover:text-input-focus-border text-input-text flex items-center invisible group-hover/select:visible transition-all cursor-pointer",
               title: "Clear selection",
               type: "button",
-              onClick: ae(W, ["stop"])
+              onClick: ae(q, ["stop"])
             }, [...v[0] || (v[0] = [
               m("svg", {
                 xmlns: "http://www.w3.org/2000/svg",
@@ -7131,7 +7144,7 @@ const fo = {
         j.value.length ? (r(), a("div", ys, [
           (r(!0), a(ue, null, ve(j.value, (F, G) => (r(), a("div", {
             key: G,
-            class: d(u.value ? "text-red-500" : "")
+            class: c(u.value ? "text-red-500" : "")
           }, I(H(tt)(F, D.value, "")), 3))), 128))
         ])) : p("", !0)
       ], 10, us);
@@ -7226,61 +7239,61 @@ const fo = {
   setup(e, { emit: n }) {
     const t = e, l = n, o = i(() => Array.isArray(t.modelValue) ? t.modelValue.includes(t.value) : t.modelValue === t.trueValue), s = () => {
       if (t.disabled) return;
-      let g;
+      let d;
       if (Array.isArray(t.modelValue)) {
-        g = [...t.modelValue];
-        const u = g.indexOf(t.value);
-        u === -1 ? g.push(t.value) : g.splice(u, 1);
+        d = [...t.modelValue];
+        const u = d.indexOf(t.value);
+        u === -1 ? d.push(t.value) : d.splice(u, 1);
       } else
-        g = t.modelValue === t.trueValue ? t.falseValue : t.trueValue;
-      l("update:modelValue", g), l("change", g);
+        d = t.modelValue === t.trueValue ? t.falseValue : t.trueValue;
+      l("update:modelValue", d), l("change", d);
     }, h = i(() => {
-      const g = {
+      const d = {
         xs: "w-3.5 h-3.5",
         sm: "w-4 h-4",
         md: "w-5 h-5",
         lg: "w-6 h-6",
         xl: "w-7 h-7"
       };
-      return g[t.size] || g.md;
-    }), f = i(() => {
-      const g = {
+      return d[t.size] || d.md;
+    }), g = i(() => {
+      const d = {
         xs: "w-2.5 h-2.5",
         sm: "w-3 h-3",
         md: "w-3.5 h-3.5",
         lg: "w-4 h-4",
         xl: "w-5 h-5"
       };
-      return g[t.size] || g.md;
+      return d[t.size] || d.md;
     }), k = i(() => {
-      const g = {
+      const d = {
         xs: "text-xs",
         sm: "text-sm",
         md: "text-sm",
         lg: "text-base",
         xl: "text-lg"
       };
-      return g[t.size] || g.md;
+      return d[t.size] || d.md;
     }), $ = i(() => {
-      const g = {
+      const d = {
         xs: "text-xs",
         sm: "text-xs",
         md: "text-xs",
         lg: "text-sm",
         xl: "text-base"
       };
-      return g[t.size] || g.md;
+      return d[t.size] || d.md;
     }), y = i(() => {
-      const g = {
+      const d = {
         none: "rounded-none",
         sm: "rounded-sm",
         md: "rounded",
         lg: "rounded-lg",
         full: "rounded-full"
       };
-      return g[t.rounded] || g.md;
+      return d[t.rounded] || d.md;
     }), b = i(() => {
-      const g = {
+      const d = {
         primary: {
           checked: "bg-primary border-primary",
           unchecked: "cb-unchecked hover:border-primary"
@@ -7302,13 +7315,13 @@ const fo = {
           unchecked: "cb-unchecked hover:border-blue-500"
         }
       };
-      return g[t.color] || g.primary;
-    }), c = i(() => t.error ? o.value || t.indeterminate ? "bg-red-500 border-red-500" : "border-red-500 hover:border-red-600" : o.value || t.indeterminate ? b.value.checked : t.disabled ? "border-color-3 bg-color-2" : b.value.unchecked);
-    return (g, u) => (r(), a("div", {
-      class: d(["relative", e.margin])
+      return d[t.color] || d.primary;
+    }), f = i(() => t.error ? o.value || t.indeterminate ? "bg-red-500 border-red-500" : "border-red-500 hover:border-red-600" : o.value || t.indeterminate ? b.value.checked : t.disabled ? "border-color-3 bg-color-2" : b.value.unchecked);
+    return (d, u) => (r(), a("div", {
+      class: c(["relative", e.margin])
     }, [
       m("label", {
-        class: d([
+        class: c([
           "inline-flex items-start gap-3 cursor-pointer select-none",
           e.disabled ? "opacity-50 cursor-not-allowed" : "",
           e.labelPosition === "left" ? "flex-row-reverse" : ""
@@ -7316,11 +7329,11 @@ const fo = {
         onClick: ae(s, ["prevent"])
       }, [
         m("div", {
-          class: d([
+          class: c([
             "flex-shrink-0 flex items-center justify-center border-2 transition-all duration-200",
             h.value,
             y.value,
-            c.value,
+            f.value,
             e.disabled ? "cursor-not-allowed" : "cursor-pointer"
           ])
         }, [
@@ -7328,7 +7341,7 @@ const fo = {
             default: ne(() => [
               o.value && !e.indeterminate ? (r(), a("svg", {
                 key: 0,
-                class: d(["text-white", f.value]),
+                class: c(["text-white", g.value]),
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24"
@@ -7347,7 +7360,7 @@ const fo = {
             default: ne(() => [
               e.indeterminate ? (r(), a("svg", {
                 key: 0,
-                class: d(["text-white", f.value]),
+                class: c(["text-white", g.value]),
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24"
@@ -7363,22 +7376,22 @@ const fo = {
             _: 1
           })
         ], 2),
-        e.label || e.description || g.$slots.default ? (r(), a("div", ps, [
-          e.label || g.$slots.default ? (r(), a("span", {
+        e.label || e.description || d.$slots.default ? (r(), a("div", ps, [
+          e.label || d.$slots.default ? (r(), a("span", {
             key: 0,
-            class: d([
+            class: c([
               "ui-text-color leading-tight",
               k.value
             ])
           }, [
-            M(g.$slots, "default", {}, () => [
+            M(d.$slots, "default", {}, () => [
               he(I(e.label), 1)
             ], !0),
             e.required ? (r(), a("span", hs, "*")) : p("", !0)
           ], 2)) : p("", !0),
           e.description ? (r(), a("span", {
             key: 1,
-            class: d([
+            class: c([
               "ui-text-secondary mt-0.5",
               $.value
             ])
@@ -7389,7 +7402,7 @@ const fo = {
       e.hint && !e.error ? (r(), a("p", xs, I(e.hint), 1)) : p("", !0)
     ], 2));
   }
-}, Wt = /* @__PURE__ */ ge(ws, [["__scopeId", "data-v-744adbdb"]]), ks = ["tabindex", "onKeydown"], Ss = {
+}, qt = /* @__PURE__ */ ge(ws, [["__scopeId", "data-v-744adbdb"]]), ks = ["tabindex", "onKeydown"], Ss = {
   key: 0,
   class: "flex items-center"
 }, Cs = ["src", "alt"], $s = { class: "flex items-center gap-1 min-w-0" }, zs = {
@@ -7533,7 +7546,7 @@ const fo = {
         }
       }, C = u[t.color];
       return C && C[t.variant] ? C[t.variant] : t.color ? t.color : u.primary.default;
-    }), f = i(() => {
+    }), g = i(() => {
       const u = "font-medium";
       return t.textClass ? `${u} ${t.textClass}` : u;
     }), k = i(() => {
@@ -7564,13 +7577,13 @@ const fo = {
         large: "w-3.5 h-3.5"
       };
       return u[t.size] || u.default;
-    }), c = () => {
+    }), f = () => {
       !t.disabled && t.clickable && l("click");
-    }, g = () => {
+    }, d = () => {
       t.disabled || l("close");
     };
     return (u, C) => (r(), a("div", {
-      class: d([
+      class: c([
         "inline-flex items-center gap-2 transition-all duration-200 ease-in-out select-none",
         o.value,
         h.value,
@@ -7583,10 +7596,10 @@ const fo = {
         e.chipClass
       ]),
       tabindex: e.clickable && !e.disabled ? 0 : -1,
-      onClick: c,
+      onClick: f,
       onKeydown: [
-        Ce(c, ["enter"]),
-        Ce(ae(c, ["prevent"]), ["space"])
+        Ce(f, ["enter"]),
+        Ce(ae(f, ["prevent"]), ["space"])
       ]
     }, [
       u.$slots.prepend || e.avatar || e.prependIcon ? (r(), a("div", Ss, [
@@ -7595,13 +7608,13 @@ const fo = {
             key: 0,
             src: e.avatar,
             alt: e.avatarAlt,
-            class: d($.value)
-          }, null, 10, Cs)) : e.prependIcon ? (r(), _(We(e.prependIcon), {
+            class: c($.value)
+          }, null, 10, Cs)) : e.prependIcon ? (r(), _(qe(e.prependIcon), {
             key: 1,
-            class: d(k.value)
+            class: c(k.value)
           }, null, 8, ["class"])) : (r(), a("svg", {
             key: 2,
-            class: d(k.value),
+            class: c(k.value),
             fill: "none",
             stroke: "currentColor",
             viewBox: "0 0 24 24"
@@ -7617,7 +7630,7 @@ const fo = {
       ])) : p("", !0),
       m("div", $s, [
         m("span", {
-          class: d(["truncate", f.value])
+          class: c(["truncate", g.value])
         }, [
           M(u.$slots, "default", {}, () => [
             he(I(e.label), 1)
@@ -7629,19 +7642,19 @@ const fo = {
           e.closable ? (r(), a("button", {
             key: 0,
             type: "button",
-            class: d([
+            class: c([
               "inline-flex items-center justify-center rounded-full transition-colors duration-200 hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-offset-1",
               y.value
             ]),
             disabled: e.disabled,
-            onClick: ae(g, ["stop"]),
+            onClick: ae(d, ["stop"]),
             onKeydown: [
-              Ce(ae(g, ["stop"]), ["enter"]),
-              Ce(ae(g, ["stop", "prevent"]), ["space"])
+              Ce(ae(d, ["stop"]), ["enter"]),
+              Ce(ae(d, ["stop", "prevent"]), ["space"])
             ]
           }, [
             (r(), a("svg", {
-              class: d(b.value),
+              class: c(b.value),
               fill: "none",
               stroke: "currentColor",
               viewBox: "0 0 24 24"
@@ -7653,9 +7666,9 @@ const fo = {
                 d: "M6 18L18 6M6 6l12 12"
               }, null, -1)
             ])], 2))
-          ], 42, Bs)) : e.appendIcon ? (r(), _(We(e.appendIcon), {
+          ], 42, Bs)) : e.appendIcon ? (r(), _(qe(e.appendIcon), {
             key: 1,
-            class: d(k.value)
+            class: c(k.value)
           }, null, 8, ["class"])) : p("", !0)
         ], !0)
       ])) : p("", !0)
@@ -7774,14 +7787,14 @@ const fo = {
         evenly: "justify-evenly"
       };
       return y[t.justify] || y.start;
-    }), h = (y, b) => typeof y == "object" && y[t.itemKey] ? y[t.itemKey] : typeof y == "object" && y.id ? y.id : b, f = (y) => typeof y == "string" ? y : typeof y == "object" ? y[t.itemText] || y.text || y.label || y.name || "" : String(y), k = (y, b) => {
+    }), h = (y, b) => typeof y == "object" && y[t.itemKey] ? y[t.itemKey] : typeof y == "object" && y.id ? y.id : b, g = (y) => typeof y == "string" ? y : typeof y == "object" ? y[t.itemText] || y.text || y.label || y.name || "" : String(y), k = (y, b) => {
       l("chip-click", { groupName: t.groupName, chip: y, index: b });
     }, $ = (y, b) => {
-      const c = [...t.chips];
-      c.splice(b, 1), l("chip-close", { chip: y, index: b }), l("update:chips", c);
+      const f = [...t.chips];
+      f.splice(b, 1), l("chip-close", { chip: y, index: b }), l("update:chips", f);
     };
     return (y, b) => (r(), a("div", {
-      class: d([
+      class: c([
         "flex flex-wrap",
         o.value,
         s.value,
@@ -7790,46 +7803,46 @@ const fo = {
       role: "group",
       "aria-label": e.ariaLabel
     }, [
-      (r(!0), a(ue, null, ve(e.chips, (c, g) => (r(), _(H(Kt), {
-        key: h(c, g),
-        label: f(c),
-        variant: c.variant || e.variant,
-        color: c.color || e.color,
-        size: c.size || e.size,
-        rounded: c.rounded || e.rounded,
-        clickable: c.clickable !== void 0 ? c.clickable : e.clickable,
-        closable: c.closable !== void 0 ? c.closable : e.closable,
-        disabled: c.disabled || e.disabled,
-        avatar: c.avatar,
-        "avatar-alt": c.avatarAlt,
-        "prepend-icon": c.prependIcon,
-        "append-icon": c.appendIcon,
-        "chip-class": c.chipClass || e.chipClass,
-        "text-class": c.textClass || e.textClass,
-        "bg-color": c.bgColor || e.bgColor,
-        "text-color": c.textColor || e.textColor,
-        "border-color": c.borderColor || e.borderColor,
-        onClick: (u) => k(c, g),
-        onClose: (u) => $(c, g)
+      (r(!0), a(ue, null, ve(e.chips, (f, d) => (r(), _(H(Kt), {
+        key: h(f, d),
+        label: g(f),
+        variant: f.variant || e.variant,
+        color: f.color || e.color,
+        size: f.size || e.size,
+        rounded: f.rounded || e.rounded,
+        clickable: f.clickable !== void 0 ? f.clickable : e.clickable,
+        closable: f.closable !== void 0 ? f.closable : e.closable,
+        disabled: f.disabled || e.disabled,
+        avatar: f.avatar,
+        "avatar-alt": f.avatarAlt,
+        "prepend-icon": f.prependIcon,
+        "append-icon": f.appendIcon,
+        "chip-class": f.chipClass || e.chipClass,
+        "text-class": f.textClass || e.textClass,
+        "bg-color": f.bgColor || e.bgColor,
+        "text-color": f.textColor || e.textColor,
+        "border-color": f.borderColor || e.borderColor,
+        onClick: (u) => k(f, d),
+        onClose: (u) => $(f, d)
       }, Xe({ _: 2 }, [
         y.$slots.chip ? {
           name: "default",
           fn: ne((u) => [
-            M(y.$slots, "chip", we({ ref_for: !0 }, { ...u, chip: c, index: g }), void 0, !0)
+            M(y.$slots, "chip", we({ ref_for: !0 }, { ...u, chip: f, index: d }), void 0, !0)
           ]),
           key: "0"
         } : void 0,
         y.$slots.prepend ? {
           name: "prepend",
           fn: ne((u) => [
-            M(y.$slots, "prepend", we({ ref_for: !0 }, { ...u, chip: c, index: g }), void 0, !0)
+            M(y.$slots, "prepend", we({ ref_for: !0 }, { ...u, chip: f, index: d }), void 0, !0)
           ]),
           key: "1"
         } : void 0,
         y.$slots.append ? {
           name: "append",
           fn: ne((u) => [
-            M(y.$slots, "append", we({ ref_for: !0 }, { ...u, chip: c, index: g }), void 0, !0)
+            M(y.$slots, "append", we({ ref_for: !0 }, { ...u, chip: f, index: d }), void 0, !0)
           ]),
           key: "2"
         } : void 0
@@ -7837,7 +7850,7 @@ const fo = {
     ], 10, Vs));
   }
 }, Gt = /* @__PURE__ */ ge(Ts, [["__scopeId", "data-v-045fbbbb"]]), Ms = {
-  class: /* @__PURE__ */ d(["flex-1", "flex", "items-center", "gap-2", "justify-between", "w-full", "h-full"])
+  class: /* @__PURE__ */ c(["flex-1", "flex", "items-center", "gap-2", "justify-between", "w-full", "h-full"])
 }, Ls = ["placeholder", "disabled", "readonly", "onBlur"], As = {
   dir: "ltr",
   class: "ui-dp-ltr"
@@ -7911,7 +7924,7 @@ const fo = {
   setup(e, { expose: n, emit: t }) {
     const l = t, o = e, s = be("parentDir", ""), h = be("parentLang", "");
     be("formContext", null);
-    const f = i(() => o.dir || s), k = i(() => o.lang || h), $ = i(() => o.enableTimePicker !== void 0 ? o.enableTimePicker : o.type === "datetime" || o.type === "datetime-local"), y = /^\d{4}-\d{2}-\d{2}$/, b = (R) => {
+    const g = i(() => o.dir || s), k = i(() => o.lang || h), $ = i(() => o.enableTimePicker !== void 0 ? o.enableTimePicker : o.type === "datetime" || o.type === "datetime-local"), y = /^\d{4}-\d{2}-\d{2}$/, b = (R) => {
       if (R instanceof Date) return isNaN(R.getTime()) ? null : R;
       if (R == null || R === "") return null;
       if (typeof R == "string" && y.test(R)) {
@@ -7920,24 +7933,24 @@ const fo = {
       }
       const X = new Date(R);
       return isNaN(X.getTime()) ? null : X;
-    }, c = (R) => {
+    }, f = (R) => {
       const X = b(R);
       if (!X) return null;
       const ie = (ke) => String(ke).padStart(2, "0");
       return `${X.getFullYear()}-${ie(X.getMonth() + 1)}-${ie(X.getDate())}`;
-    }, g = (R) => $.value ? R : c(R), u = i(() => {
+    }, d = (R) => $.value ? R : f(R), u = i(() => {
       const R = ["modelValue", "label", "dir", "placeholder", "prepend", "append", "disabled", "readonly", "required", "clearable", "errorMessages", "rounded", "size", "border", "textColor", "bg", "width", "hint", "lang", "rules", "error", "errorMessage", "messages", "hideDetails", "id", "height", "margin", "hover", "focus", "bgColorVariant", "borderColorVariant", "textColorVariant", "labelTextSize", "iconType", "labelTextColor"], X = {};
       return R.forEach((ie) => {
         ie in o && (X[ie] = o[ie]);
       }), X;
-    }), C = V(!1), w = V(o.modelValue), z = V(""), x = V(null), O = V(null), D = V(null), N = V(!1), re = V(!1), ee = V({ position: "fixed", zIndex: 9999 }), { sync: S, isRtl: q, teleportAttrs: oe } = rt(O, () => ({ dir: f.value, lang: k.value })), E = () => {
+    }), C = V(!1), w = V(o.modelValue), z = V(""), x = V(null), O = V(null), D = V(null), N = V(!1), re = V(!1), ee = V({ position: "fixed", zIndex: 9999 }), { sync: S, isRtl: W, teleportAttrs: oe } = rt(O, () => ({ dir: g.value, lang: k.value })), E = () => {
       if (!O.value) return;
       S();
       const R = O.value.getBoundingClientRect();
       ee.value = {
         position: "fixed",
         top: `${R.bottom + 4}px`,
-        ...q.value ? { right: `${document.documentElement.clientWidth - R.right}px` } : { left: `${R.left}px` },
+        ...W.value ? { right: `${document.documentElement.clientWidth - R.right}px` } : { left: `${R.left}px` },
         zIndex: 9999
       };
     }, j = () => {
@@ -7977,7 +7990,7 @@ const fo = {
       });
     });
     const Z = (R) => {
-    }, W = (R) => {
+    }, q = (R) => {
       N.value = !0, z.value = R.target.value;
       const X = o.format.includes("/") ? "/" : o.format.includes("-") ? "-" : "/", ie = z.value.split(" ")[0].split(X);
       if (ie.length === 3 && ie.every((ke) => ke.length > 0)) {
@@ -8001,10 +8014,10 @@ const fo = {
         return;
       }
       const X = A(z.value, o.format);
-      X && !isNaN(X.getTime()) ? (z.value = Q(X, o.format), l("update:modelValue", g(X)), l("change", g(X)), w.value = X) : z.value = U.value;
+      X && !isNaN(X.getTime()) ? (z.value = Q(X, o.format), l("update:modelValue", d(X)), l("change", d(X)), w.value = X) : z.value = U.value;
     }, B = (R) => {
       w.value = R;
-      const X = o.range && Array.isArray(R) ? R.map(g) : g(R);
+      const X = o.range && Array.isArray(R) ? R.map(d) : d(R);
       l("update:modelValue", X), l("change", X), o.range ? Array.isArray(R) && R[0] && R[1] && (z.value = `${Q(R[0], o.format)} - ${Q(R[1], o.format)}`, o.closeOnSelect && F()) : (z.value = Q(R, o.format), o.closeOnSelect && F());
     }, F = () => {
       C.value && (C.value = !1, l("close"));
@@ -8023,13 +8036,13 @@ const fo = {
     }), (R, X) => Ee((r(), a("div", {
       ref_key: "containerRef",
       ref: O,
-      class: d(["relative", e.width, e.margin])
+      class: c(["relative", e.width, e.margin])
     }, [
       Y(H(Fe), we(u.value, {
         "model-value": U.value,
         "onUpdate:modelValue": Z,
         "onClick:clear": ye,
-        dir: f.value,
+        dir: g.value,
         lang: k.value,
         label: e.label,
         prepend: e.prepend || "calendar",
@@ -8060,7 +8073,7 @@ const fo = {
               placeholder: re.value ? e.placeholder : "",
               disabled: e.disabled,
               readonly: e.range,
-              class: d([
+              class: c([
                 "w-full bg-transparent outline-none border-none",
                 "placeholder:text-gray-400",
                 "focus:outline-none",
@@ -8068,7 +8081,7 @@ const fo = {
               ]),
               onClick: X[1] || (X[1] = ae(() => {
               }, ["stop"])),
-              onInput: W,
+              onInput: q,
               onFocus: T,
               onBlur: (ze) => {
                 v(), ke.blur(ze);
@@ -8134,7 +8147,7 @@ const fo = {
 }, Us = {
   key: 0,
   class: "w-10 h-10 overflow-hidden rounded-md border border-color-2 flex-shrink-0"
-}, Hs = ["src"], Fs = { class: "min-w-0" }, qs = { class: "text-sm text-input-text truncate" }, Ws = { class: "text-xs text-input-text opacity-80" }, Ks = ["onClick"], Gs = {
+}, Hs = ["src"], Fs = { class: "min-w-0" }, Ws = { class: "text-sm text-input-text truncate" }, qs = { class: "text-xs text-input-text opacity-80" }, Ks = ["onClick"], Gs = {
   __name: "FileUpload",
   props: {
     modelValue: { type: Array, default: () => [] },
@@ -8162,14 +8175,14 @@ const fo = {
   },
   emits: ["update:modelValue", "change", "error", "select", "drop", "remove"],
   setup(e, { emit: n }) {
-    const t = e, l = n, o = V(null), s = V(!0), h = V(""), f = V([]), k = V([]), $ = i(() => {
+    const t = e, l = n, o = V(null), s = V(!0), h = V(""), g = V([]), k = V([]), $ = i(() => {
       const E = Array.isArray(t.errorMessages) ? t.errorMessages : [], j = Array.isArray(k.value) ? k.value : [];
       return [...E, ...j];
     });
     pe(
       () => t.modelValue,
       (E) => {
-        f.value = y(E);
+        g.value = y(E);
       },
       { immediate: !0 }
     );
@@ -8179,12 +8192,12 @@ const fo = {
     function b() {
       return Math.random().toString(36).slice(2);
     }
-    const c = i(() => [
+    const f = i(() => [
       "w-full h-full flex items-center justify-between",
       "gap-2 sm:gap-3 px-2 sm:px-3",
       "cursor-pointer select-none transition",
       "bg-input-background"
-    ]), g = i(() => {
+    ]), d = i(() => {
       const E = t.accept && t.accept.length ? t.accept : "any file";
       return `${t.multiple ? "Upload multiple " : "Upload "}(${E}) • Max ${t.maxSizeMB}MB each`;
     });
@@ -8213,20 +8226,20 @@ const fo = {
     function D(E) {
       k.value = [];
       const j = [], Q = t.maxSizeMB * 1024 * 1024, A = S(t.accept);
-      for (const W of E) {
-        if (W.size > Q) {
-          k.value.push(`${W.name} exceeds ${t.maxSizeMB}MB`), l("error", { type: "size", file: W });
+      for (const q of E) {
+        if (q.size > Q) {
+          k.value.push(`${q.name} exceeds ${t.maxSizeMB}MB`), l("error", { type: "size", file: q });
           continue;
         }
-        if (A.size && !q(W, A)) {
-          k.value.push(`${W.name} type not allowed`), l("error", { type: "type", file: W });
+        if (A.size && !W(q, A)) {
+          k.value.push(`${q.name} type not allowed`), l("error", { type: "type", file: q });
           continue;
         }
-        j.push(W);
+        j.push(q);
       }
       if (!j.length) return;
-      const U = j.map((W) => ({ file: W, preview: N(W), _id: b() })), Z = t.multiple ? f.value.concat(U) : U.slice(0, 1);
-      f.value = Z, l("select", j), l("update:modelValue", Z.map((W) => ({ file: W.file, preview: W.preview }))), l("change", Z.map((W) => W.file));
+      const U = j.map((q) => ({ file: q, preview: N(q), _id: b() })), Z = t.multiple ? g.value.concat(U) : U.slice(0, 1);
+      g.value = Z, l("select", j), l("update:modelValue", Z.map((q) => ({ file: q.file, preview: q.preview }))), l("change", Z.map((q) => q.file));
     }
     function N(E) {
       if (!re(E)) return null;
@@ -8240,20 +8253,20 @@ const fo = {
       return /^image\//.test(E.type);
     }
     function ee(E) {
-      const j = f.value.splice(E, 1);
-      l("remove", j[0]?.file), l("update:modelValue", f.value.map((Q) => ({ file: Q.file, preview: Q.preview }))), l("change", f.value.map((Q) => Q.file));
+      const j = g.value.splice(E, 1);
+      l("remove", j[0]?.file), l("update:modelValue", g.value.map((Q) => ({ file: Q.file, preview: Q.preview }))), l("change", g.value.map((Q) => Q.file));
     }
     function S(E) {
       const j = /* @__PURE__ */ new Set();
       return E && E.split(",").map((Q) => Q.trim()).filter(Boolean).forEach((Q) => j.add(Q.toLowerCase())), j;
     }
-    function q(E, j) {
+    function W(E, j) {
       if (!j || !j.size) return !0;
       const Q = E.type.toLowerCase(), A = E.name.toLowerCase().split(".").pop();
       for (const U of j)
         if (U.includes("/")) {
-          const [Z, W] = U.split("/"), [T, v] = Q.split("/");
-          if (W === "*") {
+          const [Z, q] = U.split("/"), [T, v] = Q.split("/");
+          if (q === "*") {
             if (Z === T) return !0;
           } else if (U === Q)
             return !0;
@@ -8269,7 +8282,7 @@ const fo = {
     return (E, j) => {
       const Q = Se("Icon"), A = Se("Button");
       return r(), a("div", {
-        class: d([h.value, e.width])
+        class: c([h.value, e.width])
       }, [
         Y(H(Fe), we(E.$props, {
           "persistent-hint": !!e.hint,
@@ -8279,7 +8292,7 @@ const fo = {
         }), {
           control: ne(({ attrs: U }) => [
             m("div", {
-              class: d(c.value),
+              class: c(f.value),
               "aria-disabled": e.disabled,
               role: "button",
               tabindex: "0",
@@ -8316,7 +8329,7 @@ const fo = {
                     m("span", { class: "font-medium" }, "Click to upload"),
                     he(" or drag and drop ")
                   ], -1)),
-                  m("div", Ns, I(g.value), 1)
+                  m("div", Ns, I(d.value), 1)
                 ])
               ]),
               Y(A, {
@@ -8335,10 +8348,10 @@ const fo = {
           ]),
           _: 1
         }, 16, ["persistent-hint", "error", "is-open"]),
-        f.value.length ? (r(), a("div", Rs, [
-          (r(!0), a(ue, null, ve(f.value, (U, Z) => (r(), a("div", {
+        g.value.length ? (r(), a("div", Rs, [
+          (r(!0), a(ue, null, ve(g.value, (U, Z) => (r(), a("div", {
             key: U._id,
-            class: d(["flex items-center gap-3 p-2 border bg-color-1 ", e.border, e.rounded ? H(Be)[e.rounded] : "rounded-md"])
+            class: c(["flex items-center gap-3 p-2 border bg-color-1 ", e.border, e.rounded ? H(Be)[e.rounded] : "rounded-md"])
           }, [
             e.showPreview && re(U.file) ? (r(), a("div", Us, [
               m("img", {
@@ -8349,13 +8362,13 @@ const fo = {
               }, null, 8, Hs)
             ])) : p("", !0),
             m("div", Fs, [
-              m("div", qs, I(U.file.name), 1),
-              m("div", Ws, I(oe(U.file.size)), 1)
+              m("div", Ws, I(U.file.name), 1),
+              m("div", qs, I(oe(U.file.size)), 1)
             ]),
             m("button", {
               type: "button",
               class: "text-input-text hover:text-input-focus",
-              onClick: (W) => ee(Z)
+              onClick: (q) => ee(Z)
             }, [...j[2] || (j[2] = [
               m("svg", {
                 xmlns: "http://www.w3.org/2000/svg",
@@ -8438,12 +8451,12 @@ const fo = {
   },
   emits: ["update:modelValue", "change", "blur", "focus"],
   setup(e, { expose: n, emit: t }) {
-    const l = t, o = e, s = be("parentDir", ""), h = be("parentLang", ""), f = i(() => o.dir || s), k = i(() => o.lang || h), $ = i(() => {
+    const l = t, o = e, s = be("parentDir", ""), h = be("parentLang", ""), g = i(() => o.dir || s), k = i(() => o.lang || h), $ = i(() => {
       const v = ["modelValue", "label", "dir", "placeholder", "prepend", "append", "disabled", "readonly", "required", "clearable", "errorMessages", "rounded", "size", "border", "textColor", "bg", "width", "hint", "lang", "rules", "error", "errorMessage", "messages", "hideDetails", "id", "height", "margin", "hover", "focus", "bgColorVariant", "borderColorVariant", "textColorVariant", "labelTextSize", "iconType", "labelTextColor"], B = {};
       return v.forEach((F) => {
         F in o && (B[F] = o[F]);
       }), B;
-    }), y = V(null), b = V(!1), c = V(null), g = V(null), u = i(() => {
+    }), y = V(null), b = V(!1), f = V(null), d = V(null), u = i(() => {
       if (o.modelValue === null || o.modelValue === "" || o.modelValue === void 0)
         return null;
       const v = parseFloat(o.modelValue);
@@ -8486,7 +8499,7 @@ const fo = {
         return;
       const B = N(v);
       b.value || Q(B);
-    }, q = (v) => {
+    }, W = (v) => {
       b.value = !1;
       const B = v.target.value;
       let F = N(B);
@@ -8495,7 +8508,7 @@ const fo = {
       b.value = !0, l("focus", v);
     }, E = (v) => {
       if (o.disabled || o.readonly) return;
-      v.key === "ArrowUp" ? (v.preventDefault(), A()) : v.key === "ArrowDown" ? (v.preventDefault(), U()) : v.key === "Enter" && q(v);
+      v.key === "ArrowUp" ? (v.preventDefault(), A()) : v.key === "ArrowDown" ? (v.preventDefault(), U()) : v.key === "Enter" && W(v);
       const B = ["Backspace", "Delete", "Tab", "Escape", "Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"], F = /^[0-9]$/.test(v.key), G = v.key === o.decimalSeparator || v.key === ".", le = v.key === "-" && o.allowNegative, ye = v.ctrlKey || v.metaKey;
       !B.includes(v.key) && !F && !G && !le && !ye && v.preventDefault();
     }, j = (v) => {
@@ -8511,13 +8524,13 @@ const fo = {
       let v = (u.value ?? 0) - o.step;
       v = re(v), v = ee(v), l("update:modelValue", v), l("change", v);
     }, Z = (v) => {
-      o.disabled || o.readonly || (g.value = setTimeout(() => {
-        c.value = setInterval(() => {
+      o.disabled || o.readonly || (d.value = setTimeout(() => {
+        f.value = setInterval(() => {
           v === "increment" ? A() : U();
         }, 75);
       }, 400));
-    }, W = () => {
-      g.value && (clearTimeout(g.value), g.value = null), c.value && (clearInterval(c.value), c.value = null);
+    }, q = () => {
+      d.value && (clearTimeout(d.value), d.value = null), f.value && (clearInterval(f.value), f.value = null);
     }, T = () => {
       l("update:modelValue", null), l("change", null);
     };
@@ -8533,7 +8546,7 @@ const fo = {
         "model-value": O.value,
         "onUpdate:modelValue": S,
         "onClick:clear": T,
-        dir: f.value,
+        dir: g.value,
         lang: k.value,
         readonly: e.readonly,
         disabled: e.disabled,
@@ -8546,7 +8559,7 @@ const fo = {
               m("button", {
                 type: "button",
                 disabled: e.disabled || w.value,
-                class: d([
+                class: c([
                   "flex-1 flex items-center justify-center transition-colors",
                   "hover:bg-color-3 border-b border-color-3",
                   x.value.stackedButton,
@@ -8554,8 +8567,8 @@ const fo = {
                 ]),
                 onClick: A,
                 onMousedown: B[4] || (B[4] = (ye) => Z("increment")),
-                onMouseup: W,
-                onMouseleave: W
+                onMouseup: q,
+                onMouseleave: q
               }, [
                 Y(F, {
                   name: "chevron-up",
@@ -8565,7 +8578,7 @@ const fo = {
               m("button", {
                 type: "button",
                 disabled: e.disabled || C.value,
-                class: d([
+                class: c([
                   "flex-1 flex items-center justify-center transition-colors",
                   "hover:bg-color-3",
                   x.value.stackedButton,
@@ -8573,8 +8586,8 @@ const fo = {
                 ]),
                 onClick: U,
                 onMousedown: B[5] || (B[5] = (ye) => Z("decrement")),
-                onMouseup: W,
-                onMouseleave: W
+                onMouseup: q,
+                onMouseleave: q
               }, [
                 Y(F, {
                   name: "chevron-down",
@@ -8584,7 +8597,7 @@ const fo = {
             ])) : p("", !0),
             e.prefix ? (r(), a("span", {
               key: 1,
-              class: d(["ui-text-secondary select-none", x.value.affix])
+              class: c(["ui-text-secondary select-none", x.value.affix])
             }, I(e.prefix), 3)) : p("", !0),
             m("input", {
               ref_key: "inputRef",
@@ -8595,7 +8608,7 @@ const fo = {
               placeholder: D.value,
               disabled: e.disabled,
               readonly: e.readonly,
-              class: d([
+              class: c([
                 "flex-1 w-full bg-transparent outline-none border-none",
                 "placeholder:text-gray-400",
                 z.value,
@@ -8604,7 +8617,7 @@ const fo = {
               ]),
               onInput: B[6] || (B[6] = (ye) => S(ye.target.value)),
               onBlur: (ye) => {
-                q(ye), le.blur?.(ye);
+                W(ye), le.blur?.(ye);
               },
               onFocus: (ye) => {
                 oe(ye), le.focus?.(ye);
@@ -8614,13 +8627,13 @@ const fo = {
             }, null, 42, ei),
             e.suffix ? (r(), a("span", {
               key: 2,
-              class: d(["ui-text-secondary select-none", x.value.affix])
+              class: c(["ui-text-secondary select-none", x.value.affix])
             }, I(e.suffix), 3)) : p("", !0),
             e.showControls && e.controlsPosition === "stacked-right" ? (r(), a("div", ti, [
               m("button", {
                 type: "button",
                 disabled: e.disabled || w.value,
-                class: d([
+                class: c([
                   "flex-1 flex items-center justify-center transition-colors",
                   "hover:bg-color-3 border-b border-color-3",
                   x.value.stackedButton,
@@ -8628,8 +8641,8 @@ const fo = {
                 ]),
                 onClick: A,
                 onMousedown: B[7] || (B[7] = (ye) => Z("increment")),
-                onMouseup: W,
-                onMouseleave: W
+                onMouseup: q,
+                onMouseleave: q
               }, [
                 Y(F, {
                   name: "chevron-up",
@@ -8639,7 +8652,7 @@ const fo = {
               m("button", {
                 type: "button",
                 disabled: e.disabled || C.value,
-                class: d([
+                class: c([
                   "flex-1 flex items-center justify-center transition-colors",
                   "hover:bg-color-3",
                   x.value.stackedButton,
@@ -8647,8 +8660,8 @@ const fo = {
                 ]),
                 onClick: U,
                 onMousedown: B[8] || (B[8] = (ye) => Z("decrement")),
-                onMouseup: W,
-                onMouseleave: W
+                onMouseup: q,
+                onMouseleave: q
               }, [
                 Y(F, {
                   name: "chevron-down",
@@ -8666,7 +8679,7 @@ const fo = {
             m("button", {
               type: "button",
               disabled: e.disabled || C.value,
-              class: d([
+              class: c([
                 "flex items-center justify-center transition-colors",
                 "hover:bg-color-3 rounded-l",
                 x.value.button,
@@ -8674,10 +8687,10 @@ const fo = {
               ]),
               onClick: U,
               onMousedown: B[0] || (B[0] = (G) => Z("decrement")),
-              onMouseup: W,
-              onMouseleave: W,
+              onMouseup: q,
+              onMouseleave: q,
               onTouchstart: B[1] || (B[1] = ae((G) => Z("decrement"), ["prevent"])),
-              onTouchend: W
+              onTouchend: q
             }, [
               Y(F, {
                 name: "minus",
@@ -8693,7 +8706,7 @@ const fo = {
             m("button", {
               type: "button",
               disabled: e.disabled || w.value,
-              class: d([
+              class: c([
                 "flex items-center justify-center transition-colors",
                 "hover:bg-color-3 rounded-r",
                 x.value.button,
@@ -8701,10 +8714,10 @@ const fo = {
               ]),
               onClick: A,
               onMousedown: B[2] || (B[2] = (G) => Z("increment")),
-              onMouseup: W,
-              onMouseleave: W,
+              onMouseup: q,
+              onMouseleave: q,
               onTouchstart: B[3] || (B[3] = ae((G) => Z("increment"), ["prevent"])),
-              onTouchend: W
+              onTouchend: q
             }, [
               Y(F, {
                 name: "plus",
@@ -8783,12 +8796,12 @@ const fo = {
     "enter"
   ],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), f = i(() => l.lang || s), k = V(!1), $ = i(() => k.value ? "text" : "password"), y = i(() => {
+    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), g = i(() => l.lang || s), k = V(!1), $ = i(() => k.value ? "text" : "password"), y = i(() => {
       const ee = ["label", "hint", "persistentHint", "disabled", "readonly", "required", "error", "errorMessages", "clearable", "size", "id", "prepend", "append", "isOpen", "bg", "border", "textColor", "rounded", "dir", "lang", "width", "rules", "errorMessage", "messages", "hideDetails", "height", "margin", "hover", "focus", "bgColorVariant", "borderColorVariant", "textColorVariant", "labelTextSize", "iconType", "labelTextColor"], S = {};
-      return ee.forEach((q) => {
-        q in l && (S[q] = l[q]);
+      return ee.forEach((W) => {
+        W in l && (S[W] = l[W]);
       }), S;
-    }), b = t, c = V(null), g = V(null), u = V(!1), C = i(() => l.id || `input-${Math.random().toString(36).substr(2, 9)}`), w = i(() => [
+    }), b = t, f = V(null), d = V(null), u = V(!1), C = i(() => l.id || `input-${Math.random().toString(36).substr(2, 9)}`), w = i(() => [
       "w-full bg-transparent outline-none border-none",
       "placeholder:text-gray-400",
       "focus:outline-none"
@@ -8802,16 +8815,16 @@ const fo = {
     }, D = (ee) => {
       b("enter", l.modelValue);
     }, N = () => {
-      b("update:modelValue", ""), b("clear"), c.value?.focus();
+      b("update:modelValue", ""), b("clear"), f.value?.focus();
     };
     return n({ focus: () => {
-      c.value?.focus();
+      f.value?.focus();
     }, clear: N }), (ee, S) => {
-      const q = Se("Icon");
+      const W = Se("Icon");
       return r(), a("div", {
         ref_key: "containerRef",
-        ref: g,
-        class: d(["relative", e.containerClass, e.width])
+        ref: d,
+        class: c(["relative", e.containerClass, e.width])
       }, [
         Y(H(Fe), we(y.value, {
           "model-value": e.modelValue,
@@ -8835,7 +8848,7 @@ const fo = {
           "text-color": e.textColor,
           rounded: e.rounded,
           dir: h.value,
-          lang: f.value,
+          lang: g.value,
           width: e.width,
           rules: e.rules
         }), Xe({
@@ -8844,7 +8857,7 @@ const fo = {
               e.prefix ? (r(), a("span", oi, I(e.prefix), 1)) : p("", !0),
               m("input", we({
                 ref_key: "inputRef",
-                ref: c
+                ref: f
               }, oe, bt(E, !0), {
                 type: e.type === "password" ? $.value : e.type,
                 value: e.modelValue,
@@ -8863,14 +8876,14 @@ const fo = {
           e.loading || e.type === "password" ? {
             name: "append",
             fn: ne(() => [
-              e.type === "password" && k.value ? (r(), _(q, {
+              e.type === "password" && k.value ? (r(), _(W, {
                 key: 0,
                 onClick: S[0] || (S[0] = (oe) => k.value = !1),
                 size: H(Re)[e.size],
                 name: "eye",
                 type: e.iconType == "outline" ? "outline" : "solid"
               }, null, 8, ["size", "type"])) : p("", !0),
-              e.type === "password" && !k.value ? (r(), _(q, {
+              e.type === "password" && !k.value ? (r(), _(W, {
                 key: 1,
                 onClick: S[1] || (S[1] = (oe) => k.value = !0),
                 size: H(Re)[e.size],
@@ -8950,15 +8963,15 @@ const fo = {
     "enter"
   ],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), f = i(() => l.lang || s), k = t, $ = V(null), y = V(null), b = V(!1);
-    let c = null;
-    const g = i(() => l.id || `search-${Math.random().toString(36).substr(2, 9)}`), u = i(() => [
+    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), g = i(() => l.lang || s), k = t, $ = V(null), y = V(null), b = V(!1);
+    let f = null;
+    const d = i(() => l.id || `search-${Math.random().toString(36).substr(2, 9)}`), u = i(() => [
       "w-full bg-transparent outline-none border-none",
       "placeholder:text-gray-400",
       "focus:outline-none"
     ]), C = (N) => {
       const re = N.target.value;
-      k("update:modelValue", re), clearTimeout(c), c = setTimeout(() => {
+      k("update:modelValue", re), clearTimeout(f), f = setTimeout(() => {
         k("input", re), k("search", re);
       }, l.debounce);
     }, w = (N) => {
@@ -8973,11 +8986,11 @@ const fo = {
       $.value?.focus();
     };
     return Pe(() => {
-      clearTimeout(c);
+      clearTimeout(f);
     }), n({ focus: D, clear: O }), (N, re) => (r(), a("div", {
       ref_key: "containerRef",
       ref: y,
-      class: d(["relative", e.containerClass, e.width])
+      class: c(["relative", e.containerClass, e.width])
     }, [
       Y(H(Fe), {
         "model-value": e.modelValue,
@@ -8992,7 +9005,7 @@ const fo = {
         "error-message": e.errorMessage,
         clearable: e.clearable && !e.loading,
         size: e.size,
-        id: g.value,
+        id: d.value,
         prepend: e.prepend,
         append: e.append,
         "is-open": b.value,
@@ -9002,7 +9015,7 @@ const fo = {
         "text-color": e.textColor,
         rounded: e.rounded,
         dir: h.value,
-        lang: f.value,
+        lang: g.value,
         width: e.width,
         rules: e.rules
       }, Xe({
@@ -9052,19 +9065,19 @@ const fo = {
     ], 2));
   }
 }, fi = /* @__PURE__ */ ge(ci, [["__scopeId", "data-v-d672028c"]]), gi = {
-  class: /* @__PURE__ */ d(["flex", "items-center", "gap-2", "justify-between", "w-full", "h-full"])
+  class: /* @__PURE__ */ c(["flex", "items-center", "gap-2", "justify-between", "w-full", "h-full"])
 }, mi = ["id", "disabled", "required", "dir", "placeholder"], vi = {
   key: 0,
-  class: /* @__PURE__ */ d(["absolute start-0 end-8 px-3 truncate pointer-events-none text-gray-400"])
+  class: /* @__PURE__ */ c(["absolute start-0 end-8 px-3 truncate pointer-events-none text-gray-400"])
 }, yi = {
   key: 1,
-  class: /* @__PURE__ */ d(["absolute start-0 end-8 px-3 truncate pointer-events-none"])
+  class: /* @__PURE__ */ c(["absolute start-0 end-8 px-3 truncate pointer-events-none"])
 }, pi = {
   key: 2,
   class: "absolute inset-y-0 start-3 end-14 flex items-center gap-1 overflow-hidden"
 }, hi = { class: "truncate max-w-[100px]" }, bi = { class: "p-1.5" }, xi = {
   key: 0,
-  class: /* @__PURE__ */ d(["px-2.5 py-1.5 ui-text-secondary text-center text-sm rounded-lg"])
+  class: /* @__PURE__ */ c(["px-2.5 py-1.5 ui-text-secondary text-center text-sm rounded-lg"])
 }, wi = ["onMousedown"], ki = { class: "flex items-center gap-2 w-full" }, Si = {
   key: 1,
   class: "flex-1"
@@ -9126,28 +9139,28 @@ const fo = {
   },
   emits: ["update:modelValue", "change", "select", "clear", "open", "close", "focus", "blur", "enter", "search"],
   setup(e, { expose: n, emit: t }) {
-    const l = t, o = V(""), s = V(null), h = V(null), f = V(null), k = V({ position: "fixed" });
+    const l = t, o = V(""), s = V(null), h = V(null), g = V(null), k = V({ position: "fixed" });
     V("");
-    const $ = V(!1), y = V(!1), b = V(null), c = V([]);
+    const $ = V(!1), y = V(!1), b = V(null), f = V([]);
     V([]);
-    const g = e, u = be("parentDir", ""), C = be("parentLang", ""), w = be("formContext", null), z = be("api", null), x = i(() => g.dir || u), O = i(() => g.lang || C), D = i(() => {
+    const d = e, u = be("parentDir", ""), C = be("parentLang", ""), w = be("formContext", null), z = be("api", null), x = i(() => d.dir || u), O = i(() => d.lang || C), D = i(() => {
       const L = ["modelValue", "label", "dir", "placeholder", "prepend", "append", "disabled", "readonly", "required", "clearable", "multiple", "errorMessages", "rounded", "size", "border", "textColor", "bg", "width", "hint", "lang", "rules", "error", "errorMessage", "messages", "hideDetails", "id", "height", "margin", "hover", "focus", "bgColorVariant", "borderColorVariant", "textColorVariant", "labelTextSize", "iconType", "labelTextColor"], K = {};
       return L.forEach((me) => {
-        me in g && (K[me] = g[me]);
+        me in d && (K[me] = d[me]);
       }), K;
     }), N = V(!1), { sync: re, teleportAttrs: ee } = rt(h, () => ({ dir: x.value, lang: O.value }));
     pe(N, (L) => {
       L && re();
     }, { flush: "sync" });
-    const S = i(() => g.url && c.value.length > 0 ? c.value : g.items), q = async () => {
-      if (g.url && !(g.cacheItems && c.value.length > 0)) {
+    const S = i(() => d.url && f.value.length > 0 ? f.value : d.items), W = async () => {
+      if (d.url && !(d.cacheItems && f.value.length > 0)) {
         y.value = !0, b.value = null;
         try {
           let L;
           if (z)
-            L = await z.get(g.url);
+            L = await z.get(d.url);
           else {
-            const fe = await fetch(g.url);
+            const fe = await fetch(d.url);
             if (!fe.ok) throw new Error(`HTTP error! status: ${fe.status}`);
             L = { data: await fe.json() };
           }
@@ -9169,7 +9182,7 @@ const fo = {
               }
           if (!me)
             throw new Error("No array found in response");
-          c.value = me;
+          f.value = me;
         } catch (L) {
           console.error("Error fetching items:", L), b.value = L.message || "Failed to load items";
         } finally {
@@ -9178,7 +9191,7 @@ const fo = {
       }
     };
     Me(() => {
-      g.eager && g.url && q();
+      d.eager && d.url && W();
     });
     const oe = (L) => {
       $.value = !0, l("focus", L);
@@ -9187,7 +9200,7 @@ const fo = {
     }, j = (L) => {
       l("update:modelValue", L);
     }, Q = (L) => {
-      l("enter", g.modelValue), l("search", g.modelValue);
+      l("enter", d.modelValue), l("search", d.modelValue);
     }, A = () => {
       X(), s.value?.focus();
     }, U = i(() => [
@@ -9195,53 +9208,53 @@ const fo = {
       "placeholder:text-neutral-300",
       "focus:outline-none",
       // For multiple select with badges, make input flexible to fit remaining space
-      g.multiple && Z.value.length > 0 ? "flex-1 min-w-0" : "w-full",
-      !g.multiple && W.value && !o.value ? "text-transparent" : "",
-      g.searchable ? "cursor-text" : "no-caret invisible cursor-pointer"
-    ]), Z = i(() => g.multiple ? Array.isArray(g.modelValue) ? g.modelValue : [] : g.modelValue !== null && g.modelValue !== void 0 ? [g.modelValue] : []), W = i(() => {
-      const L = S.value.find((K) => String(B(K)) === String(g.modelValue));
+      d.multiple && Z.value.length > 0 ? "flex-1 min-w-0" : "w-full",
+      !d.multiple && q.value && !o.value ? "text-transparent" : "",
+      d.searchable ? "cursor-text" : "no-caret invisible cursor-pointer"
+    ]), Z = i(() => d.multiple ? Array.isArray(d.modelValue) ? d.modelValue : [] : d.modelValue !== null && d.modelValue !== void 0 ? [d.modelValue] : []), q = i(() => {
+      const L = S.value.find((K) => String(B(K)) === String(d.modelValue));
       return L ? v(L) : "";
     });
-    i(() => g.multiple ? Z.value.length > 0 ? `${Z.value.length} selected` : "" : W.value);
-    const T = i(() => o.value ? S.value.filter((L) => v(L).toLowerCase().includes(o.value.toLowerCase())) : S.value), v = (L) => L ? typeof L == "string" || typeof L == "number" ? L.toString() : typeof g.itemTitle == "function" ? g.itemTitle(L) : L[g.itemTitle] || "" : "", B = (L) => {
+    i(() => d.multiple ? Z.value.length > 0 ? `${Z.value.length} selected` : "" : q.value);
+    const T = i(() => o.value ? S.value.filter((L) => v(L).toLowerCase().includes(o.value.toLowerCase())) : S.value), v = (L) => L ? typeof L == "string" || typeof L == "number" ? L.toString() : typeof d.itemTitle == "function" ? d.itemTitle(L) : L[d.itemTitle] || "" : "", B = (L) => {
       if (!L) return "";
       if (typeof L == "string" || typeof L == "number") return L;
-      if (typeof g.itemValue == "function") return g.itemValue(L);
-      const K = L[g.itemValue];
+      if (typeof d.itemValue == "function") return d.itemValue(L);
+      const K = L[d.itemValue];
       return K !== void 0 ? K : L;
     }, F = (L) => {
       const K = S.value.find((me) => String(B(me)) === String(L));
       return K ? v(K) : L.toString();
     }, G = (L) => Z.value.some((K) => String(K) === String(L)), le = (L) => {
-      const K = g.returnObject ? L : B(L);
-      if (g.multiple) {
+      const K = d.returnObject ? L : B(L);
+      if (d.multiple) {
         let me = [...Z.value];
         const fe = B(L), Te = me.findIndex((Le) => String(Le) === String(fe));
         Te > -1 ? me.splice(Te, 1) : me.push(fe), l("update:modelValue", me);
       } else
         l("update:modelValue", K), l("change", K), l("select", L), N.value = !1, o.value = "";
     }, ye = (L) => {
-      if (!g.multiple) {
+      if (!d.multiple) {
         xe();
         return;
       }
       xe();
     }, R = (L) => {
-      if (g.multiple) {
+      if (d.multiple) {
         const K = Z.value.filter((me) => String(me) !== String(L));
         l("update:modelValue", K), l("change", K);
       }
     }, X = () => {
-      const L = g.multiple ? [] : "";
+      const L = d.multiple ? [] : "";
       l("update:modelValue", L), l("change", L), l("clear");
     }, ie = async () => {
-      g.disabled || N.value || (N.value = !0, g.url && !g.eager && await q(), l("open"), g.searchable && Oe(() => {
+      d.disabled || N.value || (N.value = !0, d.url && !d.eager && await W(), l("open"), d.searchable && Oe(() => {
         s.value?.focus();
       }));
     }, ke = async () => {
-      g.disabled || (N.value ? (N.value = !1, l("close"), o.value = "") : await ie());
+      d.disabled || (N.value ? (N.value = !1, l("close"), o.value = "") : await ie());
     }, ze = () => {
-      g.searchable && !N.value && ie();
+      d.searchable && !N.value && ie();
     }, xe = () => {
       if (N.value = !1, o.value = "", w?.validateOn?.value) {
         const L = w.validateOn.value;
@@ -9263,7 +9276,7 @@ const fo = {
       k.value = {
         position: "fixed",
         left: `${L.left}px`,
-        width: g.dropdownWidth || `${L.width}px`,
+        width: d.dropdownWidth || `${L.width}px`,
         zIndex: 9999,
         overflowY: "auto",
         ...Le ? {
@@ -9279,16 +9292,16 @@ const fo = {
       close: xe,
       open: () => ke(),
       clear: X,
-      refresh: q,
+      refresh: W,
       focus: () => {
-        g.searchable && N.value && s.value?.focus();
+        d.searchable && N.value && s.value?.focus();
       }
     }), (L, K) => {
       const me = Se("Icon");
       return Ee((r(), a("div", {
         ref_key: "triggerRef",
         ref: h,
-        class: d(["relative group", e.width, e.margin])
+        class: c(["relative group", e.width, e.margin])
       }, [
         Y(H(Fe), we(D.value, {
           "model-value": e.modelValue,
@@ -9327,8 +9340,8 @@ const fo = {
                 dir: fe.dir,
                 type: "text",
                 size: "1",
-                placeholder: $.value && !o.value && !W.value || !o.value && !e.label ? e.placeholder : "",
-                class: d(U.value),
+                placeholder: $.value && !o.value && !q.value || !o.value && !e.label ? e.placeholder : "",
+                class: c(U.value),
                 onClick: ae(ie, ["stop"]),
                 onInput: ze,
                 onFocus: oe,
@@ -9337,12 +9350,12 @@ const fo = {
               }, null, 42, mi), [
                 [ht, o.value]
               ]),
-              !W.value && !e.multiple && !o.value && !e.label ? (r(), a("div", vi, I(e.placeholder), 1)) : p("", !0),
-              W.value && !e.multiple && !o.value ? (r(), a("div", yi, I(W.value), 1)) : p("", !0),
+              !q.value && !e.multiple && !o.value && !e.label ? (r(), a("div", vi, I(e.placeholder), 1)) : p("", !0),
+              q.value && !e.multiple && !o.value ? (r(), a("div", yi, I(q.value), 1)) : p("", !0),
               e.multiple && Z.value.length > 0 ? (r(), a("div", pi, [
                 Z.value.length < 2 ? (r(!0), a(ue, { key: 0 }, ve(Z.value, (Le) => (r(), a("div", { key: Le }, [
                   m("div", {
-                    class: d(["px-2 py-0.5 text-xs flex items-center gap-1 border border-dashed whitespace-nowrap", e.textColor, e.border, e.rounded ? H(Be)[e.rounded] : ""])
+                    class: c(["px-2 py-0.5 text-xs flex items-center gap-1 border border-dashed whitespace-nowrap", e.textColor, e.border, e.rounded ? H(Be)[e.rounded] : ""])
                   }, [
                     m("div", hi, I(F(Le)), 1),
                     Y(me, {
@@ -9355,7 +9368,7 @@ const fo = {
                   ], 2)
                 ]))), 128)) : (r(), a("div", {
                   key: 1,
-                  class: d(["px-2 py-0.5 text-xs flex items-center gap-1 border border-dashed whitespace-nowrap flex-shrink-0", e.textColor, e.border, e.rounded ? H(Be)[e.rounded] : ""])
+                  class: c(["px-2 py-0.5 text-xs flex items-center gap-1 border border-dashed whitespace-nowrap flex-shrink-0", e.textColor, e.border, e.rounded ? H(Be)[e.rounded] : ""])
                 }, [
                   m("div", null, I(Z.value.length) + " selected", 1)
                 ], 2))
@@ -9375,7 +9388,7 @@ const fo = {
               type: "outline",
               size: "16",
               color: "text-input-border",
-              class: d(["transition-transform duration-200", N.value ? "rotate-180" : ""])
+              class: c(["transition-transform duration-200", N.value ? "rotate-180" : ""])
             }, null, 8, ["class"]))
           ]),
           _: 1
@@ -9386,7 +9399,7 @@ const fo = {
               N.value ? (r(), a("div", we({
                 key: 0,
                 ref_key: "dropdownRef",
-                ref: f
+                ref: g
               }, H(ee), {
                 class: [
                   "shadow-lg z-[9999] overflow-hidden",
@@ -9408,7 +9421,7 @@ const fo = {
                     onMousedown: (Le) => {
                       Le.preventDefault(), le(fe);
                     },
-                    class: d([
+                    class: c([
                       "px-2.5 py-1.5 cursor-pointer transition flex items-center text-sm rounded-lg ui-text-color",
                       G(B(fe)) ? e.selectedItemClass || "bg-primary/10 text-primary font-medium" : e.itemClass || "hover:bg-color-1",
                       e.itemHoverClass
@@ -9420,7 +9433,7 @@ const fo = {
                       selected: G(B(fe))
                     }, () => [
                       m("div", ki, [
-                        e.multiple ? (r(), _(H(Wt), {
+                        e.multiple ? (r(), _(H(qt), {
                           key: 0,
                           "model-value": G(B(fe)),
                           value: Te,
@@ -9448,7 +9461,7 @@ const fo = {
           })
         ]))
       ], 2)), [
-        [H(Et), [ye, { ignore: [f.value] }]]
+        [H(Et), [ye, { ignore: [g.value] }]]
       ]);
     };
   }
@@ -9503,7 +9516,7 @@ const fo = {
     "enter"
   ],
   setup(e, { expose: n, emit: t }) {
-    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), f = i(() => l.lang || s), k = t, $ = V(null), y = V(null), b = V(!1), c = i(() => l.id || `input-${Math.random().toString(36).substr(2, 9)}`), g = i(() => [
+    const l = e, o = be("parentDir", ""), s = be("parentLang", ""), h = i(() => l.dir || o), g = i(() => l.lang || s), k = t, $ = V(null), y = V(null), b = V(!1), f = i(() => l.id || `input-${Math.random().toString(36).substr(2, 9)}`), d = i(() => [
       "w-full bg-transparent outline-none border-none",
       "placeholder:text-gray-400",
       "focus:outline-none"
@@ -9524,17 +9537,17 @@ const fo = {
     }, clear: x }), (D, N) => (r(), a("div", {
       ref_key: "containerRef",
       ref: y,
-      class: d(["relative", e.containerClass, e.width])
+      class: c(["relative", e.containerClass, e.width])
     }, [
       Y(H(Fe), we(D.$props, {
         "model-value": e.modelValue,
         error: !!e.error || e.errorMessages.length > 0,
         clearable: e.clearable && !e.loading,
-        id: c.value,
+        id: f.value,
         "is-open": b.value,
         "onClick:clear": x,
         dir: h.value,
-        lang: f.value,
+        lang: g.value,
         rules: e.rules
       }), Xe({
         control: ne(({ attrs: re, events: ee }) => [
@@ -9545,7 +9558,7 @@ const fo = {
             type: "text",
             value: e.modelValue,
             placeholder: b.value && !e.modelValue ? e.placeholder : "",
-            class: g.value,
+            class: d.value,
             rows: e.rows,
             maxlength: e.maxlength,
             onInput: u,
@@ -9622,7 +9635,7 @@ const fo = {
   UiTimelineItem: Vo,
   UiTab: Eo,
   UiToolbar: Fo,
-  UiTable: Wo,
+  UiTable: qo,
   UiTableHead: Ko,
   UiTableBody: Go,
   UiTableRow: Xo,
@@ -9631,7 +9644,7 @@ const fo = {
   UiTableEmpty: ss,
   UiTableSkeleton: is,
   UiBase: Fe,
-  UiCheckbox: Wt,
+  UiCheckbox: qt,
   UiChip: Kt,
   UiChipGroup: Gt,
   UiDatepicker: Lt,
@@ -9672,7 +9685,7 @@ export {
   Cn as Breadcrumbs,
   kl as Button,
   Bn as Card,
-  Wt as Checkbox,
+  qt as Checkbox,
   Kt as Chip,
   Gt as ChipGroup,
   An as ConfirmDialog,
@@ -9709,7 +9722,7 @@ export {
   Rr as SplitLayout,
   Gl as Switch,
   Eo as Tab,
-  Wo as Table,
+  qo as Table,
   Go as TableBody,
   ss as TableEmpty,
   Ko as TableHead,

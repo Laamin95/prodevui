@@ -30,12 +30,19 @@ interface Props {
   type?: "solid" | "outline" | "mini" | "micro";
   size?: number | string;
   color?: string;
+  /**
+   * Stroke width for outline icons, in the 24px artwork's units (the default
+   * is 1.5). Overrides the automatic small-size compensation. Solid, mini and
+   * micro icons are filled shapes and ignore it.
+   */
+  strokeWidth?: number | string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   type: "solid",
   size: 24,
   color: "currentColor",
+  strokeWidth: undefined,
 });
 
 const attrs = useAttrs();
@@ -108,8 +115,13 @@ const IconAsyncComponent = computed(() =>
  * thin. Scale the stroke back up so it never renders below ~1.25px.
  *
  * Returns null at 20px and above, where the default 1.5 already clears that.
+ * An explicit `strokeWidth` prop wins over all of this.
  */
 const strokeWidth = computed(() => {
+  if (props.strokeWidth !== undefined && props.strokeWidth !== null && props.strokeWidth !== "") {
+    const n = Number(props.strokeWidth);
+    if (Number.isFinite(n) && n > 0) return n;
+  }
   if (props.type !== "outline") return null;
   const n = pxSize.value;
   if (n === null || n >= 20) return null;
