@@ -482,8 +482,10 @@ const ge = (e, n) => {
       type: String,
       default: ""
     },
+    // Outline stroke width for the button's icons (24px-artwork units, default
+    // 1.5). Setting it also switches an icon-only button to outline artwork.
     strokeWidth: {
-      type: String,
+      type: [Number, String],
       default: ""
     },
     prependIcon: {
@@ -558,12 +560,12 @@ const ge = (e, n) => {
           e.icon ? (r(), _(H(_e), {
             key: 0,
             name: e.icon,
-            type: "mini",
+            type: e.strokeWidth !== "" && e.strokeWidth != null ? "outline" : "mini",
             size: H(Re)[g.size],
             color: "text-current",
             strokeWidth: e.strokeWidth,
             class: c(e.iconClass)
-          }, null, 8, ["name", "size", "strokeWidth", "class"])) : p("", !0),
+          }, null, 8, ["name", "type", "size", "strokeWidth", "class"])) : p("", !0),
           e.icon ? p("", !0) : (r(), a("div", bl, I(f.value), 1))
         ], !0)
       ]),
@@ -583,7 +585,7 @@ const ge = (e, n) => {
       ])) : p("", !0)
     ], 10, vl));
   }
-}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-de8aff14"]]), Sl = {
+}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-15542f14"]]), Sl = {
   key: 0,
   class: "text-red-500 ml-0.5"
 }, Cl = ["aria-label"], $l = ["onClick"], zl = {

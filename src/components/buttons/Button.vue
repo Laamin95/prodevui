@@ -13,7 +13,8 @@
     <!-- Label -->
     <span class="whitespace-nowrap " >
       <slot>
-        <Icon v-if="icon" :name="icon" type="mini" :size="iconSizes[props.size]" color="text-current" :strokeWidth="strokeWidth" :class="iconClass" />
+        <!-- mini is solid (no stroke); a stroke width asks for the outline artwork -->
+        <Icon v-if="icon" :name="icon" :type="strokeWidth !== '' && strokeWidth != null ? 'outline' : 'mini'" :size="iconSizes[props.size]" color="text-current" :strokeWidth="strokeWidth" :class="iconClass" />
         <div v-if="!icon">
           {{ displayLabel }}
         </div>
@@ -95,8 +96,10 @@
       type: String,
       default: ''
     },
+    // Outline stroke width for the button's icons (24px-artwork units, default
+    // 1.5). Setting it also switches an icon-only button to outline artwork.
     strokeWidth: {
-      type: String,
+      type: [Number, String],
       default: ''
     },
     prependIcon: {
