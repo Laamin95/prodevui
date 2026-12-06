@@ -107,8 +107,8 @@
       default: ''
     },
     appendIcon: {
-      type: [String, Number],
-      default: 1.5
+      type: String,
+      default: ''
     },
     padding: {
       type: Boolean,

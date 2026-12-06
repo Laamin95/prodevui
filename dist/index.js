@@ -493,8 +493,8 @@ const ge = (e, n) => {
       default: ""
     },
     appendIcon: {
-      type: [String, Number],
-      default: 1.5
+      type: String,
+      default: ""
     },
     padding: {
       type: Boolean,
@@ -585,7 +585,7 @@ const ge = (e, n) => {
       ])) : p("", !0)
     ], 10, vl));
   }
-}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-15542f14"]]), Sl = {
+}, kl = /* @__PURE__ */ ge(wl, [["__scopeId", "data-v-8d7ce2a7"]]), Sl = {
   key: 0,
   class: "text-red-500 ml-0.5"
 }, Cl = ["aria-label"], $l = ["onClick"], zl = {
