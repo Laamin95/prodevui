@@ -3,10 +3,10 @@ import { useI18n } from './i18n/useI18n'
 
 export const sizes = {
   xs: 'text-xs px-2 py-1 ',
-  sm: 'text-sm px-3 py-2 ',
-  md: 'text-base-1 px-4 py-2',
-  lg: 'text-md px-5 py-3',
-  xl: 'text-lg px-6 py-4',
+  sm: 'text-sm px-3 py-1 ',
+  md: 'text-base-1 px-4 py-1.5',
+  lg: 'text-md px-5 py-[8px]',
+  xl: 'text-lg px-6 py-2',
 }
 
 export const iconSizes = {
@@ -31,10 +31,10 @@ export const roundedMap = {
 
 export const colorMap = {
   primary: {
-    contained: 'bg-primary text-white transition-colors hover:bg-primary/60',
-    outlined: 'border border-primary text-primary bg-transparent transition-colors hover:bg-primary/10',
+    contained: 'bg-primary text-white transition-colors hover:bg-primary/60 border border-primary shadow-sm shadow-primary/10',
+    outlined: 'border border-primary/50 text-primary bg-white transition-colors hover:bg-primary/10 shadow-sm shadow-primary/10',
     text: 'text-primary bg-transparent transition-colors hover:text-primary/80',
-    tonal: 'bg-primary/10 text-primary transition-colors hover:bg-primary/20'
+    tonal: 'bg-primary/10 text-primary transition-colors hover:bg-primary/20 shadow-sm shadow-primary/10'
   },
   success: {
     contained: 'bg-green-500 text-white transition-colors hover:bg-green-600',

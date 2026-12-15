@@ -98,6 +98,8 @@ export const componentGroups: DocGroup[] = [
         description: 'Shows where the current page sits in the site hierarchy.' },
       { slug: 'pagination', name: 'Pagination', tag: 'Pagination', source: UI.Pagination, examples: load('Pagination'), manualApi: true,
         description: 'Moves between pages of a long list or table.' },
+      { slug: 'tab', name: 'Tab', tag: 'Tab', source: UI.Tab, examples: load('Tab'),
+        description: 'Switches between panels of content, with four variants, icons, badges, closable and lazy panels.' },
       { slug: 'toolbar', name: 'Toolbar', tag: 'Toolbar', source: UI.Toolbar, examples: load('Toolbar'),
         description: 'A bar for a section title with its actions, search or tabs.' },
       { slug: 'footer', name: 'Footer', tag: 'Footer', source: UI.Footer, examples: load('Footer'),
