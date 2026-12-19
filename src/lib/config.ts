@@ -34,7 +34,7 @@ export interface UiDefaultsConfig {
   size?: string
   /** Default color for all components: 'primary' | 'success' | 'danger' | 'warning' | 'info' | 'gray' */
   color?: string
-  /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' */
+  /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' | 'white' */
   variant?: string
 }
 

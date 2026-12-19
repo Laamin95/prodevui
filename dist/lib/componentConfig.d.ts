@@ -29,42 +29,49 @@ export declare const colorMap: {
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     success: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     danger: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     warning: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     info: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     gray: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
     disable: {
         contained: string;
         outlined: string;
         text: string;
         tonal: string;
+        white: string;
     };
 };
 export declare const spacing: {

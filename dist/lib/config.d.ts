@@ -31,7 +31,7 @@ export interface UiDefaultsConfig {
     size?: string;
     /** Default color for all components: 'primary' | 'success' | 'danger' | 'warning' | 'info' | 'gray' */
     color?: string;
-    /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' */
+    /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' | 'white' */
     variant?: string;
 }
 export interface UiConfig {
@@ -80,7 +80,7 @@ export declare function useUiConfig(): {
             /** Default color for all components: 'primary' | 'success' | 'danger' | 'warning' | 'info' | 'gray' */
              | undefined;
             readonly color?: string
-            /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' */
+            /** Default variant for all components: 'contained' | 'outlined' | 'text' | 'tonal' | 'white' */
              | undefined;
             readonly variant?: string | undefined;
         };

@@ -1,5 +1,5 @@
 <template>
-  <div ref="triggerRef" v-on-click-outside="[handleClickOutside, { ignore: [dropdownRef] }]" :class="['relative group', width, margin]">
+  <div ref="triggerRef" v-on-click-outside="clickOutsideBinding" :class="['relative group', width, margin]">
     <Base
       v-bind="baseProps"
       :model-value="modelValue"
@@ -47,7 +47,7 @@
             :dir="attrs.dir"
             type="text"
             size="1"
-            :placeholder="(isFocused && !searchQuery && !selectedLabel) || (!searchQuery && !label) ? placeholder : ''"
+            :placeholder="!searchQuery && (multiple ? !selectedValues.length : !selectedLabel) && (isFocused || !label) ? placeholder : ''"
             :class="inputClasses"
             @click.stop="openMenu"
             @input="handleSearchInput"
@@ -67,7 +67,7 @@
           </div>
 
           <!-- Multi-select badges — absolute but anchored from left-3 to align with px-3 padding -->
-          <div v-if="multiple && selectedValues.length > 0"
+          <div v-if="multiple && selectedValues.length > 0 && !searchQuery"
                class="absolute inset-y-0 start-3 end-14 flex items-center gap-1 overflow-hidden">
               <!-- Single badge -->
               <template v-if="selectedValues.length < 2">
@@ -265,6 +265,12 @@
   })
 
   const isOpen = ref(false)
+
+  // Built here, not inline in the template: the template auto-unwraps refs, so an
+  // inline `{ ignore: [dropdownRef] }` would capture `null` (the directive reads its
+  // options once, at mount, before the menu exists). Clicks inside the teleported
+  // menu then counted as "outside" and closed it after every multi-select pick.
+  const clickOutsideBinding = [(e) => handleClickOutside(e), { ignore: [dropdownRef] }]
 
   // The menu is teleported to <body>: carry the field's direction, language and font with it
   const { sync: syncDir, teleportAttrs } = useTeleportDir(triggerRef, () => ({ dir: computedDir.value, lang: computedLang.value }))

@@ -10,6 +10,26 @@
         <Button variant="outlined">Outlined</Button>
         <Button variant="text">Text</Button>
         <Button variant="tonal">Tonal</Button>
+        <Button variant="white">White</Button>
+      </div>
+    </DocExample>
+
+    <!-- White Variant -->
+    <DocExample title="White Variant">
+
+      <div class="rounded-xl bg-primary p-6 flex flex-wrap items-center gap-4">
+        <Button variant="white" color="primary">Primary</Button>
+        <Button variant="white" color="success">Success</Button>
+        <Button variant="white" color="warning">Warning</Button>
+        <Button variant="white" color="danger">Danger</Button>
+        <Button variant="white" color="info">Info</Button>
+        <Button variant="white" color="gray">Gray</Button>
+      </div>
+      <div class="rounded-xl bg-gray-100 p-6 flex flex-wrap items-center gap-4 mt-4">
+        <Button variant="white" prepend-icon="plus">Add New</Button>
+        <Button variant="white" color="danger" prepend-icon="trash">Delete</Button>
+        <Button variant="white" icon="cog" />
+        <Button variant="white" :disabled="true">Disabled</Button>
       </div>
     </DocExample>
 
@@ -455,7 +475,7 @@ const currentPage = ref(1)
 // Props reference
 const propsReference = [
   { name: 'label', type: 'String', default: "''", description: 'Button label text (alternative to slot)' },
-  { name: 'variant', type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'link'", default: "'primary'", description: 'Button style variant' },
+  { name: 'variant', type: "'contained' | 'outlined' | 'text' | 'tonal' | 'white'", default: "'contained'", description: 'Button style variant' },
   { name: 'color', type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'", default: "'primary'", description: 'Color theme' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Button size' },
   { name: 'rounded', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'md'", description: 'Border radius' },

@@ -74,7 +74,7 @@ const props = defineProps({
   rounded: { type: String, default: () => getDefault('Dropdown', 'rounded') }, // none | sm | md | lg | xl
   dense: { type: Boolean, default: false },
   color: { type: String, default: () => getDefault('Dropdown', 'color') },
-  variant: { type: String, default: 'contained' }, // contained | outlined | text | tonal | plain
+  variant: { type: String, default: 'contained' }, // contained | outlined | text | tonal | white | plain
   size: { type: String, default: () => getDefault('Dropdown', 'size') }, // xs | sm | md | lg | xl
   icon: {type: String, default: '' },
 })

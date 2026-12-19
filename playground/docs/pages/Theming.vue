@@ -54,7 +54,7 @@
               <tr><td><code class="doc-prop">rounded</code></td><td><code class="doc-type">none · d · sm · md · lg · xl · 2xl · 3xl · full</code></td><td><code class="doc-default">'d'</code></td></tr>
               <tr><td><code class="doc-prop">size</code></td><td><code class="doc-type">xs · sm · md · lg · xl</code></td><td><code class="doc-default">'md'</code></td></tr>
               <tr><td><code class="doc-prop">color</code></td><td><code class="doc-type">primary · success · danger · warning · info · gray</code></td><td><code class="doc-default">'primary'</code></td></tr>
-              <tr><td><code class="doc-prop">variant</code></td><td><code class="doc-type">contained · outlined · text · tonal</code></td><td><code class="doc-default">'contained'</code></td></tr>
+              <tr><td><code class="doc-prop">variant</code></td><td><code class="doc-type">contained · outlined · text · tonal · white</code></td><td><code class="doc-default">'contained'</code></td></tr>
             </tbody>
           </table>
         </div>

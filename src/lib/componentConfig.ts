@@ -31,46 +31,53 @@ export const roundedMap = {
 
 export const colorMap = {
   primary: {
-    contained: 'bg-primary text-white transition-colors hover:bg-primary/60 border border-primary shadow-sm shadow-primary/10',
-    outlined: 'border border-primary/50 text-primary bg-white transition-colors hover:bg-primary/10 shadow-sm shadow-primary/10',
+    contained: 'bg-primary text-white transition-colors hover:bg-primary/90 border border-primary shadow-sm shadow-primary/10',
+    outlined: 'border border-primary/20 text-primary bg-white transition-colors hover:bg-primary/10 shadow-sm shadow-primary/10',
     text: 'text-primary bg-transparent transition-colors hover:text-primary/80',
-    tonal: 'bg-primary/10 text-primary transition-colors hover:bg-primary/20 shadow-sm shadow-primary/10'
+    tonal: 'bg-primary/10 text-primary transition-colors hover:bg-primary/20 shadow-sm shadow-primary/10',
+    white: 'bg-white border border-white text-primary transition-colors hover:bg-primary/5 shadow-sm shadow-primary/10'
   },
   success: {
     contained: 'bg-green-500 text-white transition-colors hover:bg-green-600',
     outlined: 'border border-green-500 text-green-500 bg-transparent transition-colors hover:bg-green-100',
     text: 'text-green-500 bg-transparent transition-colors hover:text-green-400',
-    tonal: 'bg-green-100 text-green-500 transition-colors hover:bg-green-100'
+    tonal: 'bg-green-100 text-green-500 transition-colors hover:bg-green-100',
+    white: 'bg-white border border-white text-green-500 transition-colors hover:bg-green-50 shadow-sm'
   },
   danger: {
     contained: 'bg-red-500 text-white transition-colors hover:bg-red-600',
     outlined: 'border border-red-500 text-red-500 bg-transparent transition-colors hover:bg-red-100',
     text: 'text-red-500 bg-transparent transition-colors hover:text-red-400',
-    tonal: 'bg-red-100 text-red-500 transition-colors hover:bg-red-100'
+    tonal: 'bg-red-100 text-red-500 transition-colors hover:bg-red-100',
+    white: 'bg-white border border-white text-red-500 transition-colors hover:bg-red-50 shadow-sm'
   },
   warning: {
     contained: 'bg-yellow-500 text-white transition-colors hover:bg-yellow-600',
     outlined: 'border border-yellow-500 text-yellow-500 bg-transparent transition-colors hover:bg-yellow-100',
     text: 'text-yellow-500 bg-transparent transition-colors hover:text-yellow-400',
-    tonal: 'bg-yellow-100 text-yellow-500 transition-colors hover:bg-yellow-100'
+    tonal: 'bg-yellow-100 text-yellow-500 transition-colors hover:bg-yellow-100',
+    white: 'bg-white border border-white text-yellow-500 transition-colors hover:bg-yellow-50 shadow-sm'
   },
   info: {
     contained: 'bg-blue-500 text-white transition-colors hover:bg-blue-600',
     outlined: 'border border-blue-500 text-blue-500 bg-transparent transition-colors hover:bg-blue-100',
     text: 'text-blue-500 bg-transparent transition-colors hover:text-blue-400',
-    tonal: 'bg-blue-100 text-blue-500 transition-colors hover:bg-blue-100'
+    tonal: 'bg-blue-100 text-blue-500 transition-colors hover:bg-blue-100',
+    white: 'bg-white border border-white text-blue-500 transition-colors hover:bg-blue-50 shadow-sm'
   },
   gray: {
     contained: 'bg-gray-500 dark:bg-gray-800 text-gray-50  transition-colors hover:bg-gray-600 dark:hover:bg-gray-700',
     outlined: 'border border-gray-500 text-gray-500 bg-transparent transition-colors hover:bg-gray-100',
     text: 'text-gray-500 bg-transparent transition-colors hover:text-gray-400',
-    tonal: 'bg-gray-100 text-gray-500 transition-colors hover:bg-gray-100'
+    tonal: 'bg-gray-100 text-gray-500 transition-colors hover:bg-gray-100',
+    white: 'bg-white border border-white text-gray-500 transition-colors hover:bg-gray-50 shadow-sm'
   },
   disable: {
     contained: 'bg-gray-200 text-white transition-colors',
     outlined: 'border border-gray-400 text-gray-400 bg-transparent transition-colors',
     text: 'text-gray-400 bg-transparent transition-colors',
-    tonal: 'bg-gray-400 text-gray-400 transition-colors'
+    tonal: 'bg-gray-400 text-gray-400 transition-colors',
+    white: 'bg-white border border-white text-gray-400 transition-colors'
   }
 }
 
