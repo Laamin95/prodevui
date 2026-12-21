@@ -1,5 +1,5 @@
 <template>
-  <div :dir="selectedDirection !== '' ? selectedDirection : ''" :class="[dhivehi, margin, width, 'group/select overflow-visible ']">
+  <div :class="[margin, width, 'group/select overflow-visible ']">
     <div
       :class="[
         `relative border focus:outline-none transition cursor-pointer flex items-center justify-between gap-2 `,
@@ -50,7 +50,7 @@
     </div>
     <div v-if="messagesToShow.length" :class="['mt-1 text-xs', 'text-start', 'ui-text-secondary']">
       <div v-for="(msg, i) in messagesToShow" :key="i" :class="isErrored ? 'text-red-500' : ''">
-        {{ useLanguageSelected(msg, selectLanguage, '') }}
+        {{ resolveText(msg) }}
         <!-- {{ msg }} -->
       </div>
     </div>
@@ -58,11 +58,10 @@
 </template>
 <script setup>
   import { computed, inject, ref, watch, onMounted, nextTick, onBeforeUnmount, getCurrentInstance, useSlots } from 'vue'
-  import { useLanguageSelected, roundedMap, sizes, iconSizes, heights } from '../../lib/componentConfig'
+  import { resolveText, roundedMap, sizes, iconSizes, heights } from '../../lib/componentConfig'
   import { getDefault } from '../../lib/config'
   import { vOnClickOutside } from '@vueuse/components'
   import validationRules from '../../validations/validationRules'
-  const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setLanguage: () => {} })
   const slots = useSlots() 
 
   const emit = defineEmits(['update:modelValue', 'focus', 'blur', 'change', 'click:prepend', 'click:append', 'click:clear'])
@@ -77,8 +76,6 @@
     required: { type: Boolean, default: false },
     readonly: { type: Boolean, default: false },
     clearable: { type: Boolean, default: true },
-    dir: { type: String, default: '' },
-    lang: { type: String, default: '' },
     error: { type: Boolean, default: false },
     errorMessage: { type: [String, Array], default: '' },
     errorMessages: { type: Array, default: () => [] },
@@ -196,39 +193,8 @@
     return internalErrorMessages.value.length === 0
   }
 
-  const selectedDirection = computed(() => {
-    let selected = ''
-    if (props.dir == 'rtl') selected = 'rtl'
-    else if (props.lang == 'dv') selected = 'rtl'
-    else if (props.dir == 'ltr') selected = 'ltr'
-    else if (props.lang == 'en') selected = 'ltr'
-    else selected = ''
-    return selected
-  })
-
-  const selectLanguage = computed(() => {
-    let Selected = ''
-    if (props.lang != '') {
-      Selected = props.lang
-    } else if (props.dir == 'rtl') {
-      Selected = 'dv'
-    } else if (props.dir == 'ltr') {
-      Selected = 'en'
-    } else {
-      Selected = language.value
-    }
-    return Selected === 'dv' ? 'dv' : 'en'
-  })
-
-  const dhivehi = computed(() => {
-    if (selectLanguage.value == 'dv') return 'dhivehi'
-    return ''
-  })
-
   const selectedlabels = computed(() => {
-    // console.log('selectLanguage in Base:', useLanguageSelected(props.label, selectLanguage.value, ''))
-    let selected = useLanguageSelected(props.label, selectLanguage.value, '')
-    // console.log('selected in Base:', selected)
+    const selected = resolveText(props.label)
     if (typeof selected === 'object' && selected !== null && 'label' in selected) {
       return selected
     }
@@ -253,8 +219,7 @@
       readonly: props.readonly,
       value: props.modelValue,
       required: isRequired.value,
-      'aria-invalid': isErrored.value,
-      dir: selectedDirection.value
+      'aria-invalid': isErrored.value
     }
     // Only include id if it's provided (non-empty)
     if (props.id) {
@@ -309,13 +274,7 @@
 
     // When label is floating (focused, has value, or is open) - use isFocused
     if (isFocused.value || hasValue.value || props.isOpen) {
-      if (selectLanguage.value === 'dv') {
-        positionX = 'start-8'
-        // console.log('Floating RTL positionX:', positionX)
-      } else {
-        positionX = 'start-8'
-        // console.log('Floating RTL positionX:', positionX)
-      }
+      positionX = 'start-8'
       fontSize = 'text-xs'
     }
 

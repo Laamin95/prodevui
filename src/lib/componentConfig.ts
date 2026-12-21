@@ -1,6 +1,3 @@
-import { computed } from 'vue'
-import { useI18n } from './i18n/useI18n'
-
 export const sizes = {
   xs: 'text-xs px-2 py-1 ',
   sm: 'text-sm px-3 py-1 ',
@@ -130,28 +127,11 @@ export const bottomRounded = {
 }
 
 
-export const useLanguageSelected = (item: any, lang: string, label: string | null = null) => {
-
-    const { language } = useI18n()
-
-    const selectLanguage = computed(() => {
-        let Selected = ''
-        if (lang != ''){
-            Selected = lang
-        }
-        else {
-            Selected = language.value
-        }
-        return (Selected === 'dv') ? 'dv' : 'en'
-    })
-
-    if (typeof item === 'string' && item !== '') {
-        return item
-    }
-
-    if (!item) return ''
-
-    const key = selectLanguage.value === 'dv' ? 'dv' : 'en'
-
-    return label ? item[key][label] : item[key]
+/**
+ * Text props accept a plain string or an object. Objects may hold the text
+ * directly, or under an `en` key.
+ */
+export const resolveText = (item: any) => {
+  if (!item) return ''
+  return typeof item === 'string' ? item : item.en ?? item
 }

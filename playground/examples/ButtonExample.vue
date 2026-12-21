@@ -37,7 +37,7 @@
     <DocExample title="Colors">
 
       <div class="flex flex-wrap items-center gap-4">
-        <Button v-tooltip.top="{en: 'Bottom', dv: 'ދެން'}" color="primary">Primary</Button>
+        <Button v-tooltip.top="'Tooltip'" color="primary">Primary</Button>
         <Button color="secondary">Secondary</Button>
         <Button color="success">Success</Button>
         <Button color="warning">Warning</Button>

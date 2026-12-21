@@ -14,13 +14,12 @@
           </RouterLink>
 
           <h1 class="home-title mt-6">
-            Vue components for work apps, in English and
-            <span class="home-title__dv dhivehi" lang="dv" dir="rtl">ދިވެހި</span>
+            Vue components for work apps
           </h1>
 
           <p class="home-lead mt-6">
             ProdevUi gives Vue 3 apps {{ count }} components for forms, tables, feedback and navigation.
-            They're styled with Tailwind, themed with CSS variables, and handle right-to-left Dhivehi without extra work.
+            They're styled with Tailwind and themed with CSS variables.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -37,35 +36,25 @@
           </div>
         </div>
 
-        <!-- Live, bilingual form: the thing only this library does -->
-        <div class="home-card home-card--raised min-w-0" :class="{ dhivehi: lang === 'dv' }" :dir="lang === 'dv' ? 'rtl' : 'ltr'" :lang="lang">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <p class="text-[0.9375rem] font-semibold">{{ t.title }}</p>
-              <p class="mt-0.5 text-[0.8125rem] doc-muted">{{ t.who }}</p>
-            </div>
-            <div class="home-seg" role="group" aria-label="Language" dir="ltr">
-              <button type="button" :class="{ 'is-on': lang === 'en' }" :aria-pressed="lang === 'en'" @click="lang = 'en'">EN</button>
-              <button type="button" class="dhivehi" :class="{ 'is-on': lang === 'dv' }" :aria-pressed="lang === 'dv'" @click="lang = 'dv'">ދިވެހި</button>
-            </div>
-          </div>
+        <!-- Live form -->
+        <div class="home-card home-card--raised min-w-0">
+          <p class="text-[0.9375rem] font-semibold">{{ t.title }}</p>
+          <p class="mt-0.5 text-[0.8125rem] doc-muted">{{ t.who }}</p>
 
           <div class="mt-5 space-y-4">
             <Select
               id="home-leave-type"
-              :key="`type-${lang}`"
               v-model="leave.type"
               :label="t.type"
               :items="t.types"
               item-title="title"
               item-value="value"
-              :lang="lang"
             />
             <div class="grid grid-cols-2 gap-3">
-              <DatePicker id="home-leave-from" :key="`from-${lang}`" v-model="leave.from" :label="t.from" :lang="lang" />
-              <DatePicker id="home-leave-to" :key="`to-${lang}`" v-model="leave.to" :label="t.to" :min-date="leave.from" :lang="lang" />
+              <DatePicker id="home-leave-from" v-model="leave.from" :label="t.from" />
+              <DatePicker id="home-leave-to" v-model="leave.to" :label="t.to" :min-date="leave.from" />
             </div>
-            <Textarea id="home-leave-reason" :key="`reason-${lang}`" v-model="leave.reason" :label="t.reason" :rows="2" :lang="lang" />
+            <Textarea id="home-leave-reason" v-model="leave.reason" :label="t.reason" :rows="2" />
           </div>
 
           <div class="mt-4">
@@ -319,45 +308,24 @@ async function copyInstall() {
 const snackbar = inject<any>('useSnackbar', null)
 const notify = (message: string) => snackbar?.success?.(message, { timeout: 2500 })
 
-// ── Hero: bilingual leave request ──
-const lang = ref<'en' | 'dv'>('en')
-const copy = {
-  en: {
-    title: 'Leave request',
-    who: 'Aisha Rasheed · Engineering',
-    type: 'Leave type',
-    types: [
-      { value: 'annual', title: 'Annual leave' },
-      { value: 'sick', title: 'Sick leave' },
-      { value: 'family', title: 'Family responsibility leave' },
-    ],
-    from: 'From',
-    to: 'To',
-    reason: 'Reason',
-    balance: '12 of 30 annual leave days left this year',
-    cancel: 'Cancel',
-    submit: 'Submit request',
-    sent: 'Leave request sent to Hassan Zahir',
-  },
-  dv: {
-    title: 'ޗުއްޓީއަށް އެދުން',
-    who: 'ޢާއިޝާ ރަޝީދު · އިންޖިނިއަރިންގ',
-    type: 'ޗުއްޓީގެ ބާވަތް',
-    types: [
-      { value: 'annual', title: 'އަހަރީ ޗުއްޓީ' },
-      { value: 'sick', title: 'ބަލި ޗުއްޓީ' },
-      { value: 'family', title: 'ޢާއިލީ ޒިންމާގެ ޗުއްޓީ' },
-    ],
-    from: 'ފަށާ ތާރީޚް',
-    to: 'ނިމޭ ތާރީޚް',
-    reason: 'ސަބަބު',
-    balance: 'މި އަހަރަށް ބާކީ ހުރީ 30 ދުވަހުން 12 ދުވަސް',
-    cancel: 'ކެންސަލް',
-    submit: 'ހުށަހަޅާ',
-    sent: 'ޗުއްޓީއަށް އެދުން ފޮނުވައިފި',
-  },
+// ── Hero: leave request ──
+const t = {
+  title: 'Leave request',
+  who: 'Aisha Rasheed · Engineering',
+  type: 'Leave type',
+  types: [
+    { value: 'annual', title: 'Annual leave' },
+    { value: 'sick', title: 'Sick leave' },
+    { value: 'family', title: 'Family responsibility leave' },
+  ],
+  from: 'From',
+  to: 'To',
+  reason: 'Reason',
+  balance: '12 of 30 annual leave days left this year',
+  cancel: 'Cancel',
+  submit: 'Submit request',
+  sent: 'Leave request sent to Hassan Zahir',
 }
-const t = computed(() => copy[lang.value])
 const leave = reactive({ type: 'annual', from: null as Date | null, to: null as Date | null, reason: '' })
 
 // ── Showcase data ──
@@ -403,7 +371,7 @@ const prefs = reactive({ tasks: true, leave: true, payments: false, digest: 'dai
 
 // ── Features ──
 const features = [
-  { icon: 'language', title: 'Right-to-left, built in', text: 'Set lang="dv" on a field and it switches to right-to-left with Thaana-friendly type. Timeline, Tab and the app bar follow the page direction.', code: 'lang="dv"' },
+  { icon: 'sparkles', title: 'Heroicons by name', text: 'Buttons, fields and menus take an icon name, so there is nothing to import.', code: 'prepend-icon="check"' },
   { icon: 'moon', title: 'Dark mode from one class', text: 'Components read their colours from CSS variables. ThemeToggle adds the dark class to the page and remembers the choice.' },
   { icon: 'shield-check', title: 'Validation on every field', text: 'Pass rules to any field. Form checks every field on submit and tells you whether it all passed.', code: ':rules="[required]"' },
   { icon: 'adjustments-horizontal', title: 'Defaults you set once', text: 'defineUiConfig sets corner radius, size, colour and variant for the whole app, or for one component.', code: 'defineUiConfig()' },
@@ -494,13 +462,6 @@ const step = ref(0)
   text-wrap: balance;
   max-width: 15ch;
 }
-.home-title__dv {
-  display: inline-block;
-  color: var(--doc-accent);
-  letter-spacing: 0;
-  font-weight: 600;
-  line-height: 1.25;
-}
 .home-lead {
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -556,24 +517,6 @@ const step = ref(0)
 .home-card__title { font-size: 0.9375rem; font-weight: 600; }
 .home-card__sub { margin-top: 0.125rem; font-size: 0.8125rem; color: var(--doc-muted); }
 
-.home-seg {
-  display: inline-flex;
-  flex-shrink: 0;
-  padding: 0.1875rem;
-  border-radius: 0.5rem;
-  background: var(--doc-surface);
-  border: 1px solid var(--doc-border);
-}
-.home-seg button {
-  padding: 0.25rem 0.625rem;
-  border-radius: 0.375rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--doc-muted);
-  transition: color .15s, background-color .15s;
-}
-.home-seg button.is-on { color: var(--text-color); background: var(--bg-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-
 .home-band {
   background: var(--doc-surface);
   border-block: 1px solid var(--doc-border);
@@ -617,7 +560,7 @@ const step = ref(0)
 .home-dir-link { font-size: 0.875rem; color: var(--doc-muted); transition: color .15s; }
 .home-dir-link:hover { color: var(--doc-accent); }
 
-.home :where(.home-pill, .home-seg button, .home-step, .home-install__copy, .home-dir-link):focus-visible {
+.home :where(.home-pill, .home-step, .home-install__copy, .home-dir-link):focus-visible {
   outline: 2px solid var(--doc-accent);
   outline-offset: 2px;
 }

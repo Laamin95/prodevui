@@ -117,7 +117,7 @@
 
 <script setup>
     import { ref, computed, useSlots } from 'vue'
-    import { roundedMap, useLanguageSelected, sizes } from '../../lib/componentConfig'
+    import { roundedMap, sizes } from '../../lib/componentConfig'
     import { getDefault } from '../../lib/config'
     import { ChipGroup } from '../../'
 

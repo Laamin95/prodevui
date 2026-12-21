@@ -1,6 +1,5 @@
 <template>
   <div
-    ref="timelineRoot"
     class="relative ui-text-color"
     :class="[
       direction === 'vertical' ? 'py-2' : 'py-6 px-2'
@@ -26,7 +25,7 @@
       :style="{
         top: direction === 'horizontal' ? `calc(24px + (${dotSizePx}px / 2))` : '0',
         ...(direction === 'vertical' && side === 'one'
-          ? (isRtl ? { right: `${dotSizePx / 2 - 1}px` } : { left: `${dotSizePx / 2 - 1}px` })
+          ? { left: `${dotSizePx / 2 - 1}px` }
           : {})
       }"
     ></div>
@@ -51,7 +50,7 @@
             top: `calc(0.5rem + ${dotSizePx}px)`,
             bottom: `calc(-${condensed ? 12 : 24}px - 0.5rem)`,
             ...(side === 'one'
-              ? (isRtl ? { right: `${dotSizePx / 2 - 1}px` } : { left: `${dotSizePx / 2 - 1}px` })
+              ? { left: `${dotSizePx / 2 - 1}px` }
               : { left: '50%', transform: 'translateX(-50%)' })
           }"
         ></div>
@@ -63,7 +62,7 @@
           v-if="hasDotSlot"
           :class="[
             'absolute z-10 flex items-center justify-center',
-            side === 'one' ? (isRtl ? 'right-0' : 'left-0') : 'left-1/2 -translate-x-1/2'
+            side === 'one' ? 'left-0' : 'left-1/2 -translate-x-1/2'
           ]"
           :style="{ top: '0.5rem' }"
         >
@@ -74,7 +73,7 @@
           :class="[
             'absolute rounded-full border border-solid shadow-sm',
             statusColor(item),
-            side === 'one' ? (isRtl ? 'right-0' : 'left-0') : 'left-1/2 -translate-x-1/2'
+            side === 'one' ? 'left-0' : 'left-1/2 -translate-x-1/2'
           ]"
           :style="{
             width: dotSizePx + 'px',
@@ -182,10 +181,7 @@
 </template>
 
 <script setup>
-  import { computed, inject, ref, useSlots } from 'vue'
-
-  import { useInheritedRtl } from '../../lib/core/useInheritedRtl'
-  const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setLanguage: () => {} })
+  import { computed, useSlots } from 'vue'
 
   const props = defineProps({
     items: {
@@ -207,11 +203,6 @@
     alternate: {
       type: Boolean,
       default: true
-    },
-    rtl: {
-      type: Boolean,
-      // undefined = follow the page / surrounding direction
-      default: undefined
     },
     lineStyle: {
       type: String,
@@ -261,10 +252,6 @@
     }
   })
 
-  // Follows setRtl() and any dir="rtl" wrapper; the rtl prop forces it either way
-  const timelineRoot = ref(null)
-  const isRtl = useInheritedRtl(timelineRoot, () => props.rtl)
-
   // Slots detection for card content customization
   const slots = useSlots()
   const hasItemSlot = computed(() => !!slots.item)
@@ -283,12 +270,9 @@
 
   function itemSide(index) {
     if (props.direction === 'horizontal') return 'bottom'
-    if (props.side === 'one') {
-      return isRtl.value ? 'right' : 'left'
-    }
+    if (props.side === 'one') return 'left'
     const left = props.alternate ? index % 2 === 0 : true
-    const logical = left ? 'left' : 'right'
-    return isRtl.value ? (logical === 'left' ? 'right' : 'left') : logical
+    return left ? 'left' : 'right'
   }
 
   /** Where the card sits relative to the rail. Not to be confused with an
@@ -370,13 +354,5 @@
 
   .align-end {
     text-align: right;
-  }
-
-  :dir(rtl) .align-start {
-    text-align: right;
-  }
-
-  :dir(rtl) .align-end {
-    text-align: left;
   }
 </style>

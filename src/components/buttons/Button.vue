@@ -41,19 +41,14 @@
 </template>
 
 <script setup>
-  import { computed, inject, provide, ref } from 'vue'
+  import { computed, inject } from 'vue'
   import { Icon } from '../../'
   import { sizes, iconSizes, roundedMap, colorMap } from '../../lib/componentConfig'
   import { getDefault } from '../../lib/config'
 
-  const { t, setLanguage } = inject('i18n', { t: (key) => key, setLanguage: () => {} })
+  const { t } = inject('i18n', { t: (key) => key })
 
   const emit = defineEmits(['click'])
-
-  const injectedLang = inject('parentLang', '')
-  const currentLang = computed(() => {
-    return props.lang ? props.lang : injectedLang
-  })
 
   const props = defineProps({
     variant: {
@@ -113,10 +108,6 @@
     padding: {
       type: Boolean,
       default: false // true = force IconPadding, false = no padding on icon-only buttons
-    },
-    lang: {
-      type: String,
-      default: '' // Component-level language override
     }
   })
 
@@ -140,7 +131,6 @@
     roundedMap[props.rounded],
     variantClasses.value,
     props.block ? 'w-full' : '',
-    currentLang.value === 'dv' ? 'dhivehi' : '',
     props.disabled || props.loading ? 'opacity-90 cursor-not-allowed' : 'cursor-pointer'
   ])
 
@@ -150,12 +140,12 @@
   // Check if label is a translation key like 'buttons.submit'
   const displayLabel = computed(() => {
     if (!props.label) {
-      return t('buttons.submit', currentLang.value)
+      return t('buttons.submit')
     }
 
     // Check if label starts with 'buttons.' and try to translate it
     if (props.label.startsWith('buttons.')) {
-      const translatedValue = t(props.label, currentLang.value)
+      const translatedValue = t(props.label)
       // If translation exists and is different from the key, use it
       if (translatedValue !== props.label) {
         return translatedValue

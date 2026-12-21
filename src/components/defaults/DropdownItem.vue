@@ -15,7 +15,7 @@
     <!-- Label/Content -->
     <span class="flex-1">
       <slot>
-        {{ displayLabel }}
+        {{ label }}
       </slot>
     </span>
 
@@ -36,9 +36,8 @@
 </template>
 
 <script setup>
-import { computed, inject, ref } from 'vue'
-import { iconSizes, roundedMap, useLanguageSelected } from '../../lib/componentConfig'
-const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setLanguage: () => {} })
+import { computed } from 'vue'
+import { iconSizes, roundedMap } from '../../lib/componentConfig'
 
 // Compact sizes specifically for dropdown items (smaller than button sizes)
 const itemSizes = {
@@ -53,8 +52,6 @@ const props = defineProps({
     disabled: { type: Boolean, default: false },
     active: { type: Boolean, default: false },
     dense: { type: Boolean, default: false },
-    lang: { type: String, default: '' },
-    dir: { type: String, default: '' },
     rounded: {
         type: String,
         default: 'lg' // none | sm | md | lg | xl | full
@@ -103,31 +100,5 @@ const handleClick = () => {
     emit('select')
   }
 }
-
-const selectLanguage = computed(() => {
-    let Selected = ''
-    if (props.lang != ''){
-        Selected = props.lang
-    }
-    else if (props.dir == 'rtl') {
-        Selected = 'dv'
-    }
-    else if (props.dir == 'ltr') {
-        Selected = 'en'
-    }
-    else {
-        Selected = language.value
-    }
-    console.log('selectLanguage in Card222:', Selected)
-    return (Selected === 'dv') ? 'dv' : 'en'
-})
-const dhivehi = computed(() => {
-    if (selectLanguage.value == 'dv') return 'dhivehi'
-    return ''
-})
-// Check if label is a translation key or plain text
-const displayLabel = computed(() => {
-    return useLanguageSelected(props.label, selectLanguage.value, props.label)
-})
 
 </script>

@@ -1,8 +1,6 @@
 <template>
   <div
-    ref="tabRoot"
     :id="tabId"
-    :dir="isRtl ? 'rtl' : 'ltr'"
     :class="[
       vertical ? 'flex flex-row gap-6' : 'flex flex-col',
       scrollable && contentHeight ? contentHeight : '',
@@ -139,8 +137,6 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { globalRtl } from '../../lib/rtl/rtl'
-import { useInheritedRtl } from '../../lib/core/useInheritedRtl'
 
 const props = defineProps({
   // Data
@@ -200,11 +196,6 @@ const activeTab = ref(props.modelValue)
 const scrollContainer = ref(null)
 const canScrollLeft = ref(false)
 const canScrollRight = ref(false)
-
-// RTL support
-// Follows setRtl() and any dir="rtl" wrapper around the tabs
-const tabRoot = ref(null)
-const isRtl = useInheritedRtl(tabRoot)
 
 // Only enable scrolling when BOTH scrollable prop is true
 const shouldScroll = computed(() => props.scrollable)
@@ -504,13 +495,13 @@ const handleKeydown = (event, index) => {
     case 'ArrowRight':
       if (!props.vertical) {
         event.preventDefault()
-        newIndex = findNextTab(index, isRtl.value ? -1 : 1)
+        newIndex = findNextTab(index, 1)
       }
       break
     case 'ArrowLeft':
       if (!props.vertical) {
         event.preventDefault()
-        newIndex = findNextTab(index, isRtl.value ? 1 : -1)
+        newIndex = findNextTab(index, -1)
       }
       break
     case 'Home':

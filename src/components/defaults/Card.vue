@@ -1,11 +1,10 @@
 <template>
   <div
-    :dir="selectedDirection !== '' ? selectedDirection : ''"
-    :class="[dhivehi, margin, border, roundedMap[rounded], shadow, cardClass, width, bg, `relative`,]"
+    :class="[margin, border, roundedMap[rounded], shadow, cardClass, width, bg, `relative`,]"
   >
     <!-- Card Header -->
     <div
-      v-if="$slots.header || title || (labels && (labels.en.title !== '' || labels.dv.title !== '' ))"
+      v-if="$slots.header || title || selectedlabels.title"
       class="rr"
     >
       <slot name="header">
@@ -35,30 +34,13 @@
 </template>
 
 <script setup>
-// import { provide } from 'vue'
-import { useLanguageSelected, roundedMap, topRounded, bottomRounded } from '../../lib/componentConfig'
+import { resolveText, roundedMap, topRounded, bottomRounded } from '../../lib/componentConfig'
 import { getDefault } from '../../lib/config'
-import { computed, inject, ref, provide } from 'vue'
-const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setLanguage: () => {} })
-
-// console.log('language in Card.vue', language.value)
-// provide('lang', language)
+import { computed } from 'vue'
 
     const props = defineProps({
         //main card props
-        lang: { type: String, default: '' },
-        labels: { type: [String, Object], default: () => ({
-                en: {
-                    title: '',
-                    body: '',
-                    footer: ''
-                },
-                dv: {
-                    title: '',
-                    body: '',
-                    footer: ''
-                }
-        }) },
+        labels: { type: [String, Object], default: () => ({ title: '', body: '', footer: '' }) },
         id: { type: String, default: '' },
         width: { type: String, default: 'w-[300px] md:w-full' },
         title: { type: [String, Object], default: '' },
@@ -68,7 +50,6 @@ const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setL
         border: { type: String, default: 'ui-border-color' },
         rounded: { type: String, default: () => getDefault('Card', 'rounded') },
         shadow: { type: String, default: '' },
-        dir: { type: String, default: '' },
         item: { type: Object, default: null },
 
         //body props
@@ -99,52 +80,11 @@ const { language } = inject('i18n', { language: ref('en'), t: (key) => key, setL
 
     })
 
-    const selectedDirection = computed(() => {
-        let selected = ''
-        if (props.dir == 'rtl') selected = 'rtl'
-        else if (props.lang == 'dv') selected = 'rtl'
-        else if (props.dir == 'ltr') selected = 'ltr'
-        else if (props.lang == 'en') selected = 'ltr'
-        else selected = ''
-        return selected
-    })
-
-    const selectLanguage = computed(() => {
-        let Selected = ''
-        if (props.lang != ''){
-            Selected = props.lang
-        }
-        else if (props.dir == 'rtl') {
-            Selected = 'dv'
-        }
-        else if (props.dir == 'ltr') {
-            Selected = 'en'
-        }
-        else {
-            Selected = language.value
-        }
-        console.log('selectLanguage in Card222:', Selected)
-        return (Selected === 'dv') ? 'dv' : 'en'
-    })
-
-    // Provide dir and lang to child components - MOVED HERE AFTER COMPUTED
-    provide('parentDir', selectedDirection.value)
-    provide('parentLang', selectLanguage.value)
-
     const controlAttrs = computed(() => ({
         id: props.id,
-        dir: selectedDirection.value,
-        lang: selectLanguage.value,
     }));
 
-    const dhivehi = computed(() => {
-       if (selectLanguage.value == 'dv') return 'dhivehi'
-       return ''
-    })
-
-    const selectedlabels = computed(() => {
-        return useLanguageSelected(props.labels, selectLanguage.value, '')
-    })
+    const selectedlabels = computed(() => resolveText(props.labels))
 
 
 

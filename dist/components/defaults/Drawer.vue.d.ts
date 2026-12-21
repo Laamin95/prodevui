@@ -19,10 +19,6 @@ type __VLS_Props = {
     headerClass?: string;
     contentClass?: string;
     footerClass?: string;
-    /** Force a direction. By default the drawer follows the place it's used in */
-    dir?: 'rtl' | 'ltr';
-    /** `dv` also switches to right-to-left with the Thaana font */
-    lang?: string;
 };
 declare function close(): void;
 declare var __VLS_21: {}, __VLS_28: {

@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <Transition :name="transitionName">
-      <div v-if="show" v-bind="teleportAttrs" :class="['fixed inset-0 flex items-center justify-center', zIndex]">
+      <div v-if="show" :class="['fixed inset-0 flex items-center justify-center', zIndex]">
         <!-- Overlay -->
         <div
           class="absolute inset-0 transition-opacity duration-300 bg-black/30 backdrop-blur-sm"
@@ -56,8 +56,7 @@
 </template>
 
 <script setup>
-  import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
-  import { useDeclaredParent, useTeleportDir } from '../../lib/core/useTeleportDir'
+  import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 
   const props = defineProps({
     modelValue: {
@@ -134,16 +133,6 @@
       type: Boolean,
       default: true
     },
-    // Force a direction. By default the overlay follows the place it's used in
-    dir: {
-      type: String,
-      default: ''
-    },
-    // 'dv' also switches to right-to-left with the Thaana font
-    lang: {
-      type: String,
-      default: ''
-    },
   })
 
   const emit = defineEmits(['update:modelValue'])
@@ -154,11 +143,6 @@
   })
 
   const shake = ref(false)
-
-  // Teleported to <body>: carry the direction, language and font of where it's used
-  const { sync: syncDir, teleportAttrs } = useTeleportDir(useDeclaredParent(), () => ({ dir: props.dir, lang: props.lang }))
-  watch(() => props.modelValue, open => { if (open) syncDir() }, { flush: 'sync' })
-  onMounted(() => { if (props.modelValue) syncDir() })
 
   function attemptClose() {
     if (props.persistent) {

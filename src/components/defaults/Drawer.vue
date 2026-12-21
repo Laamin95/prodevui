@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body" :disabled="!teleport">
-    <div v-if="mounted" v-bind="teleportAttrs" class="fixed inset-0" :class="[zIndex, !scrim && 'pointer-events-none']" :aria-hidden="!show">
+    <div v-if="mounted" class="fixed inset-0" :class="[zIndex, !scrim && 'pointer-events-none']" :aria-hidden="!show">
       <!-- Scrim -->
       <Transition name="ui-drawer-fade" appear>
         <div
@@ -60,9 +60,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import Icon from '../icons/Icon.vue'
-import { useDeclaredParent, useTeleportDir } from '../../lib/core/useTeleportDir'
 
 const props = withDefaults(defineProps<{
   modelValue: boolean
@@ -85,10 +84,6 @@ const props = withDefaults(defineProps<{
   headerClass?: string
   contentClass?: string
   footerClass?: string
-  /** Force a direction. By default the drawer follows the place it's used in */
-  dir?: 'rtl' | 'ltr'
-  /** `dv` also switches to right-to-left with the Thaana font */
-  lang?: string
 }>(), {
   location: 'right',
   size: 400,
@@ -113,18 +108,16 @@ const show = computed({
 // Keep the wrapper mounted until the leave transition finishes
 const mounted = ref(props.modelValue)
 
-// Teleported to <body>: carry the direction, language and font of where it's used
-const { sync: syncDir, isRtl, teleportAttrs } = useTeleportDir(useDeclaredParent(), () => ({ dir: props.dir, lang: props.lang }))
 const panel = ref<HTMLElement>()
 const shake = ref(false)
 const titleId = `ui-drawer-title-${Math.random().toString(36).slice(2, 9)}`
 let lastFocused: HTMLElement | null = null
 let prevOverflow = ''
 
-// start/end follow the text direction; left/right/top/bottom are fixed edges
+// start/end are aliases for left/right
 const side = computed(() =>
-  props.location === 'start' ? (isRtl.value ? 'right' : 'left')
-    : props.location === 'end' ? (isRtl.value ? 'left' : 'right')
+  props.location === 'start' ? 'left'
+    : props.location === 'end' ? 'right'
       : props.location,
 )
 const horizontal = computed(() => side.value === 'left' || side.value === 'right')
@@ -190,7 +183,6 @@ watch(
   () => props.modelValue,
   async open => {
     if (open) {
-      syncDir()
       mounted.value = true
       lastFocused = document.activeElement as HTMLElement | null
       lock(true)
@@ -207,7 +199,6 @@ watch(
 )
 
 if (props.modelValue && typeof document !== 'undefined') lock(true)
-onMounted(() => { if (props.modelValue) syncDir() })
 onBeforeUnmount(() => { if (props.modelValue) lock(false) })
 </script>
 

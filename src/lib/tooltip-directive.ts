@@ -1,8 +1,5 @@
 import type { Directive, DirectiveBinding } from 'vue'
-import { watch } from 'vue'
-import { globalRtl } from '@/lib/rtl/rtl'
-import { useLanguageSelected } from '@/lib/componentConfig'
-import { useI18n } from '@/lib/i18n/useI18n'
+import { resolveText } from '@/lib/componentConfig'
 
 export type Placement = 'top' | 'bottom' | 'left' | 'right'
 
@@ -36,7 +33,6 @@ interface TooltipState {
     keydown?: (e: KeyboardEvent) => void
   }
   lastTrigger: 'hover' | 'focus' | 'click' | 'manual' | null
-  classModifiers: string[]
 }
 
 function normalizeOptions(binding: DirectiveBinding<string | TooltipOptions>): TooltipOptions {
@@ -95,34 +91,9 @@ function applyPlacementModifiers(base: TooltipOptions, modifiers: Partial<Record
   return { ...base, placement: chosen }
 }
 
-function getClassModifiers(modifiers: Partial<Record<string, boolean>> | undefined): string[] {
-  const mods: string[] = []
-  if (!modifiers) return mods
-  // v-tooltip.dhivehi (v-tooltip.faruma is the old name, still accepted)
-  if ((modifiers as any).dhivehi || (modifiers as any).faruma) mods.push('dhivehi')
-  return mods
-}
-
-function applyClassesToTooltip(state: TooltipState) {
-  if (!state.tooltipEl) return
-  const supported = ['dhivehi']
-  for (const key of supported) {
-    if (state.classModifiers.includes(key)) state.tooltipEl.classList.add(key)
-    else state.tooltipEl.classList.remove(key)
-  }
-}
-
-function getNormalizedPlacement(p: Placement): Placement {
-  const rtl = !!globalRtl.value
-  if (!rtl) return p
-  if (p === 'left') return 'right'
-  if (p === 'right') return 'left'
-  return p
-}
-
-function getLocalizedText(text: string | Object | undefined): string {
+function getTooltipText(text: string | Object | undefined): string {
   if (!text) return 'empty-tooltip'
-  return useLanguageSelected(text, '') || 'empty-tooltip'
+  return resolveText(text) || 'empty-tooltip'
 }
 
 function ensureTooltipEl(state: TooltipState) {
@@ -138,14 +109,7 @@ function ensureTooltipEl(state: TooltipState) {
 
   const content = document.createElement('div')
   content.className = 'vts-tooltip-content'
-  
-  // Dhivehi font when the global language is dv or the .dhivehi modifier is set
-  const { language } = useI18n()
-  if (language.value === 'dv' || state.classModifiers.includes('dhivehi')) {
-    content.classList.add('dhivehi')
-  }
-  
-  content.textContent = getLocalizedText(state.options.text)
+  content.textContent = getTooltipText(state.options.text)
   el.appendChild(content)
 
   if (state.options.arrow) {
@@ -157,22 +121,13 @@ function ensureTooltipEl(state: TooltipState) {
 
   document.body.appendChild(el)
   state.tooltipEl = el
-  applyClassesToTooltip(state)
 }
 
 function updateText(state: TooltipState) {
   if (!state.tooltipEl) return
   const content = state.tooltipEl.querySelector('.vts-tooltip-content') as HTMLElement | null
   if (content) {
-    content.textContent = getLocalizedText(state.options.text)
-    
-    // Update the Dhivehi font class based on global language
-    const { language } = useI18n()
-    if (language.value === 'dv' || state.classModifiers.includes('dhivehi')) {
-      content.classList.add('dhivehi')
-    } else {
-      content.classList.remove('dhivehi')
-    }
+    content.textContent = getTooltipText(state.options.text)
   }
 }
 
@@ -183,7 +138,7 @@ function computePosition(activator: HTMLElement, state: TooltipState) {
   const tooltipRect = tooltip.getBoundingClientRect()
   const scrollX = window.scrollX || window.pageXOffset
   const scrollY = window.scrollY || window.pageYOffset
-  const placement = getNormalizedPlacement(state.options.placement || 'top')
+  const placement = state.options.placement || 'top'
   const offsetX = state.options.offset?.x ?? 0
   const offsetY = state.options.offset?.y ?? 0
   const gap = state.options.arrow ? 8 : 0
@@ -283,11 +238,6 @@ function cleanup(el: HTMLElement, state: TooltipState) {
   document.removeEventListener('click', state.handlers.docClick as EventListener)
   document.removeEventListener('keydown', state.handlers.keydown as EventListener)
 
-  // Stop watching language changes
-  if ((state as any).unwatchLanguage) {
-    ;(state as any).unwatchLanguage()
-  }
-
   if (state.tooltipEl && state.tooltipEl.parentNode) {
     state.tooltipEl.parentNode.removeChild(state.tooltipEl)
   }
@@ -313,19 +263,8 @@ export const tooltipDirective: Directive<HTMLElement, string | TooltipOptions> =
       hideTimer: null,
       open: false,
       handlers: {},
-      lastTrigger: null,
-      classModifiers: getClassModifiers(binding.modifiers)
+      lastTrigger: null
     }
-
-    // Watch for global language changes
-    const { language } = useI18n()
-    const unwatchLanguage = watch(language, () => {
-      updateText(state)
-      if (state.open) computePosition(el, state)
-    })
-
-    // Store unwatch function for cleanup
-    ;(state as any).unwatchLanguage = unwatchLanguage
 
     // Event handlers
     state.handlers.mouseover = (_evt: MouseEvent) => {
@@ -375,9 +314,7 @@ export const tooltipDirective: Directive<HTMLElement, string | TooltipOptions> =
       applyTriggerModifiers(normalizeOptions(binding), binding.modifiers || {}),
       binding.modifiers || {}
     )
-    state.classModifiers = getClassModifiers(binding.modifiers)
     updateText(state)
-    applyClassesToTooltip(state)
     if (state.open) computePosition(el, state)
   },
   

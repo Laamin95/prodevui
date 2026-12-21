@@ -25,8 +25,6 @@
         :border="border"
         :text-color="textColor"
         :rounded="rounded"
-        :dir="computedDir" 
-        :lang="computedLang"
         :width="width"
         :rules="rules"
     >
@@ -58,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount } from 'vue'
 import { Base } from '../../'
 import { roundedMap, sizes, iconSizes } from '../../lib/componentConfig'
 
@@ -97,9 +95,6 @@ const props = defineProps({
     id: { type: String, default: '' },
     width: { type: String, default: 'w-full' },
     
-    // RTL/Lang support
-    dir: { type: String, default: '' },
-    lang: { type: String, default: '' },
 
     // Props that might be passed but not used (to avoid warnings)
     items: { type: Array, default: () => [] },
@@ -107,13 +102,7 @@ const props = defineProps({
     itemValue: { type: String, default: 'value' },
 })
 
-// Inject dir from parent Card (if exists)
-const cardDir = inject('parentDir', '')
-const cardLang = inject('parentLang', '')
 
-// Use component's dir if provided, otherwise use card's dir
-const computedDir = computed(() => props.dir || cardDir)
-const computedLang = computed(() => props.lang || cardLang)
 
 const emit = defineEmits([
   'update:modelValue', 

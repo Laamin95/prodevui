@@ -11,8 +11,6 @@
         :id="inputId"
         :is-open="isFocused"
         @click:clear="clear"
-        :dir="computedDir" 
-        :lang="computedLang"
         :rules="rules"
     >
       <template #control="{ attrs, events }">
@@ -45,7 +43,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount } from 'vue'
 import { Base } from '../../'
 import { roundedMap, sizes, iconSizes, heights } from '../../lib/componentConfig'
 
@@ -82,9 +80,6 @@ const props = defineProps({
     id: { type: String, default: '' },
     width: { type: String, default: 'w-full' },
     
-    // RTL/Lang support
-    dir: { type: String, default: '' },
-    lang: { type: String, default: '' },
 
     // Props that might be passed but not used (to avoid warnings)
     items: { type: Array, default: () => [] },
@@ -93,13 +88,7 @@ const props = defineProps({
     height: { type: String, default: 'h-auto' },
 })
 
-// Inject dir from parent Card (if exists)
-const cardDir = inject('parentDir', '')
-const cardLang = inject('parentLang', '')
 
-// Use component's dir if provided, otherwise use card's dir
-const computedDir = computed(() => props.dir || cardDir)
-const computedLang = computed(() => props.lang || cardLang)
 
 const emit = defineEmits([
   'update:modelValue', 

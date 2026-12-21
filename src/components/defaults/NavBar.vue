@@ -199,7 +199,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, provide } from 'vue'
 import { InputText } from '../../'
-import { useLanguageSelected, roundedMap, sizes, iconSizes, heights } from '../../lib/componentConfig'
+import { roundedMap, sizes, iconSizes, heights } from '../../lib/componentConfig'
 import { getDefault } from '../../lib/config'
 import Avatar from './Avatar.vue'
 

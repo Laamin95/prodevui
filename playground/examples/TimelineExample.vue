@@ -71,17 +71,11 @@
       </Timeline>
     </DocExample>
 
-    <!-- Vertical, one side (LTR/RTL aware) -->
+    <!-- Vertical, one side -->
     <DocExample title="Vertical (One side)">
 
       <Timeline :items="items" direction="vertical" side="one" :elevation="3" clickable condensed />
     </DocExample>
-
-    <!-- Vertical, one side (LTR/RTL aware) -->
-    <DocExample title="Vertical (One side, RTL)"><div dir="rtl">
-
-      <Timeline class="dhivehi" :rtl="true" :items="dhivehiItems" direction="vertical" side="one" :elevation="1" clickable condensed />
-    </div></DocExample>
   </div>
 </template>
 <script setup lang="ts">
@@ -131,14 +125,6 @@
     { id: 3, title: 'Development', time: '2025-02-10', content: 'Core features implemented and tested.', status: 'success' },
     { id: 4, title: 'UAT', time: '2025-03-01', content: 'User acceptance tests and fixes.', status: 'warning' },
     { id: 5, title: 'Launch', time: '2025-03-15', content: 'Production release and monitoring.', status: 'primary' }
-  ])
-
-  const dhivehiItems = ref<TimelineItem[]>([
-    { id: 1, title: 'ފުރަތަމަ މަރުހަލާ', time: '2025-01-05', content: 'ފުރަތަމަ މަރުހަލާގެ ހިންގިކަންކަން', status: 'success' },
-    { id: 2, title: 'ދެވަނަ މަރުހަލާ', time: '2025-01-20', content: 'ދެވަނަ މަރުހަލާގެ ހިންގިކަންކަން', status: 'success' },
-    { id: 3, title: 'ތިންވަނަ މަރުހަލާ', time: '2025-02-10', content: 'ތިންވަނަ މަރުހަލާގެ ހިންގިކަންކަން', status: 'success' },
-    { id: 4, title: 'ހަތަރުވަނަ މަރުހަލާ', time: '2025-03-01', content: 'ހަތަރުވަނަ މަރުހަލާގެ ހިންގިކަންކަން', status: 'success' },
-    { id: 5, title: 'ފަސްވަނަ މަރުހަލާ', time: '2025-03-15', content: 'ފަސްވަނަ މަރުހަލާގެ ހިންގިކަންކަން', status: 'success' }
   ])
 </script>
 <style scoped></style>

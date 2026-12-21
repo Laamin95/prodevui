@@ -4,8 +4,6 @@
         :model-value="displayValue"
         @update:model-value="handleInput"
         @click:clear="clearValue"
-        :dir="computedDir"
-        :lang="computedLang"
         :readonly="readonly"
         :disabled="disabled"
         :clearable="clearable"
@@ -171,7 +169,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, inject } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Base } from '../../'
 import { getDefault } from '../../lib/config'
 
@@ -183,7 +181,6 @@ const props = defineProps({
         default: null
     },
     label: { type: [Object, String], default: '' },
-    dir: { type: String, default: '' },
     placeholder: { type: String, default: '' },
     prepend: { type: String, default: '' },
     append: { type: String, default: '' },
@@ -205,7 +202,6 @@ const props = defineProps({
     bg: { type: String },
     width: { type: String, default: '' },
     hint: { type: String, default: '' },
-    lang: { type: String },
     rules: { type: Array, default: () => [] },
     
     // Number-specific props
@@ -232,16 +228,11 @@ const props = defineProps({
     mouseWheel: { type: Boolean, default: false },
 })
 
-// Inject direction from parent
-const cardDir = inject('parentDir', '')
-const cardLang = inject('parentLang', '')
 
-const computedDir = computed(() => props.dir || cardDir)
-const computedLang = computed(() => props.lang || cardLang)
 
 // Filter props to only pass Base-compatible props to Base component
 const baseProps = computed(() => {
-    const basePropsKeys = ['modelValue', 'label', 'dir', 'placeholder', 'prepend', 'append', 'disabled', 'readonly', 'required', 'clearable', 'errorMessages', 'rounded', 'size', 'border', 'textColor', 'bg', 'width', 'hint', 'lang', 'rules', 'error', 'errorMessage', 'messages', 'hideDetails', 'id', 'height', 'margin', 'hover', 'focus', 'bgColorVariant', 'borderColorVariant', 'textColorVariant', 'labelTextSize', 'iconType', 'labelTextColor']
+    const basePropsKeys = ['modelValue', 'label', 'placeholder', 'prepend', 'append', 'disabled', 'readonly', 'required', 'clearable', 'errorMessages', 'rounded', 'size', 'border', 'textColor', 'bg', 'width', 'hint', 'rules', 'error', 'errorMessage', 'messages', 'hideDetails', 'id', 'height', 'margin', 'hover', 'focus', 'bgColorVariant', 'borderColorVariant', 'textColorVariant', 'labelTextSize', 'iconType', 'labelTextColor']
     const result = {}
     basePropsKeys.forEach(key => {
         if (key in props) result[key] = props[key]

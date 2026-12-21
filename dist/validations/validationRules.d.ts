@@ -1,4 +1,4 @@
-type ValidationResult = true | string | Record<string, string>;
+type ValidationResult = true | string;
 declare const rules: {
     required: (value: unknown) => ValidationResult;
     email: (value: string) => ValidationResult;

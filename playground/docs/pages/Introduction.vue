@@ -5,8 +5,7 @@
       <h1 class="doc-h1">Introduction</h1>
       <p class="doc-lead">
         ProdevUi is the Vue 3 component library behind Prodev apps. It gives you {{ count }} ready-made components
-        for forms, feedback, navigation and data display, styled with Tailwind CSS and heroicons, with dark mode
-        and right-to-left layouts built in.
+        for forms, feedback, navigation and data display, styled with Tailwind CSS and heroicons, with dark mode built in.
       </p>
       <div class="flex flex-wrap gap-3 pt-3">
         <Button prepend-icon="arrow-down-tray" @click="$router.push('/docs/installation')">Install ProdevUi</Button>

@@ -22,7 +22,6 @@ const routes = [
       { path: 'introduction', name: 'docs-introduction', component: () => import('../docs/pages/Introduction.vue') },
       { path: 'installation', name: 'docs-installation', component: () => import('../docs/pages/Installation.vue') },
       { path: 'theming', name: 'docs-theming', component: () => import('../docs/pages/Theming.vue') },
-      { path: 'rtl', name: 'docs-rtl', component: () => import('../docs/pages/Rtl.vue') },
       { path: 'components', redirect: '/docs/components/button' },
       { path: 'components/:slug', name: 'docs-component', component: () => import('../docs/pages/ComponentPage.vue') },
     ],

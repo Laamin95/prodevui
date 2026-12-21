@@ -2,7 +2,6 @@
   <header
     ref="el"
     data-component="appbar"
-    :dir="rtl ? 'rtl' : 'ltr'"
     :class="[
       'w-full flex flex-col transition-transform duration-300 bg-color-1',
       appBarZClass,
@@ -19,70 +18,61 @@
     ]"
     :style="[customStyle, appBarZStyle]"
   >
-    <div :class="['w-full flex items-center justify-between', innerDirectionClass, dense ? 'h-12' : 'h-16']">
-      <!-- DYNAMIC REGION ORDER -->
-      <template v-for="region in orderedRegions" :key="region">
-        <!-- PREPEND -->
-        <template v-if="region === 'prepend'">
-          <div :class="['flex items-center', prependClass]">
-            <slot name="prepend" />
+    <div :class="['w-full flex items-center justify-between', dense ? 'h-12' : 'h-16']">
+      <!-- PREPEND -->
+      <div class="flex items-center">
+        <slot name="prepend" />
 
-            <!-- drawer/menu button -->
-            <button
-              v-if="drawer || menu"
-              @click="$emit('toggle-drawer')"
-              class="inline-flex items-center justify-center .vts-pa-2 rounded-md"
-            >
-              <slot name="drawer-icon">
-                <Icon name="bars-3" size="24" color="text-gray-600" />
-              </slot>
-            </button>
+        <!-- drawer/menu button -->
+        <button
+          v-if="drawer || menu"
+          @click="$emit('toggle-drawer')"
+          class="inline-flex items-center justify-center .vts-pa-2 rounded-md"
+        >
+          <slot name="drawer-icon">
+            <Icon name="bars-3" size="24" color="text-gray-600" />
+          </slot>
+        </button>
 
-            <!-- TITLE -->
-            <div :class="['flex-shrink-0 flex items-center', titleMarginClass, titleAlignClass]">
-              <slot name="title">
-                <span :class="['font-semibold', titleClass]">{{ title }}</span>
-              </slot>
-            </div>
+        <!-- TITLE -->
+        <div :class="['flex-shrink-0 flex items-center ml-2', titleAlignClass]">
+          <slot name="title">
+            <span :class="['font-semibold', titleClass]">{{ title }}</span>
+          </slot>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <nav class="hidden md:flex md:ml-6 md:space-x-4 items-center">
+        <slot name="nav" />
+      </nav>
+
+      <!-- ACTIONS -->
+      <div class="flex items-center space-x-2">
+        <slot name="actions" />
+
+        <!-- Overflow actions -->
+        <div v-if="overflowActions.length" class="relative">
+          <button @click="toggleOverflow" class="p-2 rounded-md hover:bg-black/5 dark:hover:bg-white/10">
+            <Icon name="ellipsis-vertical" size="20" />
+          </button>
+
+          <div v-if="isOverflowOpen" class="absolute right-0 vts-mt-2 w-40 rounded shadow-lg z-50 bg-color-1">
+            <ul>
+              <li v-for="(action, i) in overflowActions" :key="i">
+                <button @click="action.onClick" class=" w-full flex gap-2 text-left px-4 py-2 hover:bg-color-2">
+                  <span v-if="action.icon" class="mr-2">
+                    <Icon :name="action.icon" />
+                  </span>
+                  {{ action.label }}
+                </button>
+              </li>
+            </ul>
           </div>
-        </template>
+        </div>
 
-        <!-- NAV -->
-        <template v-if="region === 'nav'">
-          <nav :class="navClass">
-            <slot name="nav" />
-          </nav>
-        </template>
-
-        <!-- ACTIONS -->
-        <template v-if="region === 'actions'">
-          <div :class="['flex items-center', actionsSpaceClass]">
-            <slot name="actions" />
-
-            <!-- Overflow actions -->
-            <div v-if="overflowActions.length" class="relative">
-              <button @click="toggleOverflow" class="p-2 rounded-md hover:bg-black/5 dark:hover:bg-white/10">
-                <Icon name="ellipsis-vertical" size="20" />
-              </button>
-
-              <div v-if="isOverflowOpen" :class="['absolute vts-mt-2 w-40 rounded shadow-lg z-50 bg-color-1', overflowPositionClass]">
-                <ul>
-                  <li v-for="(action, i) in overflowActions" :key="i">
-                    <button @click="action.onClick" class=" w-full flex gap-2 text-left px-4 py-2 hover:bg-color-2">
-                      <span v-if="action.icon" class="mr-2">
-                        <Icon :name="action.icon" />
-                      </span>
-                      {{ action.label }}
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <slot name="append" />
-          </div>
-        </template>
-      </template>
+        <slot name="append" />
+      </div>
     </div>
 
     <!-- MOBILE NAV -->
@@ -96,7 +86,6 @@
 
 <script setup>
   import { ref, computed, onMounted, onBeforeUnmount, inject } from 'vue'
-  import { globalRtl } from '@/lib/rtl/rtl'
 
 //   const themeStyles = computed(() => ({
 //     backgroundColor: 'var(--vts-color-surfaceElevated)',
@@ -134,8 +123,6 @@
     drawer: Boolean,
     menu: Boolean,
     overflowActions: { type: Array, default: () => [] },
-
-    rtl: { type: Boolean, default: globalRtl.value },
 
     dense: Boolean,
     collapseOnScroll: Boolean
@@ -181,38 +168,14 @@
     else collapseClass.value = ''
   }
 
-  const orderedRegions = computed(() => (props.rtl ? ['actions', 'nav', 'prepend'] : ['prepend', 'nav', 'actions']))
-
-  const innerDirectionClass = computed(() => (props.rtl ? 'flex-row-reverse' : 'flex-row'))
-
-  const prependClass = computed(() => (props.rtl ? 'mr-2' : ''))
-  const titleMarginClass = computed(() => (props.rtl ? 'mr-2' : 'ml-2'))
-
   const titleAlignClass = computed(() => {
     const a = props.titleAlign
-    const RTL = props.rtl
-
-    if (RTL)
-      return {
-        center: 'justify-center text-center w-full',
-        left: 'justify-end text-right w-full',
-        right: ''
-      }[a]
-
     return {
       center: 'justify-center text-center w-full',
       right: 'justify-end text-right w-full',
       left: ''
     }[a]
   })
-
-  const navClass = computed(() =>
-    props.rtl ? 'hidden md:flex md:mr-6 md:space-x-4 items-center' : 'hidden md:flex md:ml-6 md:space-x-4 items-center'
-  )
-
-  const actionsSpaceClass = computed(() => (props.rtl ? 'space-x-2 space-x-reverse' : 'space-x-2'))
-
-  const overflowPositionClass = computed(() => (props.rtl ? 'left-0' : 'right-0'))
 
   const isOverflowOpen = ref(false)
   const toggleOverflow = () => (isOverflowOpen.value = !isOverflowOpen.value)

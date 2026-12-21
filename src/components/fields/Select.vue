@@ -4,8 +4,6 @@
       v-bind="baseProps"
       :model-value="modelValue"
       @update:model-value="handleUpdate"
-      :dir="computedDir"
-      :lang="computedLang"
       :label="label"
       :prepend="prepend"
       :append="append"
@@ -44,7 +42,6 @@
             :id="attrs.id"
             :disabled="attrs.disabled"
             :required="attrs.required"
-            :dir="attrs.dir"
             type="text"
             size="1"
             :placeholder="!searchQuery && (multiple ? !selectedValues.length : !selectedLabel) && (isFocused || !label) ? placeholder : ''"
@@ -105,7 +102,6 @@
       <div
         ref="dropdownRef"
         v-if="isOpen"
-        v-bind="teleportAttrs"
         :class="[
           'shadow-lg z-[9999] overflow-hidden',
           bg ?? 'ui-bg-color',
@@ -178,7 +174,6 @@
   // import Base from '@/components/fields/Base.vue'
   // import Icon from '@/components/icons/Icon.vue'
   import { vOnClickOutside } from '@vueuse/components'
-  import { useTeleportDir } from '../../lib/core/useTeleportDir'
   // import Checkbox from '@/components/fields/Checkbox.vue'
 
 
@@ -202,7 +197,6 @@
       default: ''
     },
     label: { type: [Object, String], default: '' },
-    dir: { type: String, default: '' },
     placeholder: { type: String, default: 'Search...' },
     prepend: { type: String, default: '' },
     append: { type: String, default: '' },
@@ -238,25 +232,18 @@
     width: { type: String, default: 'w-full' },
     margin: { type: String, default: '' },
     hint: { type: String, default: '' },
-    lang: { type: String },
     rules: { type: Array, default: () => [] }, 
     eager: { type: Boolean, default: false },
     cacheItems: { type: Boolean, default: true }
   })
 
-  // Inject dir from parent Card (if exists)
-  const cardDir = inject('parentDir', '')
-  const cardLang = inject('parentLang', '')
   const formContext = inject('formContext', null)
   const api = inject('api', null)
 
-  // Use component's dir if provided, otherwise use card's dir
-  const computedDir = computed(() => props.dir || cardDir)
-  const computedLang = computed(() => props.lang || cardLang)
 
   // Filter props to only pass Base-compatible props to Base component
   const baseProps = computed(() => {
-    const basePropsKeys = ['modelValue', 'label', 'dir', 'placeholder', 'prepend', 'append', 'disabled', 'readonly', 'required', 'clearable', 'multiple', 'errorMessages', 'rounded', 'size', 'border', 'textColor', 'bg', 'width', 'hint', 'lang', 'rules', 'error', 'errorMessage', 'messages', 'hideDetails', 'id', 'height', 'margin', 'hover', 'focus', 'bgColorVariant', 'borderColorVariant', 'textColorVariant', 'labelTextSize', 'iconType', 'labelTextColor']
+    const basePropsKeys = ['modelValue', 'label', 'placeholder', 'prepend', 'append', 'disabled', 'readonly', 'required', 'clearable', 'multiple', 'errorMessages', 'rounded', 'size', 'border', 'textColor', 'bg', 'width', 'hint', 'rules', 'error', 'errorMessage', 'messages', 'hideDetails', 'id', 'height', 'margin', 'hover', 'focus', 'bgColorVariant', 'borderColorVariant', 'textColorVariant', 'labelTextSize', 'iconType', 'labelTextColor']
     const result = {}
     basePropsKeys.forEach(key => {
       if (key in props) result[key] = props[key]
@@ -271,10 +258,6 @@
   // options once, at mount, before the menu exists). Clicks inside the teleported
   // menu then counted as "outside" and closed it after every multi-select pick.
   const clickOutsideBinding = [(e) => handleClickOutside(e), { ignore: [dropdownRef] }]
-
-  // The menu is teleported to <body>: carry the field's direction, language and font with it
-  const { sync: syncDir, teleportAttrs } = useTeleportDir(triggerRef, () => ({ dir: computedDir.value, lang: computedLang.value }))
-  watch(isOpen, open => { if (open) syncDir() }, { flush: 'sync' })
 
   const computedItems = computed(() => {
     if (props.url && fetchedItems.value.length > 0) {

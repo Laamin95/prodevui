@@ -118,4 +118,8 @@ export declare const bottomRounded: {
     full: string;
     default: string;
 };
-export declare const useLanguageSelected: (item: any, lang: string, label?: string | null) => any;
+/**
+ * Text props accept a plain string or an object. Objects may hold the text
+ * directly, or under an `en` key.
+ */
+export declare const resolveText: (item: any) => any;

@@ -1,12 +1,8 @@
-type ValidationResult = true | string | Record<string, string>
+type ValidationResult = true | string
 
 const rules = {
   required: (value: unknown): ValidationResult => {
-    const msg = {
-      en: 'This field is required.',
-      dv: 'ފުރަންޖެހޭ',
-    }
-    return !!value || msg
+    return !!value || 'This field is required.'
   },
   email: (value: string): ValidationResult => {
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

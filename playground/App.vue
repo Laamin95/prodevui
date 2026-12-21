@@ -25,7 +25,6 @@
       elevation="4"
       bd="border-b border-color-3"
       p="px-4"
-      :rtl="rtl || isRtl"
       :overflow-actions="overflowActions"
       :collapse-on-scroll="collapse"
       :z-index="50"
@@ -166,7 +165,6 @@ import { ref, computed, provide, watch   } from 'vue'
 import { useRoute } from 'vue-router'
 import { Layout, AppBar, NavBar, ThemeToggle, Snackbar, ConfirmDialog } from '../src/index'
 import Icon from '@/components/icons/Icon.vue'
-import { globalRtl } from '@/lib/rtl/rtl'
 import { useSnackbar } from '@/lib/useSnackbar'
 
 
@@ -196,8 +194,6 @@ const topSnackbars = computed(() => {
 })
 
 // for AppBar
-  const rtl = ref(false)
-  const isRtl = ref(false)
   const isDense = ref(false)
   const collapse = ref(false)
 
